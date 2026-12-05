@@ -1,2 +1,32 @@
-export { metadata } from "../learning/layout";
-export { default } from "../learning/layout";
+import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE, SITE_NAME, absoluteUrl } from "@/lib/seo";
+
+// /programs is an alias of the flagship learning program — canonicalize to /learning.
+export const metadata: Metadata = {
+  title: "12-Week GenAI & Agentic AI Program",
+  description:
+    "Learn to design, build, and deploy real-world Generative AI and Agentic AI applications through hands-on projects, expert mentorship, and a practical 12-week learning journey.",
+  alternates: {
+    canonical: "/learning",
+  },
+  openGraph: {
+    title: "12-Week GenAI & Agentic AI Program | LLM Axis",
+    description:
+      "Get job-ready for the AI-powered future with LLM Axis hands-on GenAI and Agentic AI training.",
+    url: absoluteUrl("/learning"),
+    siteName: SITE_NAME,
+    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630 }],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+export default function ProgramsLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return <>{children}</>;
+}

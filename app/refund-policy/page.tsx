@@ -1,7 +1,12 @@
-export const metadata = {
-  title: "Refund & Cancellation Policy | LLM Axis",
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Refund & Cancellation Policy",
   description:
     "Understand the refund, cancellation, and transfer policies for LLM Axis Private Limited training programs.",
+  alternates: {
+    canonical: "/refund-policy",
+  },
 };
 
 export default function RefundPage() {

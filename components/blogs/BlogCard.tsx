@@ -1,10 +1,27 @@
+"use client";
+
 import Link from "next/link";
+import ShareButton from "@/components/blogs/ShareButton";
 import type { BlogGuide } from "./data";
 
 export default function BlogCard({ guide }: { guide: BlogGuide }) {
+  const href = guide.href || `/blogs/${guide.id}`;
+
   const card = (
     <>
-      <img className="blog-cover" src={encodeURI(guide.image)} alt="" />
+      <div className="blog-card-media">
+        {/* Content covers are dynamic public paths; next/image unoptimized host uses plain img. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="blog-cover" src={encodeURI(guide.image)} alt="" />
+        <ShareButton
+          className="blog-card-share"
+          title={guide.title}
+          text={guide.subtitle}
+          url={href}
+          kind={guide.kind}
+          variant="icon"
+        />
+      </div>
       <div className="blog-card-body">
         {guide.kind === "article" && guide.category ? (
           <p className="blog-card-category">{guide.category}</p>
@@ -15,12 +32,12 @@ export default function BlogCard({ guide }: { guide: BlogGuide }) {
     </>
   );
 
-  if (!guide.href) {
+  if (!guide.href && !guide.id) {
     return <article className="blog-card">{card}</article>;
   }
 
   return (
-    <Link className="blog-card" href={guide.href}>
+    <Link className="blog-card" href={href}>
       {card}
     </Link>
   );

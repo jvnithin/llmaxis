@@ -6,7 +6,7 @@ export default function CareersHero() {
     <header className="careers-hero">
       <div className="careers-badge">
         <span className="careers-badge-dot" aria-hidden="true" />
-        <span>OPEN ROLES &amp; TALENT SQUADRONS • 2025 COHORT</span>
+        <span>OPEN ROLES &amp; TALENT SQUADRONS • 2026 COHORT</span>
       </div>
       <h1>Careers at LLM Axis</h1>
       <p className="careers-hero-copy">

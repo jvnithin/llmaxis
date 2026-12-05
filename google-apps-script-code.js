@@ -1,6 +1,6 @@
 /**
  * Google Apps Script Code for LLM Axis Event Registration & Razorpay Integration
- * 
+ *
  * Instructions:
  * 1. Open your Google Sheet: https://docs.google.com/spreadsheets/d/14p_q7p7iYU2ZtNaZCcr845-Mb13nOaW8AxqrpLjLKLE/edit
  * 2. Click on "Extensions" -> "Apps Script"
@@ -9,6 +9,8 @@
  *    (Or if deploying for the first time: "Deploy" -> "New deployment" -> Select "Web app" -> Execute as "Me", Access "Anyone")
  * 5. Copy the Web App URL (starts with https://script.google.com/macros/s/...)
  * 6. Paste that URL into .env as GOOGLE_SHEET_APPS_SCRIPT_URL=<YOUR_WEB_APP_URL>
+ *
+ * Payment confirmation emails are sent by the Next.js app via Nodemailer (not this script).
  */
 
 function doGet(e) {
@@ -46,7 +48,7 @@ function handleRequest(e) {
     }
 
     var params = e && e.parameter ? e.parameter : {};
-    
+
     // Parse JSON body if sent as POST body
     if (e && e.postData && e.postData.contents) {
       try {
@@ -62,7 +64,7 @@ function handleRequest(e) {
     var email = params.email || "";
     var country = params.country || "India";
     var phone = params.phone ? String(params.phone).trim() : "";
-    
+
     // Force plain text so Google Sheets doesn't evaluate leading '+' as a formula (#ERROR!)
     if (phone && !phone.startsWith("'")) {
       phone = "'" + phone;
@@ -100,7 +102,7 @@ function handleRequest(e) {
       // Format the new phone cell explicitly as text before inserting
       var nextRow = sheet.getLastRow() + 1;
       sheet.getRange(nextRow, 5).setNumberFormat("@");
-      
+
       // Append new row
       sheet.appendRow([
         timestamp,

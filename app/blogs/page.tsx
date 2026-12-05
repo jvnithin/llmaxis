@@ -5,11 +5,11 @@ import "@/components/blogs/blogs.css";
 import { getArticleCategories, getBlogGuides } from "@/lib/guides";
 
 export const metadata: Metadata = {
-  title: "Guides, Roadmaps & Free Courses",
+  title: "AI Career Roadmaps, Guides & Free Resources",
   description:
-    "Curated AI prompts, courses, roadmaps, and tutorials from LLM Axis practitioners and software architects.",
+    "Explore AI career roadmaps, technical guides, and free learning resources from LLM Axis practitioners.",
   alternates: {
-    canonical: "https://llmaxis.in/blogs",
+    canonical: "/blogs",
   },
 };
 

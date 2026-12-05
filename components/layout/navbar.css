@@ -214,10 +214,6 @@
   gap: 12px;
 }
 
-.resources-grid .resource-card:nth-child(3) {
-  grid-column: 1 / -1;
-}
-
 .resource-card {
   display: flex;
   width: 100%;
@@ -276,6 +272,10 @@
 
 .resource-icon-blog {
   color: #344054;
+}
+
+.resource-icon-news {
+  color: #2563eb;
 }
 
 .resource-chevron {

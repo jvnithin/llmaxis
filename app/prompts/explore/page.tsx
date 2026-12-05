@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "Explore All AI Prompts | Prompt Collection",
   description: `Browse ${EXPLORE_PROMPT_COUNT} free AI prompts across 50 subcategories for USA IT professionals, non-IT professionals, jobseekers, and master's students.`,
   alternates: {
-    canonical: "https://llmaxis.in/prompts/explore",
+    canonical: "/prompts/explore",
   },
 };
 

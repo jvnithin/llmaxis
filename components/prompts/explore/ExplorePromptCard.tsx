@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import ShareButton from "@/components/blogs/ShareButton";
 import type { ExplorePrompt } from "./explore-data";
 
 type ExplorePromptCardProps = {
@@ -7,10 +10,17 @@ type ExplorePromptCardProps = {
 
 export default function ExplorePromptCard({ prompt }: ExplorePromptCardProps) {
   return (
-    <article className="explore-card" id={prompt.id}>
+    <Link href={`/prompts/${prompt.slug}`} className="explore-card" id={prompt.id}>
       <div className="explore-card-top">
         <span className="explore-card-tag">{prompt.subcategoryTitle}</span>
-        <span className="explore-card-number">#{prompt.number}</span>
+        <ShareButton
+          className="explore-card-share"
+          title={prompt.title}
+          text={prompt.description}
+          url={`/prompts/${prompt.slug}`}
+          kind="prompt"
+          variant="icon"
+        />
       </div>
       <h3>{prompt.title}</h3>
       <p>{prompt.description}</p>
@@ -18,10 +28,8 @@ export default function ExplorePromptCard({ prompt }: ExplorePromptCardProps) {
         <span>
           {prompt.level} · {prompt.time}
         </span>
-        <Link href={`/prompts/${prompt.slug}`} className="explore-card-link">
-          View prompt ↗
-        </Link>
+        <span className="explore-card-link">View prompt ↗</span>
       </div>
-    </article>
+    </Link>
   );
 }

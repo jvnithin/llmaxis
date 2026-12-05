@@ -138,7 +138,7 @@ const TOPIC_RULES: { test: RegExp; topic: BlogFilter }[] = [
   { test: /generative/i, topic: "Generative AI" },
   { test: /\bllm\b/i, topic: "Generative AI" },
   { test: /machine learning/i, topic: "Machine Learning" },
-  { test: /forward deployed/i, topic: "Forward Deployed Engineering (FDA)" },
+  { test: /forward deployed/i, topic: "Forward Deployed Engineering (FDE)" },
   { test: /automation/i, topic: "AI Automation" },
   { test: /data engineer|data analyst/i, topic: "Data Engineering" },
   { test: /research/i, topic: "AI Research" },

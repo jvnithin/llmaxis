@@ -1,0 +1,311 @@
+{
+  "generatedAt": "2026-12-05T11:32:12.732Z",
+  "scope": "Local production build (out/)",
+  "score": 100,
+  "passed": 11,
+  "totalChecks": 11,
+  "sitemapUrlCount": 331,
+  "sitemapUnique": 331,
+  "sitemapPrefixes": {
+    "home": 1,
+    "blogs": 57,
+    "prompts": 258,
+    "careers": 7,
+    "learning": 3,
+    "legal": 3
+  },
+  "robotsPreview": "User-Agent: *\nAllow: /\nDisallow: /api/\nDisallow: /brevo/\n\nUser-Agent: OAI-SearchBot\nAllow: /\nDisallow: /api/\nDisallow: /brevo/\n\nUser-Agent: GPTBot\nAllow: /\nDisallow: /api/\nDisallow: /brevo/\n\nUser-Agent: Googlebot\nAllow: /\nDisallow: /api/\nDisallow: /brevo/\n\nUser-Agent: Bingbot\nAllow: /\nDisallow: /api/\nDisallow: /brevo/\n\nHost: https://llmaxis.in\nSitemap: https://llmaxis.in/sitemap.xml",
+  "checks": [
+    {
+      "id": "robots",
+      "name": "robots.txt present",
+      "pass": true
+    },
+    {
+      "id": "oai",
+      "name": "OAI-SearchBot allowed",
+      "pass": true
+    },
+    {
+      "id": "sitemap",
+      "name": "sitemap.xml has URLs",
+      "pass": true
+    },
+    {
+      "id": "https-sitemap",
+      "name": "All sitemap URLs use HTTPS",
+      "pass": true
+    },
+    {
+      "id": "unique-sitemap",
+      "name": "No duplicate sitemap URLs",
+      "pass": true
+    },
+    {
+      "id": "home-meta",
+      "name": "Homepage title + description",
+      "pass": true
+    },
+    {
+      "id": "home-canonical",
+      "name": "Homepage canonical",
+      "pass": true
+    },
+    {
+      "id": "viewport",
+      "name": "Viewport meta on sampled pages",
+      "pass": true
+    },
+    {
+      "id": "jsonld-home",
+      "name": "Homepage JSON-LD present",
+      "pass": true
+    },
+    {
+      "id": "jsonld-learning",
+      "name": "Learning Course JSON-LD",
+      "pass": true
+    },
+    {
+      "id": "ads-noindex",
+      "name": "Advertisement page noindex",
+      "pass": true
+    }
+  ],
+  "pages": [
+    {
+      "route": "/",
+      "file": "index.html",
+      "title": "LLM Axis | AI Training, Projects &amp; Career Growth",
+      "description": "Learn Generative AI, Agentic AI, and AI engineering through real projects, expert mentorship, career roadmaps, and job-ready training from LLM Axis.",
+      "descriptionLength": 148,
+      "titleLength": 52,
+      "canonical": "https://llmaxis.in",
+      "robots": "index, follow",
+      "ogTitle": "LLM Axis | AI Training, Projects &amp; Career Growth",
+      "ogUrl": "https://llmaxis.in",
+      "viewport": true,
+      "httpsOnlyAssets": true,
+      "jsonLdCount": 1,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite"
+      ],
+      "hasH1": true,
+      "htmlBytes": 63459
+    },
+    {
+      "route": "/learning",
+      "file": "learning.html",
+      "title": "12-Week GenAI &amp; Agentic AI Program | LLM Axis",
+      "description": "Learn to design, build, and deploy real-world Generative AI and Agentic AI applications through hands-on projects, expert mentorship, and a practical 12-week learning journey.",
+      "descriptionLength": 175,
+      "titleLength": 49,
+      "canonical": "https://llmaxis.in/learning",
+      "robots": "index, follow",
+      "ogTitle": "12-Week GenAI &amp; Agentic AI Program | LLM Axis",
+      "ogUrl": "https://llmaxis.in/learning",
+      "viewport": true,
+      "httpsOnlyAssets": true,
+      "jsonLdCount": 2,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite",
+        "Course"
+      ],
+      "hasH1": false,
+      "htmlBytes": 20057
+    },
+    {
+      "route": "/blogs",
+      "file": "blogs.html",
+      "title": "AI Career Roadmaps, Guides &amp; Free Resources | LLM Axis",
+      "description": "Explore AI career roadmaps, technical guides, and free learning resources from LLM Axis practitioners.",
+      "descriptionLength": 102,
+      "titleLength": 58,
+      "canonical": "https://llmaxis.in/blogs",
+      "robots": "index, follow",
+      "ogTitle": "LLM Axis | AI Training, Projects &amp; Career Growth",
+      "ogUrl": "https://llmaxis.in",
+      "viewport": true,
+      "httpsOnlyAssets": true,
+      "jsonLdCount": 1,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite"
+      ],
+      "hasH1": false,
+      "htmlBytes": 55102
+    },
+    {
+      "route": "/careers",
+      "file": "careers.html",
+      "title": "Careers at LLM Axis | Open Roles | LLM Axis",
+      "description": "Join LLM Axis. Explore open roles across Engineering &amp; Training, Sales &amp; Business Development, and Marketing &amp; Communications.",
+      "descriptionLength": 138,
+      "titleLength": 43,
+      "canonical": "https://llmaxis.in/careers",
+      "robots": "index, follow",
+      "ogTitle": "LLM Axis | AI Training, Projects &amp; Career Growth",
+      "ogUrl": "https://llmaxis.in",
+      "viewport": true,
+      "httpsOnlyAssets": true,
+      "jsonLdCount": 1,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite"
+      ],
+      "hasH1": true,
+      "htmlBytes": 35404
+    },
+    {
+      "route": "/prompts",
+      "file": "prompts.html",
+      "title": "Free AI Prompt Library | Chat Prompts | LLM Axis",
+      "description": "Practical, ready-to-use AI prompts for career, studies, work and ideas. Browse 250 free prompts for ChatGPT, Claude, Gemini and more.",
+      "descriptionLength": 133,
+      "titleLength": 48,
+      "canonical": "https://llmaxis.in/prompts",
+      "robots": "index, follow",
+      "ogTitle": "LLM Axis | AI Training, Projects &amp; Career Growth",
+      "ogUrl": "https://llmaxis.in",
+      "viewport": true,
+      "httpsOnlyAssets": true,
+      "jsonLdCount": 1,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite"
+      ],
+      "hasH1": true,
+      "htmlBytes": 511627
+    },
+    {
+      "route": "/hire",
+      "file": "hire.html",
+      "title": "Hire Industry-Ready AI Talent | LLM Axis",
+      "description": "Hire pre-vetted AI engineers trained on real-world Generative AI and Agentic AI projects with LLM Axis.",
+      "descriptionLength": 103,
+      "titleLength": 40,
+      "canonical": "https://llmaxis.in/hire",
+      "robots": "index, follow",
+      "ogTitle": "Hire AI Talent | LLM Axis",
+      "ogUrl": "https://llmaxis.in/hire",
+      "viewport": true,
+      "httpsOnlyAssets": true,
+      "jsonLdCount": 1,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite"
+      ],
+      "hasH1": true,
+      "htmlBytes": 32835
+    },
+    {
+      "route": "/contact",
+      "file": "contact.html",
+      "title": "Contact Us | LLM Axis",
+      "description": "Contact LLM Axis for AI training, corporate programs, partnerships, and career support. Email team@llmaxis.in.",
+      "descriptionLength": 110,
+      "titleLength": 21,
+      "canonical": "https://llmaxis.in/contact",
+      "robots": "index, follow",
+      "ogTitle": "Contact LLM Axis",
+      "ogUrl": "https://llmaxis.in/contact",
+      "viewport": true,
+      "httpsOnlyAssets": true,
+      "jsonLdCount": 1,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite"
+      ],
+      "hasH1": false,
+      "htmlBytes": 26306
+    },
+    {
+      "route": "/privacy-policy",
+      "file": "privacy-policy.html",
+      "title": "Privacy Policy | LLM Axis",
+      "description": "How LLM Axis Private Limited collects, uses, stores, and protects personal information.",
+      "descriptionLength": 87,
+      "titleLength": 25,
+      "canonical": "https://llmaxis.in/privacy-policy",
+      "robots": "index, follow",
+      "ogTitle": "LLM Axis | AI Training, Projects &amp; Career Growth",
+      "ogUrl": "https://llmaxis.in",
+      "viewport": true,
+      "httpsOnlyAssets": true,
+      "jsonLdCount": 1,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite"
+      ],
+      "hasH1": true,
+      "htmlBytes": 57072
+    },
+    {
+      "route": "/ai-news",
+      "file": "ai-news.html",
+      "title": "AI News and Updates | LLM Axis",
+      "description": "Get free AI alerts for the global market from LLM Axis. Subscribe for AI news and updates.",
+      "descriptionLength": 90,
+      "titleLength": 30,
+      "canonical": "https://llmaxis.in/ai-news",
+      "robots": "index, follow",
+      "ogTitle": "LLM Axis | AI Training, Projects &amp; Career Growth",
+      "ogUrl": "https://llmaxis.in",
+      "viewport": true,
+      "httpsOnlyAssets": true,
+      "jsonLdCount": 1,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite"
+      ],
+      "hasH1": false,
+      "htmlBytes": 27107
+    },
+    {
+      "route": "/advertisment",
+      "file": "advertisment.html",
+      "title": "AI Training Campaign | LLM Axis",
+      "description": "Learn Generative AI and Agentic AI with LLM Axis. Campaign landing page for AI training inquiries.",
+      "descriptionLength": 98,
+      "titleLength": 31,
+      "canonical": "https://llmaxis.in/learning",
+      "robots": "noindex, nofollow",
+      "ogTitle": "LLM Axis | AI Training, Projects &amp; Career Growth",
+      "ogUrl": "https://llmaxis.in",
+      "viewport": true,
+      "httpsOnlyAssets": true,
+      "jsonLdCount": 1,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite"
+      ],
+      "hasH1": true,
+      "htmlBytes": 73275
+    }
+  ],
+  "sampleBlog": {
+    "route": "/blogs/agentic-ai-engineer-interview-questions",
+    "file": "blogs\\agentic-ai-engineer-interview-questions.html",
+    "title": "Agentic AI Engineer Interview Questions and Answers: 45 Questions for 2026 | LLM Axis",
+    "description": "Prepare for Agentic AI Engineer interviews with 45 practical questions and answers covering AI agent architecture, tool calling, planning, multi-agent systems, MCP, memory, security, and deployment.",
+    "descriptionLength": 198,
+    "titleLength": 85,
+    "canonical": "https://llmaxis.in/blogs/agentic-ai-engineer-interview-questions",
+    "robots": "index, follow",
+    "ogTitle": "Agentic AI Engineer Interview Questions and Answers: 45 Questions for 2026",
+    "ogUrl": "https://llmaxis.in/blogs/agentic-ai-engineer-interview-questions",
+    "viewport": true,
+    "httpsOnlyAssets": true,
+    "jsonLdCount": 2,
+    "jsonLdTypes": [
+      "Organization",
+      "WebSite",
+      "Article",
+      "BreadcrumbList"
+    ],
+    "hasH1": true,
+    "htmlBytes": 247626
+  }
+}

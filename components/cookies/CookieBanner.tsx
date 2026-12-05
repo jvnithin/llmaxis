@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useCookieConsent } from "./CookieConsentProvider";
 import type { CookieConsentPreferences } from "@/lib/cookieConsent";
 import "./cookie-consent.css";
@@ -10,6 +10,7 @@ export default function CookieBanner() {
   const {
     ready,
     decided,
+    sessionDismissed,
     preferences,
     openPreferences,
     setOpenPreferences,
@@ -19,11 +20,17 @@ export default function CookieBanner() {
   } = useCookieConsent();
 
   const [draft, setDraft] = useState<CookieConsentPreferences>(preferences);
-  const visible = ready && (!decided || openPreferences);
+  const [wasOpenPreferences, setWasOpenPreferences] = useState(openPreferences);
 
-  useEffect(() => {
+  // Sync draft when the preferences panel opens (footer Cookie Settings or Manage).
+  if (openPreferences !== wasOpenPreferences) {
+    setWasOpenPreferences(openPreferences);
     if (openPreferences) setDraft(preferences);
-  }, [openPreferences, preferences]);
+  }
+
+  // Persist only after Accept. Reject hides for this visit; banner returns next visit.
+  const visible =
+    ready && ((!decided && !sessionDismissed) || openPreferences);
 
   if (!visible) return null;
 
@@ -38,8 +45,9 @@ export default function CookieBanner() {
       <div className="cookie-banner-copy">
         <h2 id="cookie-banner-title">We use cookies</h2>
         <p id="cookie-banner-desc">
-          We use necessary cookies to run the site, and optional analytics and marketing
-          cookies to improve LLM Axis and measure campaigns.{" "}
+          We use cookies to understand visitors and measure key actions such as curriculum
+          downloads and payment progress. Accept analytics/marketing cookies to help us
+          improve LLM Axis.{" "}
           <Link href="/privacy-policy">Read our Privacy Policy</Link>.
         </p>
       </div>

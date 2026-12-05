@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { event as trackFbEvent } from "@/lib/fpixel";
 import { countries } from "@/lib/countries";
+import { trackCurriculumDownload } from "@/lib/tracking";
 import { useToast } from "@/components/ui/toast";
 
 const APPS_SCRIPT_URL =
@@ -64,16 +64,17 @@ export default function BrochureModal({ isOpen, onClose }: BrochureModalProps) {
         mode: "no-cors",
       });
 
-      trackFbEvent("Lead", {
-        content_name: "Gen AI Brochure Download",
-        source: "brochure_modal",
-      });
-
       // Auto-download after submit
       const link = document.createElement("a");
       link.href = "/Brochure1.pdf";
       link.download = "LLMAxis_Brochure.pdf";
       link.click();
+
+      trackCurriculumDownload({
+        source: "brochure_modal",
+        content_name: "Gen AI Brochure / Curriculum",
+        country: form.country,
+      });
 
       toast.success("Download started", "Your brochure is downloading. We'll be in touch soon!");
       setForm({

@@ -7,7 +7,7 @@ export const BLOG_FILTERS = [
   "Agentic AI",
   "Generative AI",
   "Machine Learning",
-  "Forward Deployed Engineering (FDA)",
+  "Forward Deployed Engineering (FDE)",
   "AI Automation",
   "Data Engineering",
   "AI Research",

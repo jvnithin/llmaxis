@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import { quoteEventPrice, formatEventPrice } from "@/lib/eventPrice";
 import { saveEventLeadToGoogleSheet } from "@/lib/googleSheets";
+import { sendPaymentConfirmationEmail } from "@/lib/mail/paymentConfirmation";
 import { sendMetaServerEvent } from "@/lib/metaConversions";
 
 // Required when next.config has output: "export" (APIs usable in `next dev` only).
@@ -107,6 +108,19 @@ export async function POST(req: Request) {
       value: quote?.amountMajor ?? (Number(process.env.EVENT_PRICE) || 1),
       currency: quote?.currency ?? process.env.EVENT_CURRENCY ?? "USD",
     }).catch(() => {});
+
+    if (email) {
+      sendPaymentConfirmationEmail({
+        name: name || "there",
+        email,
+        eventName: selectedEvent,
+        amount: quoteAmount,
+        paymentId,
+        orderId,
+      }).catch((error) => {
+        console.error("Payment confirmation email failed:", error);
+      });
+    }
 
     return Response.json({
       success: true,

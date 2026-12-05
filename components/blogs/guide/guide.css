@@ -115,6 +115,28 @@
   box-shadow: 0 8px 28px rgba(19, 27, 46, 0.05);
 }
 
+.guide-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.guide-kind-badge {
+  display: inline-flex;
+  margin: 0;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #f2f3ff;
+  color: #630ed4;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
 .guide-article header h1 {
   margin: 0;
   color: #12121a;
@@ -124,7 +146,7 @@
   line-height: 44px;
 }
 
-.guide-article header p {
+.guide-article header > p {
   margin: 14px 0 0;
   color: #4a4455;
   font-size: 17px;

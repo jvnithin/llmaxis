@@ -488,6 +488,11 @@ a.blog-card:hover {
   box-shadow: 0 10px 24px rgba(99, 14, 212, 0.12);
 }
 
+.blog-card-media {
+  position: relative;
+  overflow: visible;
+}
+
 .blog-cover {
   display: block;
   width: 100%;
@@ -495,6 +500,24 @@ a.blog-card:hover {
   object-fit: cover;
   border-radius: 12px;
   background: #efeaf8;
+}
+
+/* Beat .guide-share { position: relative } so the icon sits on the cover. */
+.blog-card-media > .blog-card-share.guide-share {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+}
+
+.blog-card-media > .blog-card-share .guide-share-trigger {
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 6px 16px rgba(19, 27, 46, 0.16);
+}
+
+.blog-card-media > .blog-card-share .guide-share-menu {
+  right: 0;
+  left: auto;
 }
 
 .blog-card-body {

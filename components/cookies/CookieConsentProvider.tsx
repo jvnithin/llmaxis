@@ -12,7 +12,9 @@ import {
 import {
   ACCEPTED_COOKIE_PREFERENCES,
   createUndecidedConsentState,
-  DEFAULT_COOKIE_PREFERENCES,
+  dismissBannerForSession,
+  hasAcceptedTracking,
+  isBannerDismissedThisSession,
   readCookieConsent,
   writeCookieConsent,
   type CookieConsentPreferences,
@@ -21,7 +23,10 @@ import {
 
 type CookieConsentContextValue = {
   ready: boolean;
+  /** True only after the visitor accepted analytics and/or marketing. */
   decided: boolean;
+  /** Hide main banner for this tab session after Reject (shows again next visit). */
+  sessionDismissed: boolean;
   preferences: CookieConsentPreferences;
   openPreferences: boolean;
   setOpenPreferences: (open: boolean) => void;
@@ -34,51 +39,86 @@ const CookieConsentContext = createContext<CookieConsentContextValue | null>(
   null,
 );
 
+function syncFromStorage(): {
+  state: CookieConsentState;
+  sessionDismissed: boolean;
+} {
+  return {
+    state: readCookieConsent(),
+    sessionDismissed: isBannerDismissedThisSession(),
+  };
+}
+
 export function CookieConsentProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [state, setState] = useState<CookieConsentState>(
     createUndecidedConsentState(),
   );
+  const [sessionDismissed, setSessionDismissed] = useState(false);
   const [openPreferences, setOpenPreferences] = useState(false);
 
   useEffect(() => {
-    setState(readCookieConsent());
-    setReady(true);
+    let cancelled = false;
+
+    const refresh = () => {
+      const latest = syncFromStorage();
+      if (cancelled) return;
+      setState(latest.state);
+      setSessionDismissed(latest.sessionDismissed);
+      setReady(true);
+    };
+
+    // Hydrate after mount asynchronously to avoid sync setState-in-effect lint.
+    const timer = window.setTimeout(refresh, 0);
 
     const onStorage = (event: StorageEvent) => {
-      if (event.key === null || event.key === "llmaxis_cookie_consent_v1") {
-        setState(readCookieConsent());
+      if (
+        event.key === null ||
+        event.key === "llmaxis_cookie_consent_v1" ||
+        event.key === "llmaxis_cookie_banner_dismissed_session"
+      ) {
+        refresh();
       }
     };
-    const onCustom = () => setState(readCookieConsent());
 
     window.addEventListener("storage", onStorage);
-    window.addEventListener("llmaxis:cookie-consent", onCustom);
+    window.addEventListener("llmaxis:cookie-consent", refresh);
     return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
       window.removeEventListener("storage", onStorage);
-      window.removeEventListener("llmaxis:cookie-consent", onCustom);
+      window.removeEventListener("llmaxis:cookie-consent", refresh);
     };
   }, []);
 
   const acceptAll = useCallback(() => {
     setState(writeCookieConsent(ACCEPTED_COOKIE_PREFERENCES));
+    setSessionDismissed(false);
     setOpenPreferences(false);
   }, []);
 
   const rejectNonEssential = useCallback(() => {
-    setState(writeCookieConsent(DEFAULT_COOKIE_PREFERENCES));
+    // Do not persist rejection — banner returns on the next visit.
+    dismissBannerForSession();
+    setState(createUndecidedConsentState());
+    setSessionDismissed(true);
     setOpenPreferences(false);
   }, []);
 
   const savePreferences = useCallback((preferences: CookieConsentPreferences) => {
-    setState(writeCookieConsent(preferences));
+    const next = writeCookieConsent(preferences);
+    setState(next);
+    setSessionDismissed(
+      !hasAcceptedTracking(preferences) ? isBannerDismissedThisSession() : false,
+    );
     setOpenPreferences(false);
   }, []);
 
   const value = useMemo<CookieConsentContextValue>(
     () => ({
       ready,
-      decided: state.decided,
+      decided: state.decided && hasAcceptedTracking(state.preferences),
+      sessionDismissed,
       preferences: state.preferences,
       openPreferences,
       setOpenPreferences,
@@ -90,6 +130,7 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
       ready,
       state.decided,
       state.preferences,
+      sessionDismissed,
       openPreferences,
       acceptAll,
       rejectNonEssential,

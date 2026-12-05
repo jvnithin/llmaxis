@@ -1,0 +1,38 @@
+.ai-news-page {
+  min-height: 100vh;
+  padding: 110px 16px 48px;
+  background:
+    radial-gradient(900px 420px at 12% 0%, rgba(82, 109, 255, 0.18), transparent 70%),
+    radial-gradient(700px 360px at 88% 8%, rgba(140, 84, 247, 0.14), transparent 70%),
+    #f7f8fc;
+}
+
+.ai-news-page-shell {
+  width: min(560px, 100%);
+  height: min(82vh, 820px);
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #526dff, #8c54f7);
+  box-shadow: 0 24px 60px rgba(53, 55, 104, 0.16);
+}
+
+.ai-news-page-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+}
+
+@media (max-width: 640px) {
+  .ai-news-page {
+    padding: 88px 0 0;
+  }
+
+  .ai-news-page-shell {
+    width: 100%;
+    height: calc(100vh - 88px);
+    border-radius: 0;
+  }
+}

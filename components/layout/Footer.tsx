@@ -55,7 +55,8 @@ const RESOURCE_LINKS = [
   { label: "Free Roadmaps", href: "/blogs?tab=roadmaps" },
   { label: "Articles", href: "/blogs?tab=articles" },
   { label: "Chat Prompts", href: "/prompts" },
-];
+  { label: "AI news and updates", href: "/ai-news" },
+]
 
 export default function Footer() {
   const pathname = usePathname();

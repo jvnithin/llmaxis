@@ -1,7 +1,12 @@
-export const metadata = {
-  title: "Terms and Conditions | LLM Axis",
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Terms and Conditions",
   description:
     "Read the terms and conditions for using LLM Axis services, programs, and website.",
+  alternates: {
+    canonical: "/terms-and-conditions",
+  },
 };
 
 export default function TermsPage() {

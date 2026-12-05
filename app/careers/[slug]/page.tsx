@@ -26,7 +26,7 @@ export async function generateMetadata({
     title: `${detail.fullTitle} | Careers at LLM Axis`,
     description: detail.summary,
     alternates: {
-      canonical: `https://llmaxis.in/careers/${slug}`,
+      canonical: `/careers/${slug}`,
     },
   };
 }

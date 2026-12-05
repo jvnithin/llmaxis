@@ -1,5 +1,15 @@
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import AppLayout from "@/components/layout/AppLayout";
+import JsonLd from "@/components/seo/JsonLd";
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_LOCALE,
+  SITE_NAME,
+  SITE_URL,
+  organizationJsonLd,
+  websiteJsonLd,
+} from "@/lib/seo";
 import { JetBrains_Mono, Manrope, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -31,55 +41,61 @@ const jetbrainsMono = JetBrains_Mono({
   preload: false,
 });
 
-export const metadata = {
-  metadataBase: new URL("https://llmaxis.in"),
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#526dff",
+};
 
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "LLM Axis - AI Learning & Product Development",
-    template: "%s | LLM Axis",
+    default: `${SITE_NAME} | AI Training, Projects & Career Growth`,
+    template: `%s | ${SITE_NAME}`,
   },
-
   description:
-    "Learn AI by building real-world projects. Join LLM Axis to become job-ready with expert mentorship and hands-on experience.",
-
+    "Learn Generative AI and Agentic AI with hands-on projects, expert mentorship, career roadmaps, and AI talent services from LLM Axis.",
+  applicationName: SITE_NAME,
   keywords: [
-    "AI course",
-    "AI bootcamp India",
-    "learn artificial intelligence",
-    "full stack AI",
-    "AI projects",
-    "AI training with placement",
-    "AI development company India",
+    "AI training",
+    "Generative AI course",
+    "Agentic AI program",
+    "AI bootcamp",
+    "AI career roadmaps",
+    "learn AI with projects",
+    "AI corporate training",
+    "hire AI talent",
   ],
-
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "education",
   alternates: {
-    canonical: "https://llmaxis.in",
+    canonical: "/",
   },
-
   openGraph: {
-    title: "LLM Axis - AI Learning & Product Development",
+    title: `${SITE_NAME} | AI Training, Projects & Career Growth`,
     description:
-      "Build real-world AI projects and become job-ready with LLM Axis.",
-    url: "https://llmaxis.in",
-    siteName: "LLM Axis",
+      "Build real-world Generative AI and Agentic AI skills with mentorship, portfolio projects, and career support.",
+    url: SITE_URL,
+    siteName: SITE_NAME,
     images: [
       {
-        url: "/logo.jpeg",
+        url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 630,
+        alt: `${SITE_NAME} logo`,
       },
     ],
-    locale: "en_IN",
+    locale: SITE_LOCALE,
     type: "website",
   },
-
   twitter: {
     card: "summary_large_image",
-    title: "LLM Axis - AI Bootcamp",
-    description: "Build real-world AI projects and become job-ready.",
-    images: ["/og-image.png"],
+    title: `${SITE_NAME} | AI Training & Career Growth`,
+    description: "Learn AI by building real projects with expert mentorship.",
+    images: [DEFAULT_OG_IMAGE],
   },
-
   robots: {
     index: true,
     follow: true,
@@ -91,18 +107,17 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-
   icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon.ico" },
-    ],
+    icon: [{ url: "/favicon.ico", sizes: "any" }],
     shortcut: "/favicon.ico",
     apple: "/favicon.ico",
   },
-
   verification: {
-    google: "2fLL8yF7-HtGGRh...",
+    // Keep existing Search Console token if present in env; avoid truncating hard-coded values.
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+  },
+  other: {
+    "format-detection": "telephone=no",
   },
 };
 
@@ -115,14 +130,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={fontVars}>
-      <head>
-        <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="any" />
-        <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
-        <link rel="apple-touch-icon" href="/favicon.ico" />
-      </head>
-      <body
-        className={`${jakarta.className} antialiased text-[#0F172A] bg-white`}
-      >
+      <body className={`${jakarta.className} antialiased text-[#0F172A] bg-white`}>
+        <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         <AppLayout>{children}</AppLayout>
       </body>
     </html>

@@ -1,0 +1,82 @@
+.guide-share {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.guide-share-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid #ddd8ec;
+  border-radius: 999px;
+  background: #fff;
+  color: #3d3550;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.guide-share.is-icon .guide-share-trigger {
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 6px 18px rgba(19, 27, 46, 0.12);
+}
+
+.guide-share-trigger:hover,
+.guide-share-trigger:focus-visible {
+  border-color: #c4b5e8;
+  background: #f7f3ff;
+  color: #630ed4;
+  outline: none;
+}
+
+.guide-share-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  display: grid;
+  min-width: 168px;
+  padding: 6px;
+  border: 1px solid #e4dff0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 16px 36px rgba(19, 27, 46, 0.14);
+}
+
+.guide-share-menu a,
+.guide-share-menu button {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #2c2740;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.guide-share-menu a:hover,
+.guide-share-menu button:hover,
+.guide-share-menu a:focus-visible,
+.guide-share-menu button:focus-visible {
+  background: #f4f1fc;
+  color: #630ed4;
+  outline: none;
+}

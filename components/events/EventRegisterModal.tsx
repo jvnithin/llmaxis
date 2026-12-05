@@ -1,8 +1,14 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { X, CheckCircle2, Lock, ShieldCheck, AlertCircle } from "lucide-react";
-import { event as trackFbEvent } from "@/lib/fpixel";
+import { X, Check, Lock, ShieldCheck, AlertCircle } from "lucide-react";
+import {
+  trackPaymentCancelled,
+  trackPaymentCompleted,
+  trackPaymentFailed,
+  trackPaymentInitiated,
+  trackPaymentViewContent,
+} from "@/lib/tracking";
 import {
   countries,
   getCountry,
@@ -128,10 +134,6 @@ export default function EventRegisterModal({
 
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [paymentInfo, setPaymentInfo] = useState<{
-    paymentId: string;
-    amount: string;
-  } | null>(null);
   const [error, setError] = useState("");
   const [pricing, setPricing] = useState<PricingQuote | null>(null);
   const [geoApplied, setGeoApplied] = useState(false);
@@ -266,7 +268,7 @@ export default function EventRegisterModal({
       }
 
       setGeoApplied(true);
-      trackFbEvent("ViewContent", {
+      trackPaymentViewContent({
         content_name: eventName,
         content_category: "Registration",
         currency: result.quote.currency,
@@ -398,15 +400,9 @@ export default function EventRegisterModal({
         throw new Error("Invalid payment amount. Please reselect your country and try again.");
       }
 
-      trackFbEvent("Lead", {
+      trackPaymentInitiated({
         content_name: eventName,
         content_category: "Registration",
-        currency: orderCurrency,
-        value: amountMajor,
-      });
-
-      trackFbEvent("InitiateCheckout", {
-        content_name: eventName,
         currency: orderCurrency,
         value: amountMajor,
         num_items: 1,
@@ -465,12 +461,15 @@ export default function EventRegisterModal({
               event: eventName,
             });
 
-            trackFbEvent("Purchase", {
+            trackPaymentCompleted({
               content_name: eventName,
               currency: orderCurrency,
               value: amountMajor,
               transaction_id: response.razorpay_payment_id,
             });
+
+            const paidOrderId =
+              response.razorpay_order_id || backendOrderId || "client_checkout";
 
             if (response.razorpay_signature && backendOrderId) {
               fetch("/api/events/verify-payment", {
@@ -489,19 +488,25 @@ export default function EventRegisterModal({
                   event: eventName,
                 }),
               }).catch(() => {});
+            } else {
+              // Static/client checkout has no verify-payment path — email directly.
+              fetch("/api/events/send-payment-email", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  name: form.name.trim(),
+                  email: form.email.trim(),
+                  event: eventName,
+                  amount: amountFormatted,
+                  paymentId: response.razorpay_payment_id,
+                  orderId: paidOrderId,
+                }),
+              }).catch(() => {});
             }
 
-            setPaymentInfo({
-              paymentId: response.razorpay_payment_id,
-              amount: amountFormatted,
-            });
             setSubmitted(true);
           } catch (err) {
             console.error("Payment confirmation error:", err);
-            setPaymentInfo({
-              paymentId: response.razorpay_payment_id,
-              amount: amountFormatted,
-            });
             setSubmitted(true);
           } finally {
             setLoading(false);
@@ -510,6 +515,12 @@ export default function EventRegisterModal({
         modal: {
           ondismiss: function () {
             setLoading(false);
+            trackPaymentCancelled({
+              content_name: eventName,
+              currency: orderCurrency,
+              value: amountMajor,
+              order_id: backendOrderId || "client_checkout",
+            });
             sendToGoogleSheet({
               name: form.name.trim(),
               email: form.email.trim(),
@@ -536,6 +547,12 @@ export default function EventRegisterModal({
       }).Razorpay(options);
       razorpayInstance.on("payment.failed", function (response) {
         setLoading(false);
+        trackPaymentFailed({
+          content_name: eventName,
+          currency: orderCurrency,
+          value: amountMajor,
+          error_message: response.error?.description || "Transaction declined",
+        });
         setError(`Payment failed: ${response.error?.description || "Transaction declined"}`);
       });
 
@@ -551,7 +568,6 @@ export default function EventRegisterModal({
     onClose();
     setTimeout(() => {
       setSubmitted(false);
-      setPaymentInfo(null);
       setPricing(null);
       setGeoApplied(false);
       setForm({
@@ -573,49 +589,72 @@ export default function EventRegisterModal({
       onClick={handleClose}
     >
       <div
-        className="bg-white rounded-2xl md:rounded-3xl shadow-2xl w-full max-w-md p-6 sm:p-8 relative border border-slate-100 max-h-[92vh] overflow-y-auto"
+        className={`${
+          submitted
+            ? "bg-[#f3f3f3] rounded-3xl shadow-2xl w-full max-w-lg p-7 sm:p-10"
+            : "bg-white rounded-2xl md:rounded-3xl shadow-2xl w-full max-w-md p-6 sm:p-8 border border-slate-100"
+        } relative max-h-[92vh] overflow-y-auto`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close button */}
         <button
           onClick={handleClose}
-          className="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+          className="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-slate-600 hover:bg-black/5 transition cursor-pointer"
           aria-label="Close"
         >
           <X className="w-5 h-5" />
         </button>
 
         {submitted ? (
-          <div className="text-center py-6 space-y-4">
-            <div className="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-xs">
-              <CheckCircle2 className="w-8 h-8" />
-            </div>
-            <div>
-              <h3 className="text-xl font-bold text-slate-900">
-                Payment &amp; Registration Successful!
+          <div className="pt-2 pb-1 font-sans text-[#1a1a1a]">
+            <div className="text-center">
+              <div className="mx-auto flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#1f9d55] shadow-sm">
+                <Check className="h-7 w-7 text-white" strokeWidth={3} />
+              </div>
+              <h3 className="mt-5 text-[28px] font-bold leading-tight tracking-tight text-[#1f9d55] sm:text-[32px]">
+                Payment Successful!
               </h3>
-              <p className="text-slate-600 text-sm mt-2 leading-relaxed">
-                You are registered for <span className="font-semibold text-purple-700">{eventName}</span>.
+              <p className="mt-3 text-[22px] font-bold leading-snug text-[#111111] sm:text-[24px]">
+                Welcome to LLM Axis!
               </p>
-              {paymentInfo?.paymentId && (
-                <div className="mt-3 bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-600">
-                  <p className="font-medium text-slate-800">
-                    Payment ID: <span className="font-mono text-purple-700">{paymentInfo.paymentId}</span>
-                  </p>
-                  <p className="text-slate-500 mt-0.5">Amount Paid: {paymentInfo.amount}</p>
-                </div>
-              )}
+              <p className="mx-auto mt-3 max-w-[34ch] text-[15px] leading-relaxed text-[#6b7280]">
+                Your payment has been successfully received. We&apos;re excited to
+                have you onboard!
+              </p>
             </div>
 
-            <div className="pt-3">
-              <button
-                type="button"
-                onClick={handleClose}
-                className="w-full border border-slate-200 text-slate-700 hover:bg-slate-50 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer"
-              >
-                Done
-              </button>
+            <div className="my-7 h-px w-full bg-[#d9d9d9]" />
+
+            <div className="space-y-6 text-left">
+              <div>
+                <h4 className="text-[17px] font-bold text-[#111111]">What&apos;s next?</h4>
+                <p className="mt-2 text-[15px] leading-relaxed text-[#222222]">
+                  Your enrollment confirmation and program-related instructions will
+                  be shared with you through your registered email address.
+                </p>
+                <p className="mt-3 text-[15px] leading-relaxed text-[#222222]">
+                  Please keep an eye on your inbox for further updates.
+                </p>
+              </div>
+
+              <div>
+                <h4 className="text-[17px] font-bold text-[#111111]">Need assistance?</h4>
+                <p className="mt-2 text-[15px] leading-relaxed text-[#222222]">
+                  Contact us at{" "}
+                  <a
+                    href="mailto:team@llmaxis.in"
+                    className="text-[#222222] no-underline"
+                  >
+                    team@llmaxis.in
+                  </a>
+                </p>
+                <p className="mt-2 text-[13px] text-[#9ca3af]">LLM Axis Private Limited</p>
+              </div>
             </div>
+
+            <p className="mt-8 text-center text-[16px] font-bold tracking-tight text-[#111111]">
+              Build With AI. Build What&apos;s Next.
+            </p>
           </div>
         ) : (
           <>

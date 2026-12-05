@@ -1,7 +1,12 @@
-export const metadata = {
-  title: "Privacy Policy | LLM Axis",
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
   description:
     "How LLM Axis Private Limited collects, uses, stores, and protects personal information.",
+  alternates: {
+    canonical: "/privacy-policy",
+  },
 };
 
 export default function PrivacyPolicyPage() {

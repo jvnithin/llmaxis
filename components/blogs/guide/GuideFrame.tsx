@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
+import ShareButton from "@/components/blogs/ShareButton";
 import ExternalLinkProvider from "@/components/blogs/guide/external-link/ExternalLinkProvider";
 import GuideMobileActions from "@/components/blogs/guide/GuideMobileActions";
 
@@ -13,12 +14,16 @@ export default function GuideFrame({
   toc,
   body,
   aside,
+  slug,
+  kind = "article",
 }: {
   title: string;
   description: string;
   toc: TocItem[];
   body: ReactNode;
   aside: ReactNode;
+  slug: string;
+  kind?: "roadmap" | "article";
 }) {
   const [active, setActive] = useState(toc[0]?.id ?? "");
 
@@ -75,6 +80,18 @@ export default function GuideFrame({
             </nav>
             <article className="guide-article">
               <header>
+                <div className="guide-header-top">
+                  <p className="guide-kind-badge">
+                    {kind === "roadmap" ? "Roadmap" : "Article"}
+                  </p>
+                  <ShareButton
+                    title={title}
+                    text={description}
+                    url={`/blogs/${slug}`}
+                    kind={kind}
+                    variant="button"
+                  />
+                </div>
                 <h1>{title}</h1>
                 {description ? <p key="guide-description">{description}</p> : null}
               </header>

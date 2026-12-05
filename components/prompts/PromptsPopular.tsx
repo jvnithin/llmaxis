@@ -8,24 +8,12 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import Link from "next/link";
+import ShareButton from "@/components/blogs/ShareButton";
 import {
   EXPLORE_PROMPT_COUNT,
   listAllPrompts,
   type ExplorePrompt,
 } from "./explore/explore-data";
-
-function BookmarkIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path
-        d="M4 2.5h8a.5.5 0 0 1 .5.5v10.2l-4.25-2.4L4 13.2V3a.5.5 0 0 1 .5-.5Z"
-        stroke="#94A3B8"
-        strokeWidth="1.3"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 function ChevronIcon({ direction }: { direction: "left" | "right" }) {
   return (
@@ -360,11 +348,22 @@ function PopularCard({
   prompt: ExplorePrompt;
   inertCopy?: boolean;
 }) {
-  return (
-    <article className="prompts-popular-card">
+  const body = (
+    <>
       <div className="prompts-popular-top">
         <span className="prompts-popular-tag">{prompt.subcategoryTitle}</span>
-        <BookmarkIcon />
+        {inertCopy ? (
+          <span className="prompts-popular-share is-inert" aria-hidden="true" />
+        ) : (
+          <ShareButton
+            className="prompts-popular-share"
+            title={prompt.title}
+            text={prompt.description}
+            url={`/prompts/${prompt.slug}`}
+            kind="prompt"
+            variant="icon"
+          />
+        )}
       </div>
       <h3>{prompt.title}</h3>
       <p>{prompt.description}</p>
@@ -372,14 +371,22 @@ function PopularCard({
         <span>
           {prompt.level} · {prompt.time}
         </span>
-        {inertCopy ? (
-          <span className="prompts-popular-footer-link">View prompt →</span>
-        ) : (
-          <Link href={`/prompts/${prompt.slug}`} draggable={false}>
-            View prompt →
-          </Link>
-        )}
+        <span className="prompts-popular-footer-link">View prompt →</span>
       </div>
-    </article>
+    </>
+  );
+
+  if (inertCopy) {
+    return <article className="prompts-popular-card">{body}</article>;
+  }
+
+  return (
+    <Link
+      href={`/prompts/${prompt.slug}`}
+      className="prompts-popular-card"
+      draggable={false}
+    >
+      {body}
+    </Link>
   );
 }

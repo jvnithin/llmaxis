@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     "Join LLM Axis. Explore open roles across Engineering & Training, Sales & Business Development, and Marketing & Communications.",
   alternates: {
-    canonical: "https://llmaxis.in/careers",
+    canonical: "/careers",
   },
 };
 

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import AiNewsModal from "@/components/resources/AiNewsModal";
 import "./navbar.css";
 
 function canHoverResources() {
@@ -15,6 +16,7 @@ const SHOW_RESOURCES_NAV = true;
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
+  const [aiNewsOpen, setAiNewsOpen] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const resourcesRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
@@ -42,6 +44,7 @@ export default function Navbar() {
   useEffect(() => {
     setOpen(false);
     setResourcesOpen(false);
+    setAiNewsOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -63,6 +66,7 @@ export default function Navbar() {
 
   return (
     <header className="site-header">
+      <AiNewsModal open={aiNewsOpen} onClose={() => setAiNewsOpen(false)} />
       <div className="nav-wrap">
         {/* Brand Logo (from newllm2) */}
         <Link className="brand" href="/" aria-label="LLM Axis home">
@@ -97,7 +101,7 @@ export default function Navbar() {
             Our Programs
           </Link>
           {SHOW_RESOURCES_NAV ? <div
-            className={`nav-dropdown${resourcesOpen ? " is-open" : ""}${pathname.startsWith("/blogs") || pathname.startsWith("/prompts") ? " is-current" : ""}`}
+            className={`nav-dropdown${resourcesOpen ? " is-open" : ""}${pathname.startsWith("/blogs") || pathname.startsWith("/prompts") || pathname.startsWith("/ai-news") ? " is-current" : ""}`}
             ref={resourcesRef}
             onMouseEnter={() => {
               if (canHoverResources()) openResources();
@@ -206,6 +210,26 @@ export default function Navbar() {
                     </span>
                     Free Prompts Library
                   </Link>
+                  <button
+                    type="button"
+                    className="resource-card"
+                    onClick={() => {
+                      setResourcesOpen(false);
+                      setOpen(false);
+                      setAiNewsOpen(true);
+                    }}
+                  >
+                    <span className="resource-icon resource-icon-news" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M4 22h16a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3" />
+                        <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                        <path d="M2 13h10" />
+                        <path d="M2 17h6" />
+                        <path d="M2 21h8" />
+                      </svg>
+                    </span>
+                    AI news and updates
+                  </button>
                 </div>
               </div>
             </div>

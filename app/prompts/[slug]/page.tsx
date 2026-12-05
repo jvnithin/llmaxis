@@ -26,7 +26,7 @@ export async function generateMetadata({
     title: `${prompt.title} | AI Prompt`,
     description: prompt.summary,
     alternates: {
-      canonical: `https://llmaxis.in/prompts/${slug}`,
+      canonical: `/prompts/${slug}`,
     },
   };
 }
