@@ -1,21 +1,12 @@
 import type { Metadata } from "next";
-import { SITE_NAME, absoluteUrl } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Hire Industry-Ready AI Talent",
+export const metadata: Metadata = pageMetadata({
+  title: "Hire AI Talent and AI Solutions",
   description:
-    "Hire pre-vetted AI engineers trained on real-world Generative AI and Agentic AI projects with LLM Axis.",
-  alternates: {
-    canonical: "/hire",
-  },
-  openGraph: {
-    title: `Hire AI Talent | ${SITE_NAME}`,
-    description:
-      "Access industry-ready AI talent trained on practical projects with LLM Axis.",
-    url: absoluteUrl("/hire"),
-    siteName: SITE_NAME,
-  },
-};
+    "Hire industry-ready AI engineers from LLM Axis, or talk with the team about practical AI solutions for business workflows.",
+  path: "/hire",
+});
 
 export default function HireLayout({
   children,

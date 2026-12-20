@@ -1026,7 +1026,7 @@ Whether you are a student, a recent graduate, an experienced IT professional, or
 
 **You do not just understand AI concepts. You can use them to build practical solutions.**
 
-If you are developing skills for Generative AI, Agentic AI, and AI engineering roles, explore the practical learning programs and project-based approach at [[LLM Axis]{.underline}](https://llmaxis.in/).
+If you are developing skills for Generative AI, Agentic AI, and AI engineering roles, explore the practical learning programs and project-based approach at [[LLM Axis]{.underline}](https://www.llmaxis.in/).
 
 ## **References and Further Reading**
 

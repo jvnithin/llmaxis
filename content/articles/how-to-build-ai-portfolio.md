@@ -1101,7 +1101,7 @@ Start with three projects. Make each one complete. Document what you built. Show
 
 Your portfolio should make it easy for someone to see not only what you have learned, but what you can actually build.
 
-**Build the skills behind your portfolio with LLM Axis.** Explore practical learning in Generative AI, Agentic AI, RAG, multi-agent systems, and real-world AI projects at [[LLM Axis]{.underline}](https://llmaxis.in/).
+**Build the skills behind your portfolio with LLM Axis.** Explore practical learning in Generative AI, Agentic AI, RAG, multi-agent systems, and real-world AI projects at [[LLM Axis]{.underline}](https://www.llmaxis.in/).
 
 ## **References and Further Reading**
 

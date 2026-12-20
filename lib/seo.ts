@@ -1,4 +1,8 @@
-export const SITE_URL = "https://llmaxis.in";
+import type { Metadata } from "next";
+
+// Apex llmaxis.in 307-redirects to www. Canonicals, sitemap, and JSON-LD must use
+// the host Google actually crawls, or Search Console leaves the www URLs unindexed.
+export const SITE_URL = "https://www.llmaxis.in";
 export const SITE_NAME = "LLM Axis";
 export const SITE_LEGAL_NAME = "LLM Axis Private Limited";
 export const SITE_EMAIL = "team@llmaxis.in";
@@ -23,7 +27,7 @@ export function absoluteUrl(path = "/") {
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["EducationalOrganization", "Organization"],
     "@id": `${SITE_URL}/#organization`,
     name: SITE_NAME,
     legalName: SITE_LEGAL_NAME,
@@ -32,8 +36,9 @@ export function organizationJsonLd() {
     email: SITE_EMAIL,
     telephone: SITE_PHONE,
     foundingDate: "2024",
+    areaServed: "Worldwide",
     description:
-      "LLM Axis provides Generative AI and Agentic AI training, career resources, corporate AI programs, and AI talent services.",
+      "LLM Axis provides AI training in Generative AI, Agentic AI, and Forward Deployed Engineer skills, plus career resources, corporate programs, and AI talent services.",
     address: {
       "@type": "PostalAddress",
       ...SITE_ADDRESS,
@@ -69,26 +74,111 @@ export function websiteJsonLd() {
   };
 }
 
-export function courseJsonLd() {
+export function courseJsonLd(input?: {
+  name?: string;
+  description?: string;
+  path?: string;
+}) {
+  const path = input?.path ?? "/learning";
   return {
     "@context": "https://schema.org",
     "@type": "Course",
-    name: "12-Week GenAI & Agentic AI Program",
+    name: input?.name ?? "12-Week Generative AI and Agentic AI Program",
     description:
-      "Hands-on Generative AI and Agentic AI program with portfolio projects, mentorship, and job-ready skills.",
+      input?.description ??
+      "Hands-on AI training covering Generative AI, Agentic AI, RAG, and Forward Deployed Engineer skills, with portfolio projects and mentorship.",
     provider: {
-      "@type": "Organization",
+      "@type": "EducationalOrganization",
       name: SITE_NAME,
       sameAs: SITE_URL,
     },
-    url: absoluteUrl("/learning"),
+    url: absoluteUrl(path),
     educationalLevel: "Professional",
     inLanguage: "en",
-    offers: {
-      "@type": "Offer",
-      category: "Paid",
-      url: absoluteUrl("/learning"),
-      availability: "https://schema.org/InStock",
+    timeRequired: "P12W",
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode: "online",
+      courseWorkload: "P12W",
+    },
+  };
+}
+
+export function webpageJsonLd(input: {
+  name: string;
+  description: string;
+  path: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: input.name,
+    description: input.description,
+    url: absoluteUrl(input.path),
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: { "@id": `${SITE_URL}/#organization` },
+    inLanguage: "en",
+  };
+}
+
+export function faqJsonLd(items: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+export function pageMetadata(input: {
+  title: string;
+  description: string;
+  path: string;
+  absoluteTitle?: boolean;
+  type?: "website" | "article";
+}): Metadata {
+  const url = absoluteUrl(input.path);
+  const socialTitle = input.absoluteTitle
+    ? input.title
+    : `${input.title} | ${SITE_NAME}`;
+
+  return {
+    title: input.absoluteTitle ? { absolute: input.title } : input.title,
+    description: input.description,
+    alternates: {
+      canonical: input.path,
+    },
+    openGraph: {
+      title: socialTitle,
+      description: input.description,
+      url,
+      siteName: SITE_NAME,
+      locale: SITE_LOCALE,
+      type: input.type ?? "website",
+      images: [
+        {
+          url: DEFAULT_OG_IMAGE,
+          width: 1200,
+          height: 630,
+          alt: `${SITE_NAME} logo`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: socialTitle,
+      description: input.description,
+      images: [DEFAULT_OG_IMAGE],
+    },
+    robots: {
+      index: true,
+      follow: true,
     },
   };
 }

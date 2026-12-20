@@ -1193,7 +1193,7 @@ For anyone pursuing a career in AI engineering, understanding multi-agent archit
 
 At **LLM Axis**, our GenAI & Agentic AI learning pathway focuses on practical AI engineering concepts, including LLM applications, RAG, agentic workflows, multi-agent systems, and hands-on projects.
 
-Explore our programs at [[LLM Axis]{.underline}](https://llmaxis.in/) and take the next step toward building AI-powered applications.
+Explore our programs at [[LLM Axis]{.underline}](https://www.llmaxis.in/) and take the next step toward building AI-powered applications.
 
 ## **References and Further Reading**
 

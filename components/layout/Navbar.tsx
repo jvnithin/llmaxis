@@ -20,7 +20,11 @@ export default function Navbar() {
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const resourcesRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
-  const isLearning = pathname === "/learning" || pathname === "/programs";
+  const isLearning =
+    pathname === "/learning" ||
+    pathname === "/programs" ||
+    pathname === "/ai-training" ||
+    pathname === "/fde-training";
 
   const clearCloseTimer = () => {
     if (closeTimer.current) {

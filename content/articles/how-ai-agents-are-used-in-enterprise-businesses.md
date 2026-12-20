@@ -1398,7 +1398,7 @@ The opportunity is to become an engineer who can identify a real business proble
 
 **Explore practical AI learning and career development resources at LLM Axis:**
 
-[[https://llmaxis.in/]{.underline}](https://llmaxis.in/)
+[[https://www.llmaxis.in/]{.underline}](https://www.llmaxis.in/)
 
 ## **References and Further Reading**
 

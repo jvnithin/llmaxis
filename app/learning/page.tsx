@@ -1,8 +1,9 @@
 "use client";
 
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Icon, { IconName } from "@/components/home/Icon";
 import Navbar from "@/components/layout/Navbar";
@@ -101,12 +102,25 @@ function getScrollProgress() {
   return scrollTop / maxScroll;
 }
 
+function BrochureSearchSync({ onOpen }: { onOpen: () => void }) {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  // Navbar "Get Started" → /learning?brochure=1 opens the curriculum download modal.
+  useEffect(() => {
+    const brochure = searchParams.get("brochure");
+    if (brochure !== "1" && brochure?.toLowerCase() !== "true") return;
+
+    onOpen();
+    router.replace(pathname || "/learning", { scroll: false });
+  }, [searchParams, router, pathname, onOpen]);
+
+  return null;
+}
+
 export default function ProgramsPage() {
-  return (
-    <Suspense fallback={<div className="app" aria-busy="true" />}>
-      <ProgramsPageContent />
-    </Suspense>
-  );
+  return <ProgramsPageContent />;
 }
 
 function ProgramsPageContent() {
@@ -117,25 +131,14 @@ function ProgramsPageContent() {
   const modalOpenRef = useRef(false);
   const enrollModalOpenRef = useRef(false);
   const autoOpenedRef = useRef(false);
-  const searchParams = useSearchParams();
-  const router = useRouter();
-  const pathname = usePathname();
-
   modalOpenRef.current = modalOpen;
   enrollModalOpenRef.current = enrollModalOpen;
 
-  // Navbar "Get Started" → /learning?brochure=1 opens the curriculum download modal.
-  useEffect(() => {
-    const brochure = searchParams.get("brochure");
-    if (brochure !== "1" && brochure?.toLowerCase() !== "true") return;
-
+  const openBrochureFromQuery = useCallback(() => {
     setEnrollModalOpen(false);
     setModalOpen(true);
     autoOpenedRef.current = true;
-
-    // Keep the programs page URL clean after opening.
-    router.replace(pathname || "/learning", { scroll: false });
-  }, [searchParams, router, pathname]);
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -250,6 +253,9 @@ function ProgramsPageContent() {
 
   return (
     <div className="programs-page" id="top" ref={appRef}>
+      <Suspense fallback={null}>
+        <BrochureSearchSync onOpen={openBrochureFromQuery} />
+      </Suspense>
       <div className="cursor-glow" aria-hidden="true" />
       <BrochureModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
       <EventRegisterModal
@@ -278,13 +284,16 @@ function ProgramsPageContent() {
             </p>
 
             <h1 className="reveal">
-              Get job-ready for the AI-powered <span>future.</span>
+              Build practical AI skills for the AI-powered <span>future.</span>
             </h1>
 
             <p className="reveal">
               Learn to design, build, and deploy real-world Generative AI and
               Agentic AI applications through hands-on projects, expert
-              mentorship, and a practical 12-week learning journey.
+              mentorship, and a practical 12-week learning journey. Review{" "}
+              <Link href="/ai-training">AI training</Link> or{" "}
+              <Link href="/fde-training">Forward Deployed Engineer training</Link>{" "}
+              before you enroll.
             </p>
 
             <div className="program-hero-actions reveal">

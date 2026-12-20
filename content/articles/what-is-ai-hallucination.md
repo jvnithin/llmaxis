@@ -935,7 +935,7 @@ As businesses move toward RAG applications, enterprise AI assistants, and Agenti
 
 **Want to move beyond experimenting with AI tools and learn how to build reliable AI applications?**
 
-Explore the practical AI learning pathways at [[LLM Axis]{.underline}](https://llmaxis.in/). Develop your understanding of LLMs, RAG, context engineering, AI agents, and real-world AI application development.
+Explore the practical AI learning pathways at [[LLM Axis]{.underline}](https://www.llmaxis.in/). Develop your understanding of LLMs, RAG, context engineering, AI agents, and real-world AI application development.
 
 ## **References and Further Reading**
 

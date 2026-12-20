@@ -5,6 +5,7 @@ import {
   getPromptDetail,
   promptDetailSlugs,
 } from "@/components/prompts/detail/detail-data";
+import { pageMetadata } from "@/lib/seo";
 import "@/components/prompts/prompts.css";
 
 export function generateStaticParams() {
@@ -22,13 +23,11 @@ export async function generateMetadata({
   const prompt = getPromptDetail(slug);
   if (!prompt) return {};
 
-  return {
+  return pageMetadata({
     title: `${prompt.title} | AI Prompt`,
     description: prompt.summary,
-    alternates: {
-      canonical: `/prompts/${slug}`,
-    },
-  };
+    path: `/prompts/${slug}`,
+  });
 }
 
 export default async function PromptDetailPage({

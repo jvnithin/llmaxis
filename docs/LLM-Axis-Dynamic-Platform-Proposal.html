@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LLM Axis — Dynamic Learning Platform Proposal</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --soft: #f8fafc;
+      --brand: #0f3d5c;
+      --accent: #0e7490;
+      --good: #047857;
+      --warn: #b45309;
+    }
+
+    * { box-sizing: border-box; }
+
+    @page {
+      size: A4;
+      margin: 16mm 14mm 16mm 14mm;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      color: var(--ink);
+      background: #fff;
+      font-family: "Segoe UI", Calibri, Arial, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.45;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      page-break-after: always;
+      break-after: page;
+      min-height: 250mm;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Cover */
+    .cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 250mm;
+      padding: 8mm 4mm;
+      background:
+        linear-gradient(160deg, #0f3d5c 0%, #155e75 48%, #0e7490 100%);
+      color: #fff;
+      border-radius: 0;
+      margin: -2mm;
+      padding: 22mm 16mm;
+    }
+
+    .cover-kicker {
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-size: 9pt;
+      opacity: 0.85;
+      font-weight: 600;
+    }
+
+    .cover h1 {
+      margin: 18mm 0 6mm;
+      font-size: 28pt;
+      line-height: 1.15;
+      font-weight: 700;
+      max-width: 140mm;
+    }
+
+    .cover .subtitle {
+      font-size: 13pt;
+      max-width: 145mm;
+      opacity: 0.95;
+      line-height: 1.4;
+    }
+
+    .cover-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8mm;
+      margin-top: 28mm;
+      padding-top: 8mm;
+      border-top: 1px solid rgba(255,255,255,0.28);
+      font-size: 9.5pt;
+    }
+
+    .cover-meta strong {
+      display: block;
+      opacity: 0.7;
+      font-weight: 600;
+      margin-bottom: 2mm;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 8pt;
+    }
+
+    /* Typography */
+    h2 {
+      margin: 0 0 4mm;
+      color: var(--brand);
+      font-size: 16pt;
+      line-height: 1.2;
+    }
+
+    h3 {
+      margin: 6mm 0 2.5mm;
+      color: var(--brand);
+      font-size: 12pt;
+    }
+
+    p { margin: 0 0 3mm; color: var(--muted); }
+
+    .lead {
+      font-size: 11.5pt;
+      color: var(--ink);
+      margin-bottom: 5mm;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 2mm;
+    }
+
+    /* Layout helpers */
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--brand);
+      padding-bottom: 2.5mm;
+      margin-bottom: 6mm;
+    }
+
+    .header-bar .doc-id {
+      color: var(--muted);
+      font-size: 8.5pt;
+    }
+
+    .footer-note {
+      margin-top: 8mm;
+      padding-top: 3mm;
+      border-top: 1px solid var(--line);
+      color: #94a3b8;
+      font-size: 8pt;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4mm;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 3.5mm;
+    }
+
+    .card {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 3mm;
+      padding: 4mm 4.5mm;
+    }
+
+    .card h4 {
+      margin: 0 0 1.5mm;
+      font-size: 10.5pt;
+      color: var(--ink);
+    }
+
+    .card p, .card li {
+      font-size: 9.5pt;
+      margin: 0;
+    }
+
+    .card.brand {
+      background: #ecfeff;
+      border-color: #a5f3fc;
+    }
+
+    .card.good {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+
+    .card.warn {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    ul.clean {
+      margin: 0;
+      padding-left: 4.5mm;
+    }
+
+    ul.clean li {
+      margin-bottom: 1.4mm;
+      color: var(--muted);
+    }
+
+    ul.clean li strong { color: var(--ink); }
+
+    .compare {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 3mm 0 5mm;
+      font-size: 9.5pt;
+    }
+
+    .compare th, .compare td {
+      border: 1px solid var(--line);
+      padding: 2.8mm 3mm;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .compare th {
+      background: var(--brand);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .compare td:first-child {
+      width: 28%;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--soft);
+    }
+
+    .phase-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 3mm;
+      font-size: 9.3pt;
+    }
+
+    .phase-table th, .phase-table td {
+      border: 1px solid var(--line);
+      padding: 2.6mm 3mm;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .phase-table th {
+      background: #f1f5f9;
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .phase {
+      display: inline-block;
+      min-width: 14mm;
+      text-align: center;
+      background: var(--brand);
+      color: #fff;
+      border-radius: 999px;
+      font-size: 8pt;
+      font-weight: 700;
+      padding: 0.8mm 2.5mm;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3mm;
+      margin: 4mm 0 6mm;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 3mm;
+      padding: 3.5mm;
+      text-align: center;
+      background: #fff;
+    }
+
+    .stat .n {
+      display: block;
+      font-size: 16pt;
+      font-weight: 700;
+      color: var(--brand);
+      line-height: 1.1;
+    }
+
+    .stat .l {
+      display: block;
+      margin-top: 1.5mm;
+      font-size: 8pt;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .feature-block {
+      margin-bottom: 4.5mm;
+      padding-bottom: 3.5mm;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .feature-block:last-child {
+      border-bottom: 0;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .feature-block .num {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 8.5pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .feature-block h3 {
+      margin: 1mm 0 2mm;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #075985;
+      border-radius: 999px;
+      padding: 0.6mm 2.4mm;
+      font-size: 8pt;
+      font-weight: 600;
+      margin-right: 1.5mm;
+    }
+
+    .cta-box {
+      margin-top: 6mm;
+      padding: 5mm 5.5mm;
+      background: var(--brand);
+      color: #fff;
+      border-radius: 3mm;
+    }
+
+    .cta-box h3 {
+      color: #fff;
+      margin: 0 0 2mm;
+    }
+
+    .cta-box p {
+      color: rgba(255,255,255,0.9);
+      margin: 0;
+    }
+
+    .two-col-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 6mm;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: COVER -->
+  <section class="page cover">
+    <div>
+      <div class="cover-kicker">Product Expansion Proposal</div>
+      <h1>From Marketing Website to Full AI Learning Platform</h1>
+      <p class="subtitle">
+        A clear roadmap to make LLM Axis dynamic — with user accounts, paid course access,
+        certificates, mentor support, referrals, and real business analytics.
+      </p>
+    </div>
+    <div class="cover-meta">
+      <div>
+        <strong>Prepared for</strong>
+        LLM Axis Leadership / Stakeholders
+      </div>
+      <div>
+        <strong>Prepared by</strong>
+        Product &amp; Engineering
+      </div>
+      <div>
+        <strong>Focus</strong>
+        Database-enabled platform capabilities
+      </div>
+      <div>
+        <strong>Date</strong>
+        December 2026
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: EXECUTIVE SUMMARY -->
+  <section class="page">
+    <div class="header-bar">
+      <div class="eyebrow">01 · Executive Summary</div>
+      <div class="doc-id">LLM Axis Platform Proposal</div>
+    </div>
+
+    <h2>The opportunity</h2>
+    <p class="lead">
+      LLM Axis already has a strong public website for AI programs, blogs, prompts, careers,
+      hire talent, and paid enrollment. Today it works mainly as a <strong>marketing + lead capture</strong>
+      site. Adding a database lets us turn it into a complete <strong>student learning platform</strong>.
+    </p>
+
+    <div class="stat-row">
+      <div class="stat"><span class="n">Now</span><span class="l">Lead website</span></div>
+      <div class="stat"><span class="n">Next</span><span class="l">Learning platform</span></div>
+      <div class="stat"><span class="n">6</span><span class="l">Delivery phases</span></div>
+      <div class="stat"><span class="n">17</span><span class="l">Capability areas</span></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card warn">
+        <h4>Current state</h4>
+        <ul class="clean">
+          <li>Static website content</li>
+          <li>Leads stored in Google Sheets</li>
+          <li>Razorpay payment without student portal</li>
+          <li>No login, progress, or certificates</li>
+          <li>Images/PDFs bundled in the website files</li>
+        </ul>
+      </div>
+      <div class="card good">
+        <h4>With a database</h4>
+        <ul class="clean">
+          <li>Every learner has an account</li>
+          <li>Paid users get course access for a set period</li>
+          <li>Certificates, mentors, chats, referrals</li>
+          <li>One CRM for all leads and sales</li>
+          <li>Faster site with cloud media + analytics</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Business outcomes</h3>
+    <div class="grid-3" style="margin-top:3mm;">
+      <div class="card brand">
+        <h4>Higher conversion</h4>
+        <p>Smoother enroll → pay → access journey with follow-ups for failed payments.</p>
+      </div>
+      <div class="card brand">
+        <h4>Better retention</h4>
+        <p>Progress tracking, mentor doubt support, and reminders keep students engaged.</p>
+      </div>
+      <div class="card brand">
+        <h4>Stronger brand</h4>
+        <p>Verifiable certificates, job pathways, and referrals turn learners into advocates.</p>
+      </div>
+    </div>
+
+    <div class="footer-note">Confidential — for internal / client discussion</div>
+  </section>
+
+  <!-- PAGE 3: TODAY VS FUTURE -->
+  <section class="page">
+    <div class="header-bar">
+      <div class="eyebrow">02 · Current vs Proposed</div>
+      <div class="doc-id">LLM Axis Platform Proposal</div>
+    </div>
+
+    <h2>What changes for the business</h2>
+    <p class="lead">A simple comparison of how key journeys improve once the platform becomes dynamic.</p>
+
+    <table class="compare">
+      <thead>
+        <tr>
+          <th>Area</th>
+          <th>Today</th>
+          <th>With database platform</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Student identity</td>
+          <td>No accounts. Payment email only.</td>
+          <td>Sign up / sign in, profile, secure dashboard.</td>
+        </tr>
+        <tr>
+          <td>Course access</td>
+          <td>Payment confirmed; access handled offline.</td>
+          <td>Auto-unlock purchased content for a defined period / batch.</td>
+        </tr>
+        <tr>
+          <td>Learning</td>
+          <td>Marketing roadmap (display only).</td>
+          <td>Live LMS: lessons, progress, quizzes, assignments.</td>
+        </tr>
+        <tr>
+          <td>Certificates</td>
+          <td>Not automated on the website.</td>
+          <td>Auto-generated, verifiable, LinkedIn-shareable certificates.</td>
+        </tr>
+        <tr>
+          <td>Mentor support</td>
+          <td>Manual coordination.</td>
+          <td>Book sessions, chat, ticketed doubts, ratings.</td>
+        </tr>
+        <tr>
+          <td>Leads &amp; sales</td>
+          <td>Multiple Google Sheets.</td>
+          <td>One CRM pipeline from inquiry to enrollment.</td>
+        </tr>
+        <tr>
+          <td>Growth</td>
+          <td>Mostly ads + content.</td>
+          <td>Referrals, affiliates, personalized recommendations.</td>
+        </tr>
+        <tr>
+          <td>Content updates</td>
+          <td>Developer redeploy for blogs/prompts/jobs.</td>
+          <td>Admin CMS — publish without code changes.</td>
+        </tr>
+        <tr>
+          <td>Media &amp; speed</td>
+          <td>Images/PDFs inside project files.</td>
+          <td>Cloud storage + CDN — lighter, faster website.</td>
+        </tr>
+        <tr>
+          <td>Analytics</td>
+          <td>Marketing tags (GA / Meta).</td>
+          <td>Business dashboard: revenue, funnels, course health.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card">
+      <h4>Technical foundation (simple)</h4>
+      <p style="margin-top:2mm;">
+        Move from pure static hosting to a dynamic app with a database, secure APIs, and cloud file storage.
+        Public marketing pages stay fast for SEO. Razorpay, email, and ad tracking continue — the database becomes the system of record.
+      </p>
+    </div>
+
+    <div class="footer-note">Confidential — for internal / client discussion</div>
+  </section>
+
+  <!-- PAGE 4: CORE FEATURES 1 -->
+  <section class="page">
+    <div class="header-bar">
+      <div class="eyebrow">03 · Proposed Capabilities</div>
+      <div class="doc-id">LLM Axis Platform Proposal</div>
+    </div>
+
+    <h2>Core platform features</h2>
+    <p class="lead">Priority capabilities that directly improve enrollment, learning delivery, and trust.</p>
+
+    <div class="feature-block">
+      <div class="num">01 · Accounts</div>
+      <h3>User sign in &amp; sign up</h3>
+      <ul class="clean">
+        <li><strong>Student / mentor / admin / company roles</strong></li>
+        <li>Email or social login, profile, resume, career goals</li>
+        <li>One dashboard for courses, payments, certificates, chats, and referrals</li>
+      </ul>
+    </div>
+
+    <div class="feature-block">
+      <div class="num">02 · Access control</div>
+      <h3>User-specific purchased content</h3>
+      <ul class="clean">
+        <li>After payment, unlock only that learner’s program</li>
+        <li>Time-bound access (example: 12 weeks / 6 months / lifetime)</li>
+        <li>Batch-based enrollment, seat limits, installments, coupons, GST invoices</li>
+        <li>Corporate bulk seats for companies training teams</li>
+      </ul>
+    </div>
+
+    <div class="feature-block">
+      <div class="num">03 · Learning platform</div>
+      <h3>Full LMS experience</h3>
+      <ul class="clean">
+        <li>Modules, lessons, recordings, notes, and project roadmap — live, not static</li>
+        <li>Progress %, resume video, quizzes, assignment uploads &amp; grading</li>
+        <li>Attendance, deadlines, reminders via email / WhatsApp</li>
+      </ul>
+    </div>
+
+    <div class="feature-block">
+      <div class="num">04 · Certificates</div>
+      <h3>Online verifiable certificates</h3>
+      <ul class="clean">
+        <li>Auto-generate PDF with unique certificate ID</li>
+        <li>Public verify page (example: llmaxis.in/verify/XXXX)</li>
+        <li>LinkedIn-ready share links and admin re-issue / revoke</li>
+      </ul>
+    </div>
+
+    <div class="feature-block">
+      <div class="num">05 · Mentorship</div>
+      <h3>Chats &amp; personal doubt sessions</h3>
+      <ul class="clean">
+        <li>1:1 booking with mentors, calendar slots, Meet/Zoom links</li>
+        <li>In-app chat, batch community channels, doubt tickets with SLA</li>
+        <li>Session notes, ratings, and mentor performance logs</li>
+      </ul>
+    </div>
+
+    <div class="footer-note">Confidential — for internal / client discussion</div>
+  </section>
+
+  <!-- PAGE 5: CORE FEATURES 2 -->
+  <section class="page">
+    <div class="header-bar">
+      <div class="eyebrow">03 · Proposed Capabilities (continued)</div>
+      <div class="doc-id">LLM Axis Platform Proposal</div>
+    </div>
+
+    <div class="feature-block">
+      <div class="num">06 · Growth</div>
+      <h3>Referral &amp; affiliate system</h3>
+      <ul class="clean">
+        <li>Unique referral links for every user</li>
+        <li>Track invite → signup → paid conversion</li>
+        <li>Rewards: discount, wallet credit, cashback, ambassador programs</li>
+      </ul>
+    </div>
+
+    <div class="feature-block">
+      <div class="num">07 · Operations</div>
+      <h3>Website &amp; business analytics</h3>
+      <ul class="clean">
+        <li>Admin dashboard: signups, revenue, refunds, enrollments</li>
+        <li>Funnel: visit → brochure → counselling → checkout → paid</li>
+        <li>Course drop-off, mentor response time, content that converts, ad ROI</li>
+      </ul>
+    </div>
+
+    <div class="feature-block">
+      <div class="num">08 · Media</div>
+      <h3>Cloud files for speed &amp; security</h3>
+      <ul class="clean">
+        <li>Move images/PDFs from static project storage to cloud + CDN</li>
+        <li>Private files for recordings, assignments, resumes, certificates</li>
+        <li>Smaller website builds, faster page loads, safer uploads</li>
+      </ul>
+      <p style="margin-top:2mm;"><span class="tag">Best practice</span> Database stores access rules; cloud storage holds the actual files.</p>
+    </div>
+
+    <div class="feature-block">
+      <div class="num">09 · Content &amp; CRM</div>
+      <h3>Admin CMS + unified lead CRM</h3>
+      <div class="two-col-features">
+        <ul class="clean">
+          <li>Edit blogs, prompts, careers, events without developers</li>
+          <li>Change pricing, batches, testimonials from admin</li>
+          <li>Draft → review → publish workflow</li>
+        </ul>
+        <ul class="clean">
+          <li>One CRM for all forms (today: many sheets)</li>
+          <li>Lead stages, owners, follow-ups, call notes</li>
+          <li>Convert lead → student after payment</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature-block">
+      <div class="num">10 · Career ecosystem</div>
+      <h3>Hire talent &amp; job pathways</h3>
+      <ul class="clean">
+        <li>Candidate profiles linked to completed courses &amp; certificates</li>
+        <li>Company accounts, job applications, shortlists, interview scheduling</li>
+        <li>Match trained learners to open AI roles</li>
+      </ul>
+    </div>
+
+    <div class="footer-note">Confidential — for internal / client discussion</div>
+  </section>
+
+  <!-- PAGE 6: FULL CAPABILITY MAP -->
+  <section class="page">
+    <div class="header-bar">
+      <div class="eyebrow">04 · Full Capability Map</div>
+      <div class="doc-id">LLM Axis Platform Proposal</div>
+    </div>
+
+    <h2>Everything a dynamic LLM Axis can include</h2>
+    <p class="lead">Grouped for easy discussion. We can prioritize based on business goals and budget.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>Accounts &amp; security</h4>
+        <p>Signup/login, OTP/social auth, roles, 2FA, session control, profiles.</p>
+      </div>
+      <div class="card">
+        <h4>Payments &amp; access</h4>
+        <p>Orders, coupons, EMI, invoices, refunds, waitlists, corporate seats, wallets.</p>
+      </div>
+      <div class="card">
+        <h4>LMS &amp; assessments</h4>
+        <p>Curriculum, progress, quizzes, submissions, recordings, attendance, unlocks.</p>
+      </div>
+      <div class="card">
+        <h4>Certificates</h4>
+        <p>Auto PDF, verification page, badges, re-issue/revoke, share links.</p>
+      </div>
+      <div class="card">
+        <h4>Mentors &amp; chat</h4>
+        <p>Booking, 1:1 sessions, group chat, tickets, ratings, mentor ops.</p>
+      </div>
+      <div class="card">
+        <h4>Referrals</h4>
+        <p>Codes, tracking, rewards, affiliates, fraud checks, earnings dashboard.</p>
+      </div>
+      <div class="card">
+        <h4>CMS</h4>
+        <p>Blogs, prompts, careers, events, pricing, SEO fields, scheduled publish.</p>
+      </div>
+      <div class="card">
+        <h4>CRM &amp; sales</h4>
+        <p>Unified leads, pipelines, owners, reminders, source tracking, conversion.</p>
+      </div>
+      <div class="card">
+        <h4>Hire &amp; careers</h4>
+        <p>Candidate profiles, company portal, ATS stages, talent matching.</p>
+      </div>
+      <div class="card">
+        <h4>Community</h4>
+        <p>Membership tiers, announcements, forums, leaderboards, bookmarks.</p>
+      </div>
+      <div class="card">
+        <h4>Analytics</h4>
+        <p>Revenue, funnels, course health, mentor KPIs, content ROI, exports.</p>
+      </div>
+      <div class="card">
+        <h4>Automation &amp; trust</h4>
+        <p>Email/WhatsApp journeys, notifications, consent center, data export/delete.</p>
+      </div>
+    </div>
+
+    <div class="card brand" style="margin-top:4mm;">
+      <h4>Also included in the full backlog</h4>
+      <p style="margin-top:2mm;">
+        Personalized recommendations, drip onboarding, support tickets, feature flags,
+        audit logs, finance settlement reports, and disaster-recovery backups —
+        all practical once user and payment data live in a database.
+      </p>
+    </div>
+
+    <div class="footer-note">Confidential — for internal / client discussion</div>
+  </section>
+
+  <!-- PAGE 7: ROADMAP -->
+  <section class="page">
+    <div class="header-bar">
+      <div class="eyebrow">05 · Delivery Roadmap</div>
+      <div class="doc-id">LLM Axis Platform Proposal</div>
+    </div>
+
+    <h2>Recommended phased approach</h2>
+    <p class="lead">
+      Build in stages so value reaches students and the business early — without waiting for everything at once.
+    </p>
+
+    <table class="phase-table">
+      <thead>
+        <tr>
+          <th style="width:14%;">Phase</th>
+          <th style="width:22%;">Goal</th>
+          <th>What we deliver</th>
+          <th style="width:24%;">Business value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="phase">A</span></td>
+          <td><strong>Foundation</strong></td>
+          <td>Database, dynamic hosting, sign up / sign in, user roles, student dashboard shell</td>
+          <td>Identity layer for every future feature</td>
+        </tr>
+        <tr>
+          <td><span class="phase">B</span></td>
+          <td><strong>Money &amp; access</strong></td>
+          <td>Razorpay orders in DB, paid unlock, time-limited access, invoices, coupons</td>
+          <td>Reliable enrollment &amp; revenue tracking</td>
+        </tr>
+        <tr>
+          <td><span class="phase">C</span></td>
+          <td><strong>Learning</strong></td>
+          <td>Lessons, progress, assignments, recordings, reminders</td>
+          <td>Real product experience after payment</td>
+        </tr>
+        <tr>
+          <td><span class="phase">D</span></td>
+          <td><strong>Trust &amp; support</strong></td>
+          <td>Certificates, mentor booking, chat / doubt sessions</td>
+          <td>Completion proof + mentorship quality</td>
+        </tr>
+        <tr>
+          <td><span class="phase">E</span></td>
+          <td><strong>Growth</strong></td>
+          <td>Referrals, CMS for blogs/prompts/jobs, cloud media/CDN</td>
+          <td>Faster ops + organic acquisition</td>
+        </tr>
+        <tr>
+          <td><span class="phase">F</span></td>
+          <td><strong>Scale</strong></td>
+          <td>Full CRM, hire marketplace, deep analytics, automation</td>
+          <td>Company-wide operating system</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Suggested first release (MVP)</h3>
+    <div class="grid-3">
+      <div class="card good"><h4>1. Auth</h4><p>Sign up, login, profile</p></div>
+      <div class="card good"><h4>2. Paid access</h4><p>Buy → unlock course for period</p></div>
+      <div class="card good"><h4>3. Progress + certificate</h4><p>Track learning &amp; issue certificate</p></div>
+    </div>
+
+    <div class="cta-box">
+      <h3>Recommended next step</h3>
+      <p>
+        Align on Phase A–C scope, success metrics, and timeline. Then finalize tech stack
+        (database, auth, storage) and begin MVP delivery.
+      </p>
+    </div>
+
+    <div class="footer-note">Confidential — for internal / client discussion</div>
+  </section>
+
+  <!-- PAGE 8: CLOSING -->
+  <section class="page">
+    <div class="header-bar">
+      <div class="eyebrow">06 · Summary</div>
+      <div class="doc-id">LLM Axis Platform Proposal</div>
+    </div>
+
+    <h2>Why this is the right move</h2>
+    <p class="lead">
+      LLM Axis already attracts learners, collects leads, and accepts payments.
+      The missing piece is a durable platform that remembers each user and delivers the learning experience after enrollment.
+    </p>
+
+    <div class="grid-2" style="margin-bottom:5mm;">
+      <div class="card">
+        <h4>For students</h4>
+        <ul class="clean">
+          <li>Login and personal dashboard</li>
+          <li>Access to purchased courses on time</li>
+          <li>Progress, mentors, and certificates</li>
+          <li>Clear career and job pathways</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>For the business</h4>
+        <ul class="clean">
+          <li>Clean CRM instead of scattered sheets</li>
+          <li>Accurate revenue and funnel analytics</li>
+          <li>Faster content updates via CMS</li>
+          <li>Referral-led growth and stronger brand trust</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card brand">
+      <h4>One-line pitch</h4>
+      <p style="margin-top:2mm; color: var(--ink); font-size: 11.5pt;">
+        <strong>With a database, LLM Axis grows from a lead-generation website into a full AI learning platform</strong> —
+        accounts, paid access, progress, certificates, mentors, referrals, CMS, secure media, CRM, and real analytics.
+      </p>
+    </div>
+
+    <h3>Discussion checklist</h3>
+    <ul class="clean">
+      <li>Which phases are must-have for the next 90 days?</li>
+      <li>Do we prioritize student LMS first, or CRM + sales ops first?</li>
+      <li>Certificate + mentor support: include in MVP or Phase D?</li>
+      <li>Preferred go-live model: phased batches or big-bang launch?</li>
+    </ul>
+
+    <div style="margin-top:12mm; padding-top:5mm; border-top:2px solid var(--brand);">
+      <div class="eyebrow">Thank you</div>
+      <h2 style="margin-bottom:2mm;">Ready when you are</h2>
+      <p>
+        We can convert this proposal into a scoped estimate (timeline, milestones, and investment)
+        as soon as priorities are confirmed.
+      </p>
+      <p style="margin-top:4mm; color: var(--ink);"><strong>LLM Axis</strong> · Dynamic Platform Proposal · December 2026</p>
+    </div>
+  </section>
+
+</body>
+</html>

@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import "./ai-news.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "AI News and Updates",
   description:
-    "Get free AI alerts for the global market from LLM Axis. Subscribe for AI news and updates.",
-  alternates: {
-    canonical: "/ai-news",
-  },
-};
+    "Subscribe to free AI news and updates from LLM Axis for learners and teams following the global AI market.",
+  path: "/ai-news",
+});
 
 export default function AiNewsPage() {
   return (
     <main className="ai-news-page">
+      <h1 className="ai-news-page-title">AI news and updates</h1>
       <div className="ai-news-page-shell">
         <iframe
           title="Free AI News and Updates signup"

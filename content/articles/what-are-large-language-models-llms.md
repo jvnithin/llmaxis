@@ -867,7 +867,7 @@ The goal should not be limited to knowing how to use ChatGPT or another AI tool.
 
 Explore our AI learning programs, build hands-on projects, and take the next step toward an AI-focused career.
 
-**Explore LLM Axis:** [[https://llmaxis.in/]{.underline}](https://llmaxis.in/)
+**Explore LLM Axis:** [[https://www.llmaxis.in/]{.underline}](https://www.llmaxis.in/)
 
 ## **References and Further Reading**
 

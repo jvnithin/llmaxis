@@ -1,0 +1,149 @@
+.training-page {
+  color: #17182b;
+  background:
+    radial-gradient(circle at 10% 12%, rgba(68, 187, 255, 0.09), transparent 24rem),
+    radial-gradient(circle at 90% 8%, rgba(140, 84, 247, 0.12), transparent 28rem),
+    #ffffff;
+}
+
+.training-shell {
+  width: min(1080px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 8.5rem 0 4.5rem;
+}
+
+.training-kicker {
+  margin: 0 0 0.75rem;
+  color: #526dff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.training-page h1 {
+  margin: 0 0 1rem;
+  max-width: 18ch;
+  font-family: var(--font-space), sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.training-lead,
+.training-page p,
+.training-page li {
+  color: #3d4663;
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.training-lead {
+  max-width: 68ch;
+  margin: 0 0 1.5rem;
+}
+
+.training-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0 0 2.5rem;
+}
+
+.training-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.training-actions .is-primary {
+  background: #526dff;
+  color: #fff;
+}
+
+.training-actions .is-secondary {
+  border: 1px solid rgba(27, 31, 69, 0.14);
+  color: #17182b;
+  background: #fff;
+}
+
+.training-page section {
+  margin-top: 2.4rem;
+}
+
+.training-page h2 {
+  margin: 0 0 0.7rem;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  letter-spacing: -0.02em;
+}
+
+.training-page h3 {
+  margin: 1.1rem 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.training-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.training-card {
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(27, 31, 69, 0.1);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.training-card h3 {
+  margin-top: 0;
+}
+
+.training-page ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.training-faq details {
+  margin-top: 0.7rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(27, 31, 69, 0.1);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.training-faq summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.training-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.2rem;
+  margin-top: 0.8rem;
+}
+
+.training-related a {
+  color: #3d4fd6;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .training-shell {
+    padding-top: 7.2rem;
+  }
+
+  .training-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .training-page h1 {
+    max-width: none;
+  }
+}

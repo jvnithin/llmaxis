@@ -1,3 +1,11 @@
+.ai-news-page-title {
+  width: min(560px, 100%);
+  margin: 0 auto 1rem;
+  color: #17182b;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
 .ai-news-page {
   min-height: 100vh;
   padding: 110px 16px 48px;

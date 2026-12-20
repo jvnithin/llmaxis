@@ -3,9 +3,9 @@ import { DEFAULT_OG_IMAGE, SITE_NAME, absoluteUrl } from "@/lib/seo";
 
 // /programs is an alias of the flagship learning program — canonicalize to /learning.
 export const metadata: Metadata = {
-  title: "12-Week GenAI & Agentic AI Program",
+  title: "12-Week Generative AI and Agentic AI Program",
   description:
-    "Learn to design, build, and deploy real-world Generative AI and Agentic AI applications through hands-on projects, expert mentorship, and a practical 12-week learning journey.",
+    "Enroll in the LLM Axis 12-week program to design, build, and deploy Generative AI and Agentic AI applications through projects, mentorship, and Forward Deployed Engineer practice.",
   alternates: {
     canonical: "/learning",
   },

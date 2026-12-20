@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description:
     "How LLM Axis Private Limited collects, uses, stores, and protects personal information.",
-  alternates: {
-    canonical: "/privacy-policy",
-  },
-};
+  path: "/privacy-policy",
+});
 
 export default function PrivacyPolicyPage() {
   return (
@@ -34,10 +33,10 @@ export default function PrivacyPolicyPage() {
           <p>
             This policy applies to users accessing{" "}
             <a
-              href="https://llmaxis.in"
+              href="https://www.llmaxis.in"
               className="text-blue-600 hover:underline font-medium"
             >
-              https://llmaxis.in
+              https://www.llmaxis.in
             </a>{" "}
             and all associated services, programs, learning platforms and digital resources
             operated by LLM Axis.
@@ -379,10 +378,10 @@ export default function PrivacyPolicyPage() {
           <p className="mb-3">
             Website:{" "}
             <a
-              href="https://llmaxis.in"
+              href="https://www.llmaxis.in"
               className="text-blue-600 hover:underline font-medium"
             >
-              https://llmaxis.in
+              https://www.llmaxis.in
             </a>
           </p>
           <p className="mb-3">

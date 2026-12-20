@@ -7,10 +7,10 @@ import JsonLd from "@/components/seo/JsonLd";
 import "@/components/blogs/guide/guide.css";
 import { getGuide, guideSlugs } from "@/lib/guides";
 import {
-  SITE_NAME,
   absoluteUrl,
   articleJsonLd,
   breadcrumbJsonLd,
+  pageMetadata,
 } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -28,28 +28,16 @@ export async function generateMetadata({
   const guide = getGuide(slug);
   if (!guide) return {};
 
-  const url = absoluteUrl(`/blogs/${slug}`);
   const kindLabel = guide.kind === "roadmap" ? "Roadmap" : "Article";
   const title = guide.metaTitle || guide.title;
 
   return {
-    title,
-    description: guide.metaDescription,
-    alternates: {
-      canonical: `/blogs/${slug}`,
-    },
-    openGraph: {
+    ...pageMetadata({
       title,
       description: guide.metaDescription,
-      url,
+      path: `/blogs/${slug}`,
       type: "article",
-      siteName: SITE_NAME,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description: guide.metaDescription,
-    },
+    }),
     other: {
       "content:kind": kindLabel,
     },

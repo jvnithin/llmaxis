@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import { CareersPage } from "@/components/careers";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Careers at LLM Axis | Open Roles",
+export const metadata: Metadata = pageMetadata({
+  title: "Careers",
   description:
-    "Join LLM Axis. Explore open roles across Engineering & Training, Sales & Business Development, and Marketing & Communications.",
-  alternates: {
-    canonical: "/careers",
-  },
-};
+    "Join LLM Axis. Explore open roles across engineering and training, sales and business development, and marketing.",
+  path: "/careers",
+});
 
 export default function CareersRoutePage() {
   return <CareersPage />;

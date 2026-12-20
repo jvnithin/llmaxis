@@ -59,7 +59,7 @@ export async function sendMetaServerEvent(payload: MetaServerEventPayload) {
       event_name: payload.eventName,
       event_time: Math.floor(Date.now() / 1000),
       action_source: "website",
-      event_source_url: payload.sourceUrl || "https://llmaxis.in",
+      event_source_url: payload.sourceUrl || "https://www.llmaxis.in",
       user_data: userData,
       custom_data: {
         currency: payload.currency || "USD",

@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms and Conditions",
   description:
     "Read the terms and conditions for using LLM Axis services, programs, and website.",
-  alternates: {
-    canonical: "/terms-and-conditions",
-  },
-};
+  path: "/terms-and-conditions",
+});
 
 export default function TermsPage() {
   return (
@@ -18,7 +17,7 @@ export default function TermsPage() {
 
       <p className="mt-4">
         Welcome to LLM Axis Private Limited (“we”, “us”, “our”). By using our website
-        https://llmaxis.in or purchasing our products/programs, you agree to the following terms:
+        https://www.llmaxis.in or purchasing our products/programs, you agree to the following terms:
       </p>
 
       <ul className="mt-4 space-y-2 list-disc pl-5">

@@ -30,12 +30,14 @@ export default function HeroSection() {
             Career Growth.
           </h1>
           <p>
-            Build in-demand AI skills, learn from industry experts, and unlock
-            opportunities in the AI-powered economy.
+            Join <Link href="/ai-training">AI training</Link> and{" "}
+            <Link href="/fde-training">FDE training</Link> with industry
+            experts. Build Generative AI, Agentic AI, and Forward Deployed
+            Engineer skills for real projects and career growth.
           </p>
           <div className="hero-actions">
-            <Link className="button button-primary" href="/learning">
-              Explore AI programs <Icon name="arrow" size={19} />
+            <Link className="button button-primary" href="/ai-training">
+              Explore AI training <Icon name="arrow" size={19} />
             </Link>
             <PartnerWithUsButton />
           </div>

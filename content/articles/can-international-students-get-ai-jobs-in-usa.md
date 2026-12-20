@@ -970,7 +970,7 @@ However, employers may also evaluate:
 
 Most importantly, an AI certification does not provide F-1 employment authorisation and does not independently qualify a student for CPT, OPT, or STEM OPT.
 
-For a deeper comparison, read our guide to [[the best AI certifications recognised by US employers]{.underline}](https://llmaxis.in/best-ai-certifications-recognised-by-us-employers/).
+For a deeper comparison, read our guide to [[the best AI certifications recognised by US employers]{.underline}](https://www.llmaxis.in/blogs/best-ai-certifications-recognised-by-us-employers).
 
 ## **14. A 6-Month AI Career Preparation Roadmap for International Students**
 
@@ -1126,7 +1126,7 @@ Our AI learning ecosystem covers areas such as:
 
 Whether you are an international student exploring AI careers or a professional planning a transition into AI, developing practical skills can be an important part of your preparation.
 
-Explore AI learning opportunities at [**[https://llmaxis.in/]{.underline}**](https://llmaxis.in/).
+Explore AI learning opportunities at [**[https://www.llmaxis.in/]{.underline}**](https://www.llmaxis.in/).
 
 **AI Training. Real-World Skills. Career Growth.**
 

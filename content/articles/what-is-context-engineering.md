@@ -1147,7 +1147,7 @@ The next step is to move beyond individual prompts and understand how to design 
 
 **Want to build practical Generative AI and Agentic AI applications?**
 
-Explore the learning programs and practical AI development pathways at [[LLM Axis]{.underline}](https://llmaxis.in/). Learn how LLMs, RAG, context engineering, multi-agent systems, and automation come together in real-world AI applications.
+Explore the learning programs and practical AI development pathways at [[LLM Axis]{.underline}](https://www.llmaxis.in/). Learn how LLMs, RAG, context engineering, multi-agent systems, and automation come together in real-world AI applications.
 
 ## **References and Further Reading**
 

@@ -105,7 +105,7 @@ export default function ServicesSection() {
                 <h3>{group.title}</h3>
                 <p>{group.description}</p>
                 {groupIndex === 0 ? (
-                  <Link href="/learning" className="text-button">
+                  <Link href="/ai-training" className="text-button">
                     Find your program <Icon name="arrow" size={17} />
                   </Link>
                 ) : (
@@ -135,7 +135,7 @@ export default function ServicesSection() {
 
                   if (service.title === "AI Training") {
                     return (
-                      <Link href="/learning" className="service-card is-action" key={service.title}>
+                      <Link href="/ai-training" className="service-card is-action" key={service.title}>
                         {card}
                       </Link>
                     );

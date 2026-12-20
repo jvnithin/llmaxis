@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { event as trackFbEvent } from "@/lib/fpixel";
 import {
@@ -60,17 +60,25 @@ const contactDetails: ContactDetail[] = [
 const inputClass =
   "w-full border border-gray-300 p-3 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-purple-500";
 
+function ContactRolePrefill({ onRole }: { onRole: (role: string) => void }) {
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    const role = searchParams.get("role")?.trim();
+    const source = searchParams.get("source")?.trim();
+    if (!role || source !== "careers") return;
+    onRole(role);
+  }, [searchParams, onRole]);
+
+  return null;
+}
+
 export default function ContactPage() {
-  return (
-    <Suspense fallback={<main className="bg-white pt-28 pb-20" aria-busy="true" />}>
-      <ContactPageContent />
-    </Suspense>
-  );
+  return <ContactPageContent />;
 }
 
 function ContactPageContent() {
   const toast = useToast();
-  const searchParams = useSearchParams();
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -87,11 +95,7 @@ function ContactPageContent() {
   const selectedCountry = useMemo(() => getCountry(form.country), [form.country]);
   const phoneMaxLength = selectedCountry ? mobileLength(selectedCountry)[1] : 15;
 
-  useEffect(() => {
-    const role = searchParams.get("role")?.trim();
-    const source = searchParams.get("source")?.trim();
-    if (!role || source !== "careers") return;
-
+  const prefillCareerRole = useCallback((role: string) => {
     setForm((prev) => {
       if (prev.message.trim()) return prev;
       return {
@@ -99,7 +103,7 @@ function ContactPageContent() {
         message: `I'd like to apply for the ${role} role at LLM Axis.`,
       };
     });
-  }, [searchParams]);
+  }, []);
 
   const clearErrors = () => {
     if (error) setError("");
@@ -223,6 +227,9 @@ function ContactPageContent() {
 
   return (
     <main>
+      <Suspense fallback={null}>
+        <ContactRolePrefill onRole={prefillCareerRole} />
+      </Suspense>
       <section
         className="min-h-screen flex items-center justify-center px-4 md:px-6 pt-28 pb-20 md:py-24"
         style={{
@@ -233,6 +240,7 @@ function ContactPageContent() {
         <div className="bg-white rounded-3xl p-6 md:p-10 max-w-5xl w-full shadow-sm grid md:grid-cols-2 gap-6 md:gap-10">
           {/* LEFT FORM */}
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+              <h1 className="text-2xl font-bold text-gray-900">Contact LLM Axis</h1>
               <label className="sr-only" htmlFor="contact-name">
                 Name
               </label>

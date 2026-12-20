@@ -45,6 +45,8 @@ const SOCIAL_LINKS = [
 ];
 
 const COMPANY_LINKS = [
+  { label: "AI Training", href: "/ai-training" },
+  { label: "FDE Training", href: "/fde-training" },
   { label: "Our Program", href: "/learning" },
   { label: "Careers", href: "/careers" },
   { label: "Hire Talent", href: "/hire" },
@@ -53,6 +55,7 @@ const COMPANY_LINKS = [
 
 const RESOURCE_LINKS = [
   { label: "Free Roadmaps", href: "/blogs?tab=roadmaps" },
+  { label: "FDE Training Roadmap", href: "/blogs/forward-deployed-engineer-roadmap" },
   { label: "Articles", href: "/blogs?tab=articles" },
   { label: "Chat Prompts", href: "/prompts" },
   { label: "AI news and updates", href: "/ai-news" },

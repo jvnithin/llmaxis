@@ -3,19 +3,28 @@ import { Suspense } from "react";
 import BlogsExplorer from "@/components/blogs/BlogsExplorer";
 import "@/components/blogs/blogs.css";
 import { getArticleCategories, getBlogGuides } from "@/lib/guides";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "AI Career Roadmaps, Guides & Free Resources",
+export const metadata: Metadata = pageMetadata({
+  title: "AI Career Roadmaps, Guides and Free Resources",
   description:
-    "Explore AI career roadmaps, technical guides, and free learning resources from LLM Axis practitioners.",
-  alternates: {
-    canonical: "/blogs",
-  },
-};
+    "Read AI training guides, the Forward Deployed Engineer roadmap, career roadmaps, and free learning resources from LLM Axis.",
+  path: "/blogs",
+});
 
 export default function BlogsPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense
+      fallback={
+        <main>
+          <h1>AI career roadmaps, guides, and free resources</h1>
+          <p>
+            Read AI training guides, the Forward Deployed Engineer roadmap, and
+            free learning resources from LLM Axis.
+          </p>
+        </main>
+      }
+    >
       <BlogsExplorer guides={getBlogGuides()} articleCategories={getArticleCategories()} />
     </Suspense>
   );

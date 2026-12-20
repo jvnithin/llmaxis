@@ -54,7 +54,7 @@ The right role depends on your interests, existing technical strengths, and the 
 
 For many application developers, AI engineering or Generative AI engineering is a practical starting point because these paths build directly on software development experience.
 
-If you want to explore these destinations in more detail, see the LLM Axis roadmaps for [[Generative AI Engineering]{.underline}](https://llmaxis.in/resources/generative-ai-engineer-roadmap/) and [[LLM Engineering]{.underline}](https://llmaxis.in/resources/llm-engineer-roadmap/). Verify the live URLs before publishing.
+If you want to explore these destinations in more detail, see the LLM Axis roadmaps for [[Generative AI Engineering]{.underline}](https://www.llmaxis.in/blogs/generative-ai-roadmap) and [[LLM Engineering]{.underline}](https://www.llmaxis.in/blogs/llm-engineer-roadmap-2026). Verify the live URLs before publishing.
 
 ## **3. Which AI Career Path Is Right for Your Background?**
 
@@ -686,6 +686,6 @@ Moving from software engineering to AI engineering is most effective when you bu
 
 You do not need to learn every AI framework or chase every new model release. Start with the fundamentals, build useful LLM-powered applications, learn how to evaluate their behavior, and develop the engineering practices needed to deploy them responsibly.
 
-At LLM Axis, our focus is on practical AI education, hands-on projects, and career-oriented learning. If you want structured guidance as you develop your AI engineering skills, explore our [[AI programs]{.underline}](https://llmaxis.in/) and choose a learning path that aligns with your experience and career goals.
+At LLM Axis, our focus is on practical AI education, hands-on projects, and career-oriented learning. If you want structured guidance as you develop your AI engineering skills, explore our [[AI programs]{.underline}](https://www.llmaxis.in/) and choose a learning path that aligns with your experience and career goals.
 
 Your existing software engineering experience is a foundation. The next step is to turn it into demonstrable AI engineering capability.

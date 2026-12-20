@@ -6,6 +6,7 @@ import {
   getCareerJobDetail,
   getCareerRoleForDetail,
 } from "@/components/careers/jd-data";
+import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return careerDetailSlugs().map((slug) => ({ slug }));
@@ -22,13 +23,11 @@ export async function generateMetadata({
   const detail = getCareerJobDetail(slug);
   if (!detail) return {};
 
-  return {
-    title: `${detail.fullTitle} | Careers at LLM Axis`,
+  return pageMetadata({
+    title: `${detail.fullTitle} | Careers`,
     description: detail.summary,
-    alternates: {
-      canonical: `/careers/${slug}`,
-    },
-  };
+    path: `/careers/${slug}`,
+  });
 }
 
 export default async function CareerDetailPage({

@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Refund & Cancellation Policy",
+export const metadata: Metadata = pageMetadata({
+  title: "Refund and Cancellation Policy",
   description:
     "Understand the refund, cancellation, and transfer policies for LLM Axis Private Limited training programs.",
-  alternates: {
-    canonical: "/refund-policy",
-  },
-};
+  path: "/refund-policy",
+});
 
 export default function RefundPage() {
   return (

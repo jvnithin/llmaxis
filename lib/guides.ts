@@ -171,10 +171,33 @@ type ArticleFile = {
   kind: ContentKind;
   category: string;
   categoryOrder: number;
+  lastModified: Date;
+};
+
+export type GuideSitemapEntry = {
+  slug: string;
+  kind: ContentKind;
+  lastModified: Date;
+  image?: string;
 };
 
 export function guideSlugs() {
   return contentFiles().map((article) => article.slug);
+}
+
+/** Sitemap-ready blog/roadmap entries with real content mtimes + cover images. */
+export function getGuideSitemapEntries(): GuideSitemapEntry[] {
+  const files = contentFiles();
+  const covers = new Map(getBlogGuides().map((guide) => [guide.id, guide.image]));
+  return files.map((article) => {
+    const image = covers.get(article.slug);
+    return {
+      slug: article.slug,
+      kind: article.kind,
+      lastModified: article.lastModified,
+      ...(image ? { image } : {}),
+    };
+  });
 }
 
 export function getArticleCategories() {
@@ -281,7 +304,8 @@ function readMarkdownDir(directory: string, fallbackKind: ContentKind): ArticleF
     .readdirSync(directory)
     .filter((fileName) => fileName.endsWith(".md"))
     .map((fileName) => {
-      const raw = fs.readFileSync(path.join(directory, fileName), "utf8");
+      const filePath = path.join(directory, fileName);
+      const raw = fs.readFileSync(filePath, "utf8");
       const { source, kind, category, categoryOrder } = splitFrontmatter(raw, fallbackKind);
       const guide = parseGuideMarkdown(source);
       return {
@@ -292,6 +316,7 @@ function readMarkdownDir(directory: string, fallbackKind: ContentKind): ArticleF
         kind,
         category: stripCategoryNumber(category),
         categoryOrder,
+        lastModified: fs.statSync(filePath).mtime,
       };
     });
 }
