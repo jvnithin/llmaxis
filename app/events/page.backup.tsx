@@ -94,7 +94,7 @@ export default function EventsPageBackup() {
               <Link href="/" className="hover:text-purple-600 transition">
                 Home
               </Link>
-              <span className="text-slate-400">/</span>
+              <span className="text-slate-600">/</span>
               <span className="font-semibold uppercase tracking-wider text-purple-600">
                 Live Masterclass
               </span>

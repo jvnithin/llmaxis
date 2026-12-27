@@ -34,7 +34,12 @@ export default function CompanyLogosBar() {
           </div>
 
           {/* Logos Row with Enhanced Sizes & Colors */}
-          <div className="w-full overflow-x-auto no-scrollbar flex-1">
+          <div
+            className="w-full overflow-x-auto no-scrollbar flex-1"
+            tabIndex={0}
+            role="region"
+            aria-label="Companies where learners work"
+          >
             <div className="flex items-center justify-between min-w-[840px] gap-6 sm:gap-8 px-2">
               {logosList.map((logo, idx) => (
                 <div

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import GuideBody from "@/components/blogs/guide/GuideBody";
 import GuideCounselling from "@/components/blogs/guide/GuideCounselling";
 import GuideFrame from "@/components/blogs/guide/GuideFrame";
 import JsonLd from "@/components/seo/JsonLd";
 import "@/components/blogs/guide/guide.css";
-import { getGuide, guideSlugs } from "@/lib/guides";
+import { getBlogGuides, getGuide, guideSlugs } from "@/lib/guides";
 import {
   absoluteUrl,
   articleJsonLd,
@@ -54,6 +55,9 @@ export default async function GuidePage({
   if (!guide) notFound();
 
   const url = absoluteUrl(`/blogs/${slug}`);
+  const related = getBlogGuides()
+    .filter((item) => item.kind === guide.kind && item.id !== guide.slug)
+    .slice(0, 6);
 
   return (
     <>
@@ -88,6 +92,18 @@ export default async function GuidePage({
           />
         }
       />
+      {related.length > 0 ? (
+        <nav className="guide-related" aria-label={guide.kind === "roadmap" ? "More roadmaps" : "More articles"}>
+          <h2>{guide.kind === "roadmap" ? "More roadmaps" : "More articles"}</h2>
+          <ul>
+            {related.map((item) => (
+              <li key={item.id}>
+                <Link href={item.href || `/blogs/${item.id}`}>{item.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ) : null}
     </>
   );
 }

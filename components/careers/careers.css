@@ -2,7 +2,7 @@
 .careers-page {
   --careers-ink: #161269;
   --careers-body: #464651;
-  --careers-muted: #777682;
+  --careers-muted: #4f5870;
   --careers-lilac: #f0dbff;
   --careers-lilac-deep: #2c0051;
   --careers-chip: #ecedf7;
@@ -694,7 +694,7 @@
 }
 
 .career-social-optional {
-  color: #8a90a5;
+  color: #4f5870;
   font-size: 12px;
   font-weight: 600;
 }

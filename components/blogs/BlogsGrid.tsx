@@ -10,7 +10,7 @@ export default function BlogsGrid({
 }) {
   if (guides.length === 0) {
     return (
-      <div className="blogs-empty" id="guides">
+      <div className="blogs-empty">
         <h2>No {emptyLabel} match that search.</h2>
         <p>Try another topic, or clear the search to see every available item.</p>
       </div>
@@ -18,7 +18,7 @@ export default function BlogsGrid({
   }
 
   return (
-    <section className="blogs-grid" id="guides" aria-label={emptyLabel}>
+    <section className="blogs-grid" aria-label={emptyLabel}>
       {guides.map((guide) => (
         <BlogCard key={guide.id} guide={guide} />
       ))}

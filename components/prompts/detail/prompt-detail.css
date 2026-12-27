@@ -335,7 +335,7 @@
   margin: 36px 0 0;
   padding-top: 20px;
   border-top: 1px solid #e4ebf2;
-  color: #7b8a99;
+  color: #4f5870;
   font-size: 13px;
   line-height: 1.65;
 }
@@ -352,7 +352,7 @@
 }
 
 .prompt-detail-meta dt {
-  color: #8090a0;
+  color: #4f5870;
   font-size: 12px;
   font-weight: 700;
 }
@@ -412,7 +412,7 @@
 }
 
 .prompt-detail-related span {
-  color: #8090a0;
+  color: #4f5870;
   font-size: 12px;
   font-weight: 600;
 }

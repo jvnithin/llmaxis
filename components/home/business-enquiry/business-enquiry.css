@@ -89,7 +89,7 @@
   padding: 8px 10px;
   border-radius: 999px;
   background: #f3f4fb;
-  color: #7b8196;
+  color: #4f5870;
   font-size: 12px;
   font-weight: 700;
   text-align: center;
@@ -125,7 +125,7 @@
 }
 
 .enquiry-fields em {
-  color: #8a90a5;
+  color: #4f5870;
   font-style: normal;
   font-weight: 600;
 }
@@ -168,7 +168,7 @@
 
 .enquiry-fields input:disabled {
   background: #f6f5fb;
-  color: #8a90a5;
+  color: #4f5870;
   cursor: not-allowed;
 }
 
@@ -201,7 +201,7 @@
 .enquiry-dial.is-empty {
   border-color: rgba(33, 38, 73, 0.14);
   background: #f6f5fb;
-  color: #8a90a5;
+  color: #4f5870;
 }
 
 .enquiry-fields input[readonly] {

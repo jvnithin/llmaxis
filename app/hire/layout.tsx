@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, pageMetadata, serviceJsonLd, webpageJsonLd } from "@/lib/seo";
+
+const title = "Hire Industry-Ready AI Talent";
+const description =
+  "Hire industry-ready AI engineers from LLM Axis, trained on real-world Generative AI and Agentic AI projects.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Hire AI Talent and AI Solutions",
-  description:
-    "Hire industry-ready AI engineers from LLM Axis, or talk with the team about practical AI solutions for business workflows.",
+  title,
+  description,
   path: "/hire",
+  keywords: ["hire AI talent", "hire AI engineers", "AI engineering talent"],
 });
 
 export default function HireLayout({
@@ -13,5 +18,24 @@ export default function HireLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <JsonLd
+        data={[
+          webpageJsonLd({ name: title, description, path: "/hire" }),
+          serviceJsonLd({
+            name: "Hire AI talent from LLM Axis",
+            description,
+            path: "/hire",
+            serviceType: "AI talent hiring",
+          }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Hire Talent", path: "/hire" },
+          ]),
+        ]}
+      />
+      {children}
+    </>
+  );
 }

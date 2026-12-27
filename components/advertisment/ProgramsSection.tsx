@@ -116,7 +116,7 @@ export default function ProgramsSection({ onSelectProgram }: ProgramsSectionProp
             Hands On Projects
           </h2>
 
-          <p className="text-slate-500 text-xs sm:text-sm md:text-base">
+          <p className="text-slate-600 text-xs sm:text-sm md:text-base">
             Structured curriculum. Practical learning. Global career support.
           </p>
         </div>
@@ -162,7 +162,7 @@ export default function ProgramsSection({ onSelectProgram }: ProgramsSectionProp
 
                 {/* Skills Covered Tags */}
                 <div className="mt-4 space-y-2 border-t border-slate-200/60 pt-4">
-                  <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                  <span className="text-[11px] font-bold text-slate-600 uppercase tracking-wider block">
                     Skills Covered
                   </span>
                   {project.skills.map((skill, idx) => (

@@ -136,12 +136,32 @@ export function faqJsonLd(items: { question: string; answer: string }[]) {
   };
 }
 
+export function serviceJsonLd(input: {
+  name: string;
+  description: string;
+  path: string;
+  serviceType: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: input.name,
+    description: input.description,
+    serviceType: input.serviceType,
+    url: absoluteUrl(input.path),
+    provider: { "@id": `${SITE_URL}/#organization` },
+    areaServed: "Worldwide",
+    inLanguage: "en",
+  };
+}
+
 export function pageMetadata(input: {
   title: string;
   description: string;
   path: string;
   absoluteTitle?: boolean;
   type?: "website" | "article";
+  keywords?: string[];
 }): Metadata {
   const url = absoluteUrl(input.path);
   const socialTitle = input.absoluteTitle
@@ -151,6 +171,7 @@ export function pageMetadata(input: {
   return {
     title: input.absoluteTitle ? { absolute: input.title } : input.title,
     description: input.description,
+    ...(input.keywords && input.keywords.length > 0 ? { keywords: input.keywords } : {}),
     alternates: {
       canonical: input.path,
     },
@@ -179,6 +200,13 @@ export function pageMetadata(input: {
     robots: {
       index: true,
       follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
     },
   };
 }

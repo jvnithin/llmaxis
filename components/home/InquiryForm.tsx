@@ -283,7 +283,7 @@ function Field({
     <label>
       <span>{label}</span>
       {children}
-      {error ? <small>{error}</small> : null}
+      {error ? <small role="alert">{error}</small> : null}
     </label>
   );
 }

@@ -7,9 +7,6 @@ export const dynamic = "force-static";
 const DISALLOW = [
   "/api/",
   "/brevo/",
-  // Paid/campaign landing + redirect stubs — noindex already; keep crawl budget on canonical pages.
-  "/advertisment",
-  "/events",
 ];
 
 export default function robots(): MetadataRoute.Robots {

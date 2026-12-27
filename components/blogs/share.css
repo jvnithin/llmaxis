@@ -38,7 +38,8 @@
   border-color: #c4b5e8;
   background: #f7f3ff;
   color: #630ed4;
-  outline: none;
+  outline: 3px solid #2d2c7e;
+  outline-offset: 2px;
 }
 
 .guide-share-menu {
@@ -78,5 +79,6 @@
 .guide-share-menu button:focus-visible {
   background: #f4f1fc;
   color: #630ed4;
-  outline: none;
+  outline: 3px solid #2d2c7e;
+  outline-offset: 2px;
 }

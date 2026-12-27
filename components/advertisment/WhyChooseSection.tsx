@@ -75,7 +75,7 @@ export default function WhyChooseSection() {
               >
                 <Image
                   src={feature.iconSrc}
-                  alt={feature.title}
+                  alt=""
                   width={24}
                   height={24}
                   style={{ width: "auto", height: "auto" }}
@@ -88,7 +88,7 @@ export default function WhyChooseSection() {
                 <h3 className="text-sm sm:text-[15px] font-bold text-[#0F172A] leading-snug">
                   {feature.title}
                 </h3>
-                <p className="text-[12px] sm:text-[12.5px] text-[#64748B] mt-1 leading-relaxed">
+                <p className="text-[12px] sm:text-[12.5px] text-[#4f5870] mt-1 leading-relaxed">
                   {feature.description}
                 </p>
               </div>

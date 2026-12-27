@@ -112,7 +112,7 @@ export default function HirePage() {
   }
 
   return (
-    <section className="hire-page">
+    <main className="hire-page">
       <div className="hire-grid" aria-hidden="true" />
       <div className="hire-shell">
         <div className="hire-copy">
@@ -277,6 +277,6 @@ export default function HirePage() {
             </button>
           </form>
       </div>
-    </section>
+    </main>
   );
 }

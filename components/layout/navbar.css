@@ -241,7 +241,18 @@
   border-color: rgba(105, 133, 255, 0.55);
   background: #fbfbff;
   box-shadow: 0 8px 18px rgba(53, 55, 104, 0.06);
-  outline: none;
+}
+
+.resource-card:focus-visible,
+.blogs-flyout-card a:focus-visible,
+.blogs-flyout-card button:focus-visible,
+.nav-dropdown-toggle:focus-visible,
+.nav-links a:focus-visible,
+.button-nav:focus-visible,
+.menu-button:focus-visible,
+.brand:focus-visible {
+  outline: 3px solid #2d2c7e;
+  outline-offset: 2px;
 }
 
 .resource-card-label {
@@ -280,7 +291,7 @@
 
 .resource-chevron {
   margin-left: auto;
-  color: #98a2b3;
+  color: #4f5870;
   flex-shrink: 0;
   transition: transform 160ms ease;
 }
@@ -321,7 +332,7 @@
   justify-content: center;
   border: 0;
   background: transparent;
-  color: #98a2b3;
+  color: #4f5870;
   cursor: pointer;
 }
 
@@ -385,7 +396,6 @@
 .blogs-flyout-card button:focus-visible {
   background: rgba(104, 85, 255, 0.08);
   color: #5b4ad6;
-  outline: none;
 }
 
 .button-nav {
@@ -579,7 +589,7 @@
     font-size: 14px;
     font-weight: 700;
     color: white !important;
-    background: linear-gradient(135deg, #526dff, #8c54f7);
+    background: linear-gradient(135deg, #3f4fd0, #6d28d9);
     box-shadow: 0 8px 20px rgba(92, 79, 255, 0.25);
   }
 }

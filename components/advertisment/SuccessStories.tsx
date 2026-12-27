@@ -46,7 +46,7 @@ export default function SuccessStories() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
           <div className="space-y-1">
             {/* Gradient Dash + Eyebrow */}
-            <div className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-slate-500 tracking-normal">
+            <div className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-slate-600 tracking-normal">
               <span className="w-6 h-0.5 rounded-full bg-gradient-to-r from-purple-600 via-pink-500 to-indigo-600" />
               <span>Success Stories</span>
             </div>
@@ -57,7 +57,7 @@ export default function SuccessStories() {
             </h2>
 
             {/* Subtitle */}
-            <p className="text-slate-500 text-xs sm:text-sm md:text-base">
+            <p className="text-slate-600 text-xs sm:text-sm md:text-base">
               Hear from our learners who are now building global careers.
             </p>
           </div>
@@ -100,10 +100,10 @@ export default function SuccessStories() {
                 {/* Bottom Author Row */}
                 <div className="mt-3 flex items-end justify-between gap-2">
                   <div className="min-w-0">
-                    <h4 className="text-xs sm:text-[13.5px] font-bold text-[#0F172A] leading-tight truncate">
+                    <h3 className="text-xs sm:text-[13.5px] font-bold text-[#0F172A] leading-tight truncate">
                       {item.name}
-                    </h4>
-                    <p className="text-[11px] sm:text-[11.5px] text-slate-500 leading-tight mt-0.5 truncate">
+                    </h3>
+                    <p className="text-[11px] sm:text-[11.5px] text-slate-600 leading-tight mt-0.5 truncate">
                       {item.role}
                     </p>
                   </div>
@@ -114,7 +114,7 @@ export default function SuccessStories() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${item.name}'s LinkedIn profile`}
-                    className="w-5 h-5 sm:w-6 sm:h-6 rounded bg-[#0A66C2] hover:bg-[#084e96] text-white flex items-center justify-center shrink-0 transition shadow-2xs"
+                    className="w-6 h-6 min-w-6 min-h-6 rounded bg-[#0A66C2] hover:bg-[#084e96] text-white flex items-center justify-center shrink-0 transition shadow-2xs"
                   >
                     <svg
                       className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current"

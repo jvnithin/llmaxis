@@ -7,7 +7,7 @@
   --sf-muted: #b5a7a7;
   --sf-soft: #c4b8b8;
   --sf-accent: #a78bfa;
-  --sf-legal: #64748b;
+  --sf-legal: #c4b8b8;
   position: relative;
   overflow: hidden;
   padding: 65px 64px 48px;
@@ -354,6 +354,12 @@
   100% {
     transform: scale(1.6);
     opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer-whatsapp-pulse {
+    animation: none;
   }
 }
 

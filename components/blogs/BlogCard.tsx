@@ -12,7 +12,7 @@ export default function BlogCard({ guide }: { guide: BlogGuide }) {
       <div className="blog-card-media">
         {/* Content covers are dynamic public paths; next/image unoptimized host uses plain img. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="blog-cover" src={encodeURI(guide.image)} alt="" />
+        <img className="blog-cover" src={encodeURI(guide.image)} alt={guide.title} />
         <ShareButton
           className="blog-card-share"
           title={guide.title}

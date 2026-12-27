@@ -19,7 +19,10 @@ export default function Navbar() {
   const [aiNewsOpen, setAiNewsOpen] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const resourcesRef = useRef<HTMLDivElement>(null);
+  const resourcesToggleRef = useRef<HTMLButtonElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
+  const [navPath, setNavPath] = useState(pathname);
   const isLearning =
     pathname === "/learning" ||
     pathname === "/programs" ||
@@ -45,11 +48,12 @@ export default function Navbar() {
     }, 180);
   };
 
-  useEffect(() => {
+  if (pathname !== navPath) {
+    setNavPath(pathname);
     setOpen(false);
     setResourcesOpen(false);
     setAiNewsOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     if (!resourcesOpen) return;
@@ -67,6 +71,24 @@ export default function Navbar() {
       if (closeTimer.current) clearTimeout(closeTimer.current);
     };
   }, []);
+
+  useEffect(() => {
+    if (!open && !resourcesOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (resourcesOpen) {
+        setResourcesOpen(false);
+        resourcesToggleRef.current?.focus();
+        return;
+      }
+      if (open) {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open, resourcesOpen]);
 
   return (
     <header className="site-header">
@@ -87,6 +109,7 @@ export default function Navbar() {
 
         {/* Center Nav Links (Previous sections: Our Programs, Hire Talent, Contact Us) */}
         <nav
+          id="primary-navigation"
           className={open ? "nav-links open" : "nav-links"}
           aria-label="Primary navigation"
         >
@@ -127,6 +150,7 @@ export default function Navbar() {
             }}
           >
             <button
+              ref={resourcesToggleRef}
               type="button"
               className="nav-dropdown-toggle"
               aria-expanded={resourcesOpen}
@@ -167,7 +191,7 @@ export default function Navbar() {
               <div className="resources-panel-card">
                 <div className="resources-grid">
                   <Link
-                    href="/blogs?tab=roadmaps"
+                    href="/blogs#roadmaps"
                     className="resource-card"
                     onClick={() => {
                       setResourcesOpen(false);
@@ -183,7 +207,7 @@ export default function Navbar() {
                     Free Roadmaps
                   </Link>
                   <Link
-                    href="/blogs?tab=articles"
+                    href="/blogs#articles"
                     className="resource-card"
                     onClick={() => {
                       setResourcesOpen(false);
@@ -295,10 +319,12 @@ export default function Navbar() {
 
         {/* Mobile Hamburger Toggle Button */}
         <button
+          ref={menuButtonRef}
           className="menu-button"
           type="button"
           aria-label={open ? "Close navigation" : "Open navigation"}
           aria-expanded={open}
+          aria-controls="primary-navigation"
           onClick={() => {
             setOpen((current) => {
               if (current) setResourcesOpen(false);
@@ -316,6 +342,7 @@ export default function Navbar() {
               strokeWidth="1.8"
               strokeLinecap="round"
               strokeLinejoin="round"
+              aria-hidden="true"
             >
               <path d="m6 6 12 12M18 6 6 18" />
             </svg>
@@ -329,6 +356,7 @@ export default function Navbar() {
               strokeWidth="1.8"
               strokeLinecap="round"
               strokeLinejoin="round"
+              aria-hidden="true"
             >
               <path d="M4 7h16M4 12h16M4 17h16" />
             </svg>

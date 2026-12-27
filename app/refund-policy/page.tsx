@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function RefundPage() {
   return (
-    <div className="max-w-4xl mx-auto px-6 pt-36 pb-16 text-gray-800 text-sm leading-relaxed">
+    <main className="max-w-4xl mx-auto px-6 pt-36 pb-16 text-gray-800 text-sm leading-relaxed">
       <h1 className="text-3xl font-bold text-gray-900 mb-2">
         Refund &amp; Cancellation Policy
       </h1>
@@ -205,6 +205,6 @@ export default function RefundPage() {
           </a>
         </p>
       </div>
-    </div>
+    </main>
   );
 }

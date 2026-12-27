@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { externalDestination } from "@/lib/externalLink";
 import "./external-link.css";
 
@@ -11,6 +12,14 @@ type ExternalLinkModalProps = {
 
 export default function ExternalLinkModal({ href, onCancel, onContinue }: ExternalLinkModalProps) {
   const destination = externalDestination(href);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onCancel();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onCancel]);
 
   return (
     <div

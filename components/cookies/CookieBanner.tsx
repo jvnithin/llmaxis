@@ -35,10 +35,9 @@ export default function CookieBanner() {
   if (!visible) return null;
 
   return (
-    <aside
+    <section
       className="cookie-banner"
-      role="dialog"
-      aria-modal="false"
+      role="region"
       aria-labelledby="cookie-banner-title"
       aria-describedby="cookie-banner-desc"
     >
@@ -70,6 +69,7 @@ export default function CookieBanner() {
             <label className="cookie-pref-toggle">
               <input
                 type="checkbox"
+                aria-label="Allow analytics cookies"
                 checked={draft.analytics}
                 onChange={(event) =>
                   setDraft((current) => ({
@@ -90,6 +90,7 @@ export default function CookieBanner() {
             <label className="cookie-pref-toggle">
               <input
                 type="checkbox"
+                aria-label="Allow marketing cookies"
                 checked={draft.marketing}
                 onChange={(event) =>
                   setDraft((current) => ({
@@ -155,6 +156,6 @@ export default function CookieBanner() {
           </>
         )}
       </div>
-    </aside>
+    </section>
   );
 }

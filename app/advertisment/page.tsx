@@ -40,23 +40,25 @@ export default function AdvertisementPage() {
 
       {/* Page Sections Stack */}
       <div className="relative z-10">
-        {/* 1. Hero Section with Headline, Subtitle, CTAs, Stats & Student/Globe Visual */}
-        <HeroSection onOpenConsultation={() => handleOpenConsultation()} />
+        <main id="main-content" tabIndex={-1}>
+          {/* 1. Hero Section with Headline, Subtitle, CTAs, Stats & Student/Globe Visual */}
+          <HeroSection onOpenConsultation={() => handleOpenConsultation()} />
 
-        {/* 2. Learners Work At Company Logos Bar */}
-        <CompanyLogosBar />
+          {/* 2. Learners Work At Company Logos Bar */}
+          <CompanyLogosBar />
 
-        {/* 3. Why Choose LLM Axis Features Grid */}
-        <WhyChooseSection />
+          {/* 3. Why Choose LLM Axis Features Grid */}
+          <WhyChooseSection />
 
-        {/* 4. Future-Ready AI Programs Grid */}
-        <ProgramsSection onSelectProgram={(p) => handleOpenConsultation(p)} />
+          {/* 4. Future-Ready AI Programs Grid */}
+          <ProgramsSection onSelectProgram={(p) => handleOpenConsultation(p)} />
 
-        {/* 5. Consultation Banner Card */}
-        <ConsultationBanner onOpenConsultation={() => handleOpenConsultation()} />
+          {/* 5. Consultation Banner Card */}
+          <ConsultationBanner onOpenConsultation={() => handleOpenConsultation()} />
 
-        {/* 6. Success Stories & Real Growth Testimonials */}
-        <SuccessStories />
+          {/* 6. Success Stories & Real Growth Testimonials */}
+          <SuccessStories />
+        </main>
 
         {/* 7. Page Specific Footer & Newsletter Subscription */}
         <AdvertisementFooter />

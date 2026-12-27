@@ -97,7 +97,7 @@
 
 .button-primary {
   color: white !important;
-  background: linear-gradient(135deg, #526dff, #8c54f7);
+  background: linear-gradient(135deg, #3f4fd0, #6d28d9);
   box-shadow: 0 14px 35px rgba(92, 79, 255, 0.25);
 }
 
@@ -291,7 +291,7 @@
 
 .hero h1 span {
   color: transparent;
-  background: linear-gradient(90deg, #536edc 10%, #8b54df 54%, #278eb3);
+  background: linear-gradient(90deg, #3f4fd0 10%, #6d28d9 54%, #0f6f8c);
   background-clip: text;
   -webkit-background-clip: text;
 }
@@ -341,7 +341,7 @@
 
 .hero-proof p {
   margin: 0;
-  color: #737a92;
+  color: #4f5870;
   font-size: 11px;
   line-height: 1.55;
 }
@@ -404,7 +404,7 @@
   width: 65px;
   height: 65px;
   border-radius: 50%;
-  background: #8e6cff;
+  background: #6d28d9;
   box-shadow: 0 0 30px #735cff, 0 0 90px rgba(102, 83, 255, 0.9);
   filter: blur(3px);
 }
@@ -473,7 +473,7 @@
   display: flex;
   align-items: center;
   gap: 11px;
-  color: #777e96;
+  color: #4f5870;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -499,7 +499,7 @@
 
 .eyebrow {
   margin-bottom: 16px;
-  color: #7c58ee;
+  color: #630ed4;
   font-size: 18px;
   font-weight: 800;
   letter-spacing: 0.13em;
@@ -765,7 +765,7 @@ button.service-card {
 
 .benefit-number {
   padding-top: 15px;
-  color: #7c8298;
+  color: #4f5870;
   font-family: var(--font-space), 'Space Grotesk', sans-serif;
   font-size: 10px;
 }
@@ -921,7 +921,7 @@ button.service-card {
 
 .testimonial-person p {
   margin: 0;
-  color: #6f768e;
+  color: #4f5870;
   font-size: 11px;
   line-height: 1.6;
 }
@@ -965,7 +965,7 @@ button.service-card {
 }
 
 .carousel-controls span {
-  color: #747c96;
+  color: #4f5870;
   font-size: 9px;
   font-weight: 700;
 }
@@ -1056,7 +1056,7 @@ button.service-card {
   min-height: 40px;
   border: 0;
   border-radius: 8px;
-  color: #686f88;
+  color: #4f5870;
   background: transparent;
   font-size: 13px;
   font-weight: 700;
@@ -1065,7 +1065,7 @@ button.service-card {
 
 .form-tabs button.active {
   color: #fff;
-  background: linear-gradient(135deg, rgba(87, 107, 255, 0.85), rgba(133, 75, 226, 0.85));
+  background: linear-gradient(135deg, #3f4fd0, #6d28d9);
   box-shadow: 0 8px 20px rgba(77, 68, 210, 0.18);
 }
 
@@ -1112,7 +1112,7 @@ button.service-card {
 }
 
 .form-shell input:disabled {
-  color: #8a90a5;
+  color: #4f5870;
   background: #f4f5fa;
   cursor: not-allowed;
 }
@@ -1146,7 +1146,7 @@ button.service-card {
 .inquiry-dial.is-empty {
   border-color: rgba(35, 40, 74, 0.12);
   background: rgba(249, 250, 255, 0.9);
-  color: #9298aa;
+  color: #4f5870;
 }
 
 .form-shell input,
@@ -1155,7 +1155,6 @@ button.service-card {
   width: 100%;
   border: 1px solid rgba(35, 40, 74, 0.12);
   border-radius: 10px;
-  outline: none;
   color: #22253a;
   background: rgba(249, 250, 255, 0.9);
   font-family: inherit;
@@ -1178,7 +1177,7 @@ button.service-card {
 
 .form-shell input::placeholder,
 .form-shell textarea::placeholder {
-  color: #9298aa;
+  color: #4f5870;
 }
 
 .form-shell input:focus,
@@ -1200,7 +1199,7 @@ button.service-card {
 
 .form-note {
   margin: -5px 0 0;
-  color: #7b8299;
+  color: #4f5870;
   text-align: center;
   font-size: 9px;
 }

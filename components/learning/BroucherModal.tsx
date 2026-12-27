@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 import { countries } from "@/lib/countries";
 import { trackCurriculumDownload } from "@/lib/tracking";
 import { useToast } from "@/components/ui/toast";
@@ -16,6 +16,7 @@ interface BrochureModalProps {
 
 export default function BrochureModal({ isOpen, onClose }: BrochureModalProps) {
   const toast = useToast();
+  const titleId = useId();
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -93,7 +94,7 @@ export default function BrochureModal({ isOpen, onClose }: BrochureModalProps) {
     }
   };
 
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     onClose();
     setTimeout(() => {
       setForm({
@@ -105,7 +106,17 @@ export default function BrochureModal({ isOpen, onClose }: BrochureModalProps) {
       });
       setError("");
     }, 300);
-  };
+  }, [onClose]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") handleClose();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, handleClose]);
 
   if (!isOpen) return null;
 
@@ -117,12 +128,16 @@ export default function BrochureModal({ isOpen, onClose }: BrochureModalProps) {
     >
       <div
         className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 relative"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close button */}
         <button
+          type="button"
           onClick={handleClose}
-          className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition text-xl font-bold"
+          className="absolute top-4 right-4 text-gray-600 hover:text-gray-600 transition text-xl font-bold"
           aria-label="Close"
         >
           ✕
@@ -131,10 +146,10 @@ export default function BrochureModal({ isOpen, onClose }: BrochureModalProps) {
         <>
           {/* Header */}
           <div className="mb-6">
-            <h2 className="text-2xl font-bold text-gray-900">
+            <h2 id={titleId} className="text-2xl font-bold text-gray-900">
               Download Curriculum
             </h2>
-            <p className="text-gray-400 text-sm mt-1">
+            <p className="text-gray-600 text-sm mt-1">
               Fill in your details to get the brochure instantly.
             </p>
           </div>
@@ -143,10 +158,11 @@ export default function BrochureModal({ isOpen, onClose }: BrochureModalProps) {
           <div className="space-y-4">
             {/* Name */}
             <div>
-              <label className="block text-xs font-semibold text-gray-600 mb-1 uppercase tracking-wide">
-                Name <span className="text-red-500">*</span>
+              <label className="block text-xs font-semibold text-gray-600 mb-1 uppercase tracking-wide" htmlFor="brochure-name">
+                Name <span className="text-red-700">*</span>
               </label>
               <input
+                id="brochure-name"
                 name="name"
                 value={form.name}
                 onChange={handleChange}
@@ -157,10 +173,11 @@ export default function BrochureModal({ isOpen, onClose }: BrochureModalProps) {
 
             {/* Email */}
             <div>
-              <label className="block text-xs font-semibold text-gray-600 mb-1 uppercase tracking-wide">
-                Email <span className="text-red-500">*</span>
+              <label className="block text-xs font-semibold text-gray-600 mb-1 uppercase tracking-wide" htmlFor="brochure-email">
+                Email <span className="text-red-700">*</span>
               </label>
               <input
+                id="brochure-email"
                 name="email"
                 type="email"
                 value={form.email}
@@ -172,10 +189,11 @@ export default function BrochureModal({ isOpen, onClose }: BrochureModalProps) {
 
             {/* Country */}
             <div>
-              <label className="block text-xs font-semibold text-gray-600 mb-1 uppercase tracking-wide">
+              <label className="block text-xs font-semibold text-gray-600 mb-1 uppercase tracking-wide" htmlFor="brochure-country">
                 Country
               </label>
               <select
+                id="brochure-country"
                 value={form.country}
                 onChange={handleCountryChange}
                 className="w-full border border-gray-200 bg-gray-50 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400 transition appearance-none"
@@ -190,8 +208,8 @@ export default function BrochureModal({ isOpen, onClose }: BrochureModalProps) {
 
             {/* Mobile Number */}
             <div>
-              <label className="block text-xs font-semibold text-gray-600 mb-1 uppercase tracking-wide">
-                Mobile Number <span className="text-red-500">*</span>
+              <label className="block text-xs font-semibold text-gray-600 mb-1 uppercase tracking-wide" htmlFor="brochure-phone">
+                Mobile Number <span className="text-red-700">*</span>
               </label>
               <div className="flex gap-2">
                 {/* Auto-updated dial code */}
@@ -199,6 +217,7 @@ export default function BrochureModal({ isOpen, onClose }: BrochureModalProps) {
                   {form.dialCode}
                 </div>
                 <input
+                  id="brochure-phone"
                   name="phone"
                   type="tel"
                   value={form.phone}
@@ -210,18 +229,20 @@ export default function BrochureModal({ isOpen, onClose }: BrochureModalProps) {
             </div>
 
             {error && (
-              <p className="text-red-500 text-sm font-medium">{error}</p>
+              <p className="text-red-700 text-sm font-medium" role="alert">{error}</p>
             )}
 
             {/* Buttons */}
             <div className="flex gap-3 pt-2">
               <button
+                type="button"
                 onClick={handleClose}
-                className="flex-1 border border-gray-200 text-gray-500 py-3 rounded-xl text-sm font-semibold hover:bg-gray-50 transition"
+                className="flex-1 border border-gray-200 text-gray-700 py-3 rounded-xl text-sm font-semibold hover:bg-gray-50 transition"
               >
                 Cancel
               </button>
               <button
+                type="button"
                 onClick={handleSubmit}
                 disabled={loading}
                 className="flex-1 bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-3 rounded-xl text-sm font-semibold hover:opacity-90 transition disabled:opacity-60 disabled:cursor-not-allowed"

@@ -8,7 +8,7 @@
   text-rendering: optimizeLegibility;
   --navy: #ffffff;
   --line: rgba(27, 31, 69, 0.11);
-  --muted: #667085;
+  --muted: #4f5870;
   --blue: #6985ff;
   --violet: #9c64ff;
   --scroll-y: 0px;
@@ -226,7 +226,7 @@
 
 .button-primary {
   color: white !important;
-  background: linear-gradient(135deg, #526dff, #8c54f7);
+  background: linear-gradient(135deg, #3f4fd0, #6d28d9);
   box-shadow: 0 14px 35px rgba(92, 79, 255, 0.25);
 }
 
@@ -415,7 +415,7 @@
 }
 
 .program-metrics span {
-  color: #7c8397;
+  color: #4f5870;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -523,7 +523,7 @@
 
 .audience-card p {
   margin: 0;
-  color: #64748b;
+  color: #4f5870;
   font-size: 13px;
   line-height: 22px;
 }
@@ -862,7 +862,7 @@
 
 .trainer-role-dates {
   font-size: 12px;
-  color: #94a3b8;
+  color: #4f5870;
   font-weight: 500;
   margin-top: 1px;
 }
@@ -1170,7 +1170,7 @@
 .stories-copy > p {
   margin: 0 0 28px;
   max-width: 420px;
-  color: #64748b;
+  color: #4f5870;
   font-size: 15px;
   line-height: 1.7;
 }
@@ -1425,7 +1425,7 @@
 
 .stories-quote {
   margin: 0;
-  color: #64748b;
+  color: #4f5870;
   font-size: 13.5px;
   line-height: 1.65;
   display: -webkit-box;
@@ -1529,6 +1529,11 @@
   animation: marquee 28s linear infinite;
 }
 
+.company-marquee:hover .company-track,
+.company-marquee:focus-within .company-track {
+  animation-play-state: paused;
+}
+
 .company-logo {
   display: inline-flex;
   align-items: center;
@@ -1567,7 +1572,7 @@ footer.programs-footer .footer-top {
 footer.programs-footer .footer-brand p {
   max-width: 300px;
   margin: 25px 0 0;
-  color: #70778a;
+  color: #4f5870;
   font-size: 11px;
   line-height: 1.8;
 }

@@ -7,12 +7,13 @@ import {
   courseJsonLd,
   faqJsonLd,
   pageMetadata,
+  serviceJsonLd,
   webpageJsonLd,
 } from "@/lib/seo";
 
-const title = "FDE Training: Forward Deployed Engineer";
+const title = "Forward Deployed Engineer Training";
 const description =
-  "FDE training at LLM Axis explains Forward Deployed Engineer skills: AI engineering, LLM applications, agent development, and production-ready delivery for real business problems.";
+  "Forward Deployed Engineer training at LLM Axis covers FDE skills: AI engineering, LLM applications, AI agent development, and production delivery for real business problems.";
 
 const faqs = [
   {
@@ -41,6 +42,12 @@ export const metadata: Metadata = pageMetadata({
   title,
   description,
   path: "/fde-training",
+  keywords: [
+    "Forward Deployed Engineer",
+    "Forward Deployed Engineering",
+    "FDE training",
+    "Forward Deployed AI Engineering",
+  ],
 });
 
 export default function FdeTrainingPage() {
@@ -53,6 +60,12 @@ export default function FdeTrainingPage() {
             name: "LLM Axis Forward Deployed Engineer Training",
             description,
             path: "/fde-training",
+          }),
+          serviceJsonLd({
+            name: "LLM Axis Forward Deployed Engineer Training",
+            description,
+            path: "/fde-training",
+            serviceType: "Forward Deployed Engineer training",
           }),
           breadcrumbJsonLd([
             { name: "Home", path: "/" },

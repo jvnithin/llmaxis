@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useId } from "react";
 import { X, Calendar, Sparkles } from "lucide-react";
 import { ConsultationFormData } from "./types";
 import { event as trackFbEvent } from "@/lib/fpixel";
@@ -21,6 +21,7 @@ export default function ConsultationModal({
   onClose,
 }: ConsultationModalProps) {
   const toast = useToast();
+  const titleId = useId();
   const [form, setForm] = useState<ConsultationFormData>({
     name: "",
     email: "",
@@ -31,12 +32,14 @@ export default function ConsultationModal({
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [programSeed, setProgramSeed] = useState(initialProgram);
 
-  useEffect(() => {
+  if (initialProgram !== programSeed) {
+    setProgramSeed(initialProgram);
     if (initialProgram) {
       setForm((prev) => ({ ...prev, program: initialProgram }));
     }
-  }, [initialProgram]);
+  }
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -109,7 +112,12 @@ export default function ConsultationModal({
 
   return (
     <div className="fixed inset-0 z-[1000] flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-lg bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden border border-slate-100 max-h-[92vh] flex flex-col animate-in zoom-in-95 duration-200">
+      <div
+        className="relative w-full max-w-lg bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden border border-slate-100 max-h-[92vh] flex flex-col animate-in zoom-in-95 duration-200"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+      >
         {/* Header Ribbon */}
         <div className="bg-gradient-to-r from-purple-600 via-indigo-600 to-[#0F172A] p-5 sm:p-6 text-white relative flex-shrink-0">
           <button
@@ -130,7 +138,7 @@ export default function ConsultationModal({
             </span>
           </div>
 
-          <h3 className="text-lg sm:text-xl font-bold text-white">Book a Free Consultation</h3>
+          <h3 id={titleId} className="text-lg sm:text-xl font-bold text-white">Book a Free Consultation</h3>
           <p className="text-[11px] sm:text-xs text-purple-100 mt-1">
             Get personalized career roadmap & AI program guidance from top mentors.
           </p>
@@ -140,10 +148,11 @@ export default function ConsultationModal({
         <div className="p-5 sm:p-6 overflow-y-auto flex-1">
           <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="consult-name">
                   Full Name *
                 </label>
                 <input
+                  id="consult-name"
                   type="text"
                   name="name"
                   required
@@ -156,10 +165,11 @@ export default function ConsultationModal({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="consult-email">
                     Email Address *
                   </label>
                   <input
+                    id="consult-email"
                     type="email"
                     name="email"
                     required
@@ -171,10 +181,11 @@ export default function ConsultationModal({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="consult-phone">
                     Phone / WhatsApp *
                   </label>
                   <input
+                    id="consult-phone"
                     type="tel"
                     name="phone"
                     required
@@ -187,10 +198,11 @@ export default function ConsultationModal({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="consult-program">
                   Program of Interest
                 </label>
                 <select
+                  id="consult-program"
                   name="program"
                   value={form.program}
                   onChange={handleChange}
@@ -205,10 +217,11 @@ export default function ConsultationModal({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="consult-message">
                   Your Learning Goal / Message (Optional)
                 </label>
                 <textarea
+                  id="consult-message"
                   name="message"
                   rows={2}
                   placeholder="Tell us about your background or target role..."
@@ -219,7 +232,7 @@ export default function ConsultationModal({
               </div>
 
               {error && (
-                <p className="text-red-500 text-xs font-semibold">{error}</p>
+                <p className="text-red-700 text-xs font-semibold" role="alert">{error}</p>
               )}
 
               <button

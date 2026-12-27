@@ -112,7 +112,7 @@
 
 .cookie-pref-row p {
   margin: 4px 0 0;
-  color: #777682;
+  color: #4f5870;
   font-size: 12px;
   line-height: 1.45;
 }
@@ -128,9 +128,16 @@
 }
 
 .cookie-pref-toggle input {
-  width: 16px;
-  height: 16px;
+  width: 24px;
+  height: 24px;
   accent-color: #161269;
+}
+
+.cookie-banner-btn:focus-visible,
+.cookie-pref-toggle input:focus-visible,
+.cookie-banner-copy a:focus-visible {
+  outline: 3px solid #2d2c7e;
+  outline-offset: 2px;
 }
 
 .cookie-pref-locked {

@@ -58,7 +58,7 @@ const contactDetails: ContactDetail[] = [
 ];
 
 const inputClass =
-  "w-full border border-gray-300 p-3 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-purple-500";
+  "w-full border border-gray-300 p-3 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-purple-700";
 
 function ContactRolePrefill({ onRole }: { onRole: (role: string) => void }) {
   const searchParams = useSearchParams();
@@ -241,7 +241,7 @@ function ContactPageContent() {
           {/* LEFT FORM */}
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
               <h1 className="text-2xl font-bold text-gray-900">Contact LLM Axis</h1>
-              <label className="sr-only" htmlFor="contact-name">
+              <label className="block text-sm font-medium text-gray-700" htmlFor="contact-name">
                 Name
               </label>
               <input
@@ -250,12 +250,12 @@ function ContactPageContent() {
                 value={form.name}
                 onChange={handleChange}
                 className={inputClass}
-                placeholder="Name *"
+                placeholder="Your full name"
                 autoComplete="name"
                 required
               />
 
-              <label className="sr-only" htmlFor="contact-email">
+              <label className="block text-sm font-medium text-gray-700" htmlFor="contact-email">
                 Email
               </label>
               <input
@@ -265,13 +265,13 @@ function ContactPageContent() {
                 value={form.email}
                 onChange={handleChange}
                 className={inputClass}
-                placeholder="Email *"
+                placeholder="you@email.com"
                 autoComplete="email"
                 required
               />
 
               <div>
-                <label className="sr-only" htmlFor="contact-country">
+                <label className="mb-1 block text-sm font-medium text-gray-700" htmlFor="contact-country">
                   Country
                 </label>
                 <select
@@ -281,6 +281,7 @@ function ContactPageContent() {
                   onChange={handleCountryChange}
                   autoComplete="country-name"
                   aria-invalid={Boolean(fieldErrors.country)}
+                  aria-describedby={fieldErrors.country ? "contact-country-error" : undefined}
                   className={`${inputClass} cursor-pointer bg-white`}
                   required
                 >
@@ -291,12 +292,14 @@ function ContactPageContent() {
                   ))}
                 </select>
                 {fieldErrors.country ? (
-                  <p className="mt-1.5 text-red-500 text-xs font-medium">{fieldErrors.country}</p>
+                  <p id="contact-country-error" className="mt-1.5 text-red-700 text-xs font-medium" role="alert">
+                    {fieldErrors.country}
+                  </p>
                 ) : null}
               </div>
 
               <div>
-                <label className="sr-only" htmlFor="contact-phone">
+                <label className="mb-1 block text-sm font-medium text-gray-700" htmlFor="contact-phone">
                   Mobile number
                 </label>
                 <div className="flex gap-2">
@@ -322,20 +325,23 @@ function ContactPageContent() {
                     maxLength={phoneMaxLength}
                     autoComplete="tel-national"
                     aria-invalid={Boolean(fieldErrors.phone)}
+                    aria-describedby={fieldErrors.phone ? "contact-phone-error" : "contact-phone-hint"}
                     disabled={!selectedCountry}
                     required
                   />
                 </div>
                 {fieldErrors.phone ? (
-                  <p className="mt-1.5 text-red-500 text-xs font-medium">{fieldErrors.phone}</p>
+                  <p id="contact-phone-error" className="mt-1.5 text-red-700 text-xs font-medium" role="alert">
+                    {fieldErrors.phone}
+                  </p>
                 ) : (
-                  <p className="mt-1.5 text-gray-400 text-xs">
+                  <p id="contact-phone-hint" className="mt-1.5 text-gray-600 text-xs">
                     Digits only — country code is added automatically.
                   </p>
                 )}
               </div>
 
-              <label className="sr-only" htmlFor="contact-message">
+              <label className="block text-sm font-medium text-gray-700" htmlFor="contact-message">
                 Message
               </label>
               <textarea
@@ -348,12 +354,16 @@ function ContactPageContent() {
                 placeholder="Message (optional)"
               />
 
-              {error ? <p className="text-red-500 text-sm font-medium">{error}</p> : null}
+              {error ? (
+                <p className="text-red-700 text-sm font-medium" role="alert">
+                  {error}
+                </p>
+              ) : null}
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-black py-3 rounded-lg text-sm font-medium hover:opacity-90 transition disabled:opacity-60 disabled:cursor-not-allowed"
+                className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-3 rounded-lg text-sm font-medium hover:opacity-90 transition disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {loading ? "Submitting..." : "Submit Request"}
               </button>
@@ -363,7 +373,7 @@ function ContactPageContent() {
           <div className="bg-white rounded-2xl p-5 md:p-8 flex flex-col justify-center">
             <p className="text-lg font-semibold text-gray-800 mb-2">Contact Information</p>
 
-            <p className="text-gray-500 text-xs mb-6">
+            <p className="text-gray-600 text-xs mb-6">
               You may contact us using the information below:
             </p>
 
@@ -373,7 +383,7 @@ function ContactPageContent() {
                   key={i}
                   className="grid grid-cols-1 sm:grid-cols-[minmax(10.5rem,42%)_minmax(0,1fr)] gap-y-1 gap-x-4 items-start"
                 >
-                  <p className="text-xs font-medium text-gray-500 sm:whitespace-nowrap">
+                  <p className="text-xs font-medium text-gray-600 sm:whitespace-nowrap">
                     {item.label}&nbsp;:
                   </p>
 

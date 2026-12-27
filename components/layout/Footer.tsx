@@ -54,9 +54,9 @@ const COMPANY_LINKS = [
 ];
 
 const RESOURCE_LINKS = [
-  { label: "Free Roadmaps", href: "/blogs?tab=roadmaps" },
+  { label: "Free Roadmaps", href: "/blogs#roadmaps" },
   { label: "FDE Training Roadmap", href: "/blogs/forward-deployed-engineer-roadmap" },
-  { label: "Articles", href: "/blogs?tab=articles" },
+  { label: "Articles", href: "/blogs#articles" },
   { label: "Chat Prompts", href: "/prompts" },
   { label: "AI news and updates", href: "/ai-news" },
 ]
@@ -157,15 +157,7 @@ export default function Footer() {
                       >
                         <Image src={item.icon} alt="" width={16} height={16} unoptimized />
                       </a>
-                    ) : (
-                      <span
-                        key={item.label}
-                        aria-label={item.label}
-                        className="site-footer-social"
-                      >
-                        <Image src={item.icon} alt="" width={16} height={16} unoptimized />
-                      </span>
-                    ),
+                    ) : null,
                   )}
                 </div>
               </div>

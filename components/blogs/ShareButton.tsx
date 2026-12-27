@@ -57,6 +57,7 @@ export default function ShareButton({
 }: ShareButtonProps) {
   const menuId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const shareUrl = absoluteSiteUrl(
@@ -74,7 +75,10 @@ export default function ShareButton({
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     }
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
     }
 
     document.addEventListener("pointerdown", onPointerDown);
@@ -124,9 +128,10 @@ export default function ShareButton({
       ref={rootRef}
     >
       <button
+        ref={triggerRef}
         type="button"
         className="guide-share-trigger"
-        aria-label={copied ? "Link copied" : `Share ${shareLabel}`}
+        aria-label={copied ? "Link copied" : `Share ${title}`}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}

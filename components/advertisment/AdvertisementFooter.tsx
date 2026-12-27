@@ -37,13 +37,13 @@ export default function AdvertisementFooter() {
                 <span className="font-extrabold text-base sm:text-[17px] text-[#0B132B] tracking-tight leading-none">
                   LLM AXIS
                 </span>
-                <span className="text-[9px] sm:text-[9.5px] uppercase font-bold text-[#8B5CF6] tracking-[0.18em] mt-0.5">
+                <span className="text-[9px] sm:text-[9.5px] uppercase font-bold text-[#6d28d9] tracking-[0.18em] mt-0.5">
                   Learn · Build · Grow
                 </span>
               </div>
             </Link>
 
-            <p className="text-xs text-slate-500 max-w-xs leading-relaxed">
+            <p className="text-xs text-slate-600 max-w-xs leading-relaxed">
               Empowering global careers through applied AI education and
               hands-on product development.
             </p>
@@ -116,9 +116,9 @@ export default function AdvertisementFooter() {
           <div className="lg:col-span-4 grid grid-cols-3 gap-4">
             {/* Programs */}
             <div>
-              <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B132B] mb-3">
+              <h2 className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B132B] mb-3">
                 Programs
-              </h4>
+              </h2>
               <ul className="space-y-2 text-xs text-slate-600">
                 <li><Link href="#programs" className="hover:text-purple-600 transition">Gen AI Foundation</Link></li>
                 <li><Link href="#programs" className="hover:text-purple-600 transition">LLM Engineering</Link></li>
@@ -130,9 +130,9 @@ export default function AdvertisementFooter() {
 
             {/* Resources */}
             <div>
-              <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B132B] mb-3">
+              <h2 className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B132B] mb-3">
                 Resources
-              </h4>
+              </h2>
               <ul className="space-y-2 text-xs text-slate-600">
                 <li><Link href="/learning" className="hover:text-purple-600 transition">Blogs</Link></li>
                 <li><Link href="/learning" className="hover:text-purple-600 transition">Career Guides</Link></li>
@@ -143,9 +143,9 @@ export default function AdvertisementFooter() {
 
             {/* Company */}
             <div>
-              <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B132B] mb-3">
+              <h2 className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B132B] mb-3">
                 Company
-              </h4>
+              </h2>
               <ul className="space-y-2 text-xs text-slate-600">
                 <li><Link href="/learning" className="hover:text-purple-600 transition">About Us</Link></li>
                 <li><Link href="/hire" className="hover:text-purple-600 transition">Success Stories</Link></li>
@@ -163,23 +163,27 @@ export default function AdvertisementFooter() {
                 <div className="w-7 h-7 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center p-1.5 shrink-0">
                   <Sparkles className="w-4 h-4" />
                 </div>
-                <h4 className="text-sm font-bold text-[#0B132B]">
+                <h2 className="text-sm font-bold text-[#0B132B]">
                   Stay Updated
-                </h4>
+                </h2>
               </div>
 
-              <p className="text-xs text-slate-500 leading-relaxed">
+              <p className="text-xs text-slate-600 leading-relaxed">
                 Get the latest on AI programs, hackathons, and global opportunities.
               </p>
 
               <form onSubmit={handleSubscribe} className="relative flex items-center w-full">
+                <label className="sr-only" htmlFor="advert-newsletter-email">
+                  Email address
+                </label>
                 <input
+                  id="advert-newsletter-email"
                   type="email"
                   required
                   placeholder="Enter your email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-white border border-slate-200/90 rounded-full pl-4 pr-12 py-2.5 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-400/40 transition shadow-2xs"
+                  className="w-full bg-white border border-slate-200/90 rounded-full pl-4 pr-12 py-2.5 text-xs text-slate-800 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-[#2d2c7e] transition shadow-2xs"
                 />
                 <button
                   type="submit"
@@ -194,7 +198,7 @@ export default function AdvertisementFooter() {
         </div>
 
         {/* Bottom Sub-footer */}
-        <div className="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 sm:text-slate-500 text-center sm:text-left">
+        <div className="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600 text-center sm:text-left">
           <p>© {new Date().getFullYear()} LLM AXIS. All rights reserved.</p>
           <p className="flex items-center justify-center gap-1">
             <span>From India to Global AI Futures | Made with ❤️ for Learners Worldwide</span>

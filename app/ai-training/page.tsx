@@ -7,12 +7,13 @@ import {
   courseJsonLd,
   faqJsonLd,
   pageMetadata,
+  serviceJsonLd,
   webpageJsonLd,
 } from "@/lib/seo";
 
-const title = "AI Training Programs";
+const title = "AI Training Programs for Generative and Agentic AI";
 const description =
-  "Join LLM Axis AI training for Generative AI, Agentic AI, LLM engineering, RAG, and hands-on AI projects. A practical 12-week program for learners worldwide.";
+  "LLM Axis AI training covers Generative AI, Agentic AI, LLM engineering, RAG, and hands-on projects in a practical 12-week program for learners in India and internationally.";
 
 const faqs = [
   {
@@ -41,6 +42,13 @@ export const metadata: Metadata = pageMetadata({
   title,
   description,
   path: "/ai-training",
+  keywords: [
+    "AI training",
+    "artificial intelligence training",
+    "Generative AI training",
+    "Agentic AI training",
+    "AI engineering training",
+  ],
 });
 
 export default function AiTrainingPage() {
@@ -53,6 +61,12 @@ export default function AiTrainingPage() {
             name: "LLM Axis AI Training Program",
             description,
             path: "/ai-training",
+          }),
+          serviceJsonLd({
+            name: "LLM Axis AI Training",
+            description,
+            path: "/ai-training",
+            serviceType: "AI training",
           }),
           breadcrumbJsonLd([
             { name: "Home", path: "/" },

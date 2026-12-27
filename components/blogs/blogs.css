@@ -127,6 +127,15 @@
   box-shadow: 0 10px 35px -8px rgba(99, 14, 212, 0.12);
 }
 
+.blogs-search:focus-within {
+  outline: 3px solid #2d2c7e;
+  outline-offset: 2px;
+}
+
+.blogs-search input:focus-visible {
+  outline: none;
+}
+
 .blogs-search > img {
   display: block;
   width: 18px;
@@ -140,7 +149,6 @@
   min-width: 0;
   padding: 11px 12px 12px;
   border: 0;
-  outline: none;
   background: transparent;
   color: #131b2e;
   font: inherit;
@@ -150,7 +158,7 @@
 }
 
 .blogs-search input::placeholder {
-  color: #7b7487;
+  color: #4f5870;
 }
 
 .blogs-search button {

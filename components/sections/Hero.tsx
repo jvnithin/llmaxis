@@ -56,7 +56,7 @@ const Hero = () => {
         </nav>
 
         {/* Trust line */}
-        <p className="mt-5 md:mt-6 text-xs md:text-sm text-gray-400 px-2">
+        <p className="mt-5 md:mt-6 text-xs md:text-sm text-gray-600 px-2">
           ✔ Top 1% Mentors from DeepMind, Meta AI, and Google
         </p>
       </div>

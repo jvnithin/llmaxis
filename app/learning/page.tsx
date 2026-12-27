@@ -628,19 +628,30 @@ function ProgramsPageContent() {
               </div>
 
               <p className="marquee-label">Experience shaped by the industry</p>
-              <div className="company-marquee" aria-label="Industry companies">
+              <div
+                className="company-marquee"
+                aria-label="Industry companies"
+                tabIndex={0}
+              >
                 <div className="company-track">
-                  {[...companyLogos, ...companyLogos].map((company, index) => (
-                    <span className="company-logo" key={`${company.name}-${index}`}>
+                  {[...companyLogos, ...companyLogos].map((company, index) => {
+                    const duplicate = index >= companyLogos.length;
+                    return (
+                    <span
+                      className="company-logo"
+                      key={`${company.name}-${index}`}
+                      aria-hidden={duplicate || undefined}
+                    >
                       <Image
                         src={company.src}
-                        alt={company.name}
+                        alt={duplicate ? "" : company.name}
                         width={company.width}
                         height={company.height}
                         className="company-logo-image"
                       />
                     </span>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             </div>

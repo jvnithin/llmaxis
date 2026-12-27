@@ -122,11 +122,19 @@
   color: var(--prompts-ink);
   font: inherit;
   font-size: 16px;
+}
+
+.prompts-search-box:focus-within {
+  outline: 3px solid #2d2c7e;
+  outline-offset: 2px;
+}
+
+.prompts-search-box input:focus-visible {
   outline: none;
 }
 
 .prompts-search-box input::placeholder {
-  color: #94a3b8;
+  color: #4f5870;
   font-weight: 500;
 }
 
@@ -152,7 +160,8 @@
 .prompts-search-btn:hover,
 .prompts-search-btn:focus-visible {
   color: #fff;
-  outline: none;
+  outline: 3px solid #2d2c7e;
+  outline-offset: 2px;
 }
 
 .prompts-subcategory-menu {
@@ -203,7 +212,7 @@
 }
 
 .prompts-subcategory-option-meta {
-  color: #7b819c;
+  color: #4f5870;
   font-size: 12px;
   font-weight: 500;
   line-height: 1.35;
@@ -212,7 +221,7 @@
 .prompts-subcategory-empty {
   margin: 0;
   padding: 16px 14px;
-  color: #7b819c;
+  color: #4f5870;
   font-size: 14px;
   line-height: 1.45;
 }
@@ -339,7 +348,7 @@
   align-items: center;
   gap: 8px;
   margin: 0;
-  color: #059669;
+  color: #047857;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 11px;
   font-weight: 600;
@@ -349,7 +358,7 @@
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: #10b981;
+  background: #047857;
   box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.35);
 }
 
@@ -426,7 +435,7 @@
 }
 
 .prompts-kicker-warm {
-  color: #ea580c;
+  color: #c2410c;
 }
 
 .prompts-text-link {
@@ -470,10 +479,10 @@
   line-height: 1.12;
 }
 
-.prompts-library-header > p {
+.prompts-library-header > p:not(.prompts-library-badge) {
   max-width: 38rem;
   margin: 12px 0 0;
-  color: #667085;
+  color: #4f5870;
   font-size: 16px;
   line-height: 1.55;
 }
@@ -516,7 +525,8 @@
   border-color: rgba(116, 68, 189, 0.4);
   transform: translateY(-2px);
   box-shadow: 0 14px 28px rgba(109, 40, 217, 0.08);
-  outline: none;
+  outline: 3px solid #2d2c7e;
+  outline-offset: 2px;
 }
 
 .prompts-audience-card-top {
@@ -559,7 +569,7 @@
 }
 
 .prompts-audience-copy span {
-  color: #667085;
+  color: #4f5870;
   font-size: 13px;
   font-weight: 500;
   line-height: 1.35;
@@ -630,7 +640,8 @@
   border-color: #c4b5e8;
   background: #f6f2fc;
   color: var(--prompts-purple);
-  outline: none;
+  outline: 3px solid #2d2c7e;
+  outline-offset: 2px;
 }
 
 .prompts-popular-nav-btn:disabled {
@@ -720,7 +731,7 @@ a.prompts-popular-card:hover .prompts-popular-footer-link {
   min-height: 32px;
   border-color: transparent;
   background: #f4f2fb;
-  color: #7b819c;
+  color: #4f5870;
   box-shadow: none;
 }
 

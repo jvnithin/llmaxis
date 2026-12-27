@@ -129,7 +129,7 @@ export default function LeadForm() {
             />
 
             {error && (
-              <p className="text-red-500 text-sm font-medium">{error}</p>
+              <p className="text-red-700 text-sm font-medium">{error}</p>
             )}
 
             <button

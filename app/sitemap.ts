@@ -22,9 +22,9 @@ const POPULAR_PROMPT_SLUGS = new Set(POPULAR_PROMPTS.map((prompt) => prompt.id))
  * - Priorities still help Bing and keep the file self-documenting for the team.
  * - Money + acquisition hubs outrank long-tail prompt pages.
  */
-function fileMtime(...segments: string[]) {
+function fileMtime(filePath: string) {
   try {
-    return fs.statSync(path.join(process.cwd(), ...segments)).mtime;
+    return fs.statSync(filePath).mtime;
   } catch {
     return undefined;
   }
@@ -61,25 +61,30 @@ function entry(
 export default function sitemap(): MetadataRoute.Sitemap {
   const guides = getGuideSitemapEntries();
   const guideDates = guides.map((guide) => guide.lastModified);
-  const promptLibraryMtime = fileMtime("components", "prompts", "detail", "detailed-library.json");
-  const promptDataMtime = fileMtime("components", "prompts", "data.ts");
-  const promptsUpdated = newest(promptLibraryMtime, promptDataMtime);
-  const careersUpdated = fileMtime("components", "careers", "jd-data.ts");
-  const learningUpdated = newest(
-    fileMtime("app", "learning", "page.tsx"),
-    fileMtime("app", "learning", "layout.tsx"),
+  const promptLibraryMtime = fileMtime(
+    path.join(process.cwd(), "components", "prompts", "detail", "detailed-library.json"),
   );
-  const blogsHubUpdated = newest(fileMtime("app", "blogs", "page.tsx"), ...guideDates);
+  const promptDataMtime = fileMtime(path.join(process.cwd(), "components", "prompts", "data.ts"));
+  const promptsUpdated = newest(promptLibraryMtime, promptDataMtime);
+  const careersUpdated = fileMtime(path.join(process.cwd(), "components", "careers", "jd-data.ts"));
+  const learningUpdated = newest(
+    fileMtime(path.join(process.cwd(), "app", "learning", "page.tsx")),
+    fileMtime(path.join(process.cwd(), "app", "learning", "layout.tsx")),
+  );
+  const blogsHubUpdated = newest(
+    fileMtime(path.join(process.cwd(), "app", "blogs", "page.tsx")),
+    ...guideDates,
+  );
   const promptsHubUpdated = newest(
-    fileMtime("app", "prompts", "page.tsx"),
+    fileMtime(path.join(process.cwd(), "app", "prompts", "page.tsx")),
     promptsUpdated,
   );
 
-  // Intentionally omit /programs (canonicalizes to /learning) and noindex campaign pages.
+  // Intentionally omit /programs (canonicalizes to /learning) and campaign aliases.
   const staticPages: SitemapEntry[] = [
     entry("/", {
       lastModified: newest(
-        fileMtime("app", "page.tsx"),
+        fileMtime(path.join(process.cwd(), "app", "page.tsx")),
         learningUpdated,
         blogsHubUpdated,
       ),
@@ -93,12 +98,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     }),
     entry("/ai-training", {
-      lastModified: fileMtime("app", "ai-training", "page.tsx"),
+      lastModified: fileMtime(path.join(process.cwd(), "app", "ai-training", "page.tsx")),
       changeFrequency: "weekly",
       priority: 0.93,
     }),
     entry("/fde-training", {
-      lastModified: fileMtime("app", "fde-training", "page.tsx"),
+      lastModified: fileMtime(path.join(process.cwd(), "app", "fde-training", "page.tsx")),
       changeFrequency: "weekly",
       priority: 0.93,
     }),
@@ -121,43 +126,46 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // B2B / lead-gen revenue pages.
     entry("/hire", {
       lastModified: newest(
-        fileMtime("app", "hire", "page.tsx"),
-        fileMtime("app", "hire", "layout.tsx"),
+        fileMtime(path.join(process.cwd(), "app", "hire", "page.tsx")),
+        fileMtime(path.join(process.cwd(), "app", "hire", "layout.tsx")),
       ),
       changeFrequency: "monthly",
       priority: 0.85,
     }),
     entry("/contact", {
       lastModified: newest(
-        fileMtime("app", "contact", "page.tsx"),
-        fileMtime("app", "contact", "layout.tsx"),
+        fileMtime(path.join(process.cwd(), "app", "contact", "page.tsx")),
+        fileMtime(path.join(process.cwd(), "app", "contact", "layout.tsx")),
       ),
       changeFrequency: "monthly",
       priority: 0.8,
     }),
     entry("/careers", {
-      lastModified: newest(fileMtime("app", "careers", "page.tsx"), careersUpdated),
+      lastModified: newest(
+        fileMtime(path.join(process.cwd(), "app", "careers", "page.tsx")),
+        careersUpdated,
+      ),
       changeFrequency: "weekly",
       priority: 0.72,
     }),
     // Thin lead-magnet page — keep crawlable but de-emphasized.
     entry("/ai-news", {
-      lastModified: fileMtime("app", "ai-news", "page.tsx"),
+      lastModified: fileMtime(path.join(process.cwd(), "app", "ai-news", "page.tsx")),
       changeFrequency: "monthly",
       priority: 0.45,
     }),
     entry("/privacy-policy", {
-      lastModified: fileMtime("app", "privacy-policy", "page.tsx"),
+      lastModified: fileMtime(path.join(process.cwd(), "app", "privacy-policy", "page.tsx")),
       changeFrequency: "yearly",
       priority: 0.2,
     }),
     entry("/refund-policy", {
-      lastModified: fileMtime("app", "refund-policy", "page.tsx"),
+      lastModified: fileMtime(path.join(process.cwd(), "app", "refund-policy", "page.tsx")),
       changeFrequency: "yearly",
       priority: 0.2,
     }),
     entry("/terms-and-conditions", {
-      lastModified: fileMtime("app", "terms-and-conditions", "page.tsx"),
+      lastModified: fileMtime(path.join(process.cwd(), "app", "terms-and-conditions", "page.tsx")),
       changeFrequency: "yearly",
       priority: 0.2,
     }),

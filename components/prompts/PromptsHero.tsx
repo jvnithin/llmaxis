@@ -207,22 +207,25 @@ export default function PromptsHero({ onSearch }: PromptsHeroProps) {
               </button>
 
               {open ? (
-                <div
-                  id={listboxId}
-                  className="prompts-subcategory-menu"
-                  role="listbox"
-                  aria-label="Subcategories"
-                >
+                <div className="prompts-subcategory-menu">
                   {matches.length === 0 ? (
-                    <p className="prompts-subcategory-empty">
+                    <p className="prompts-subcategory-empty" role="status">
                       No subcategories match “{query.trim()}”.
                     </p>
                   ) : (
-                    <ul className="prompts-subcategory-list">
+                    <ul
+                      id={listboxId}
+                      className="prompts-subcategory-list"
+                      role="listbox"
+                      aria-label="Subcategories"
+                    >
                       {matches.map((option, index) => {
                         const isActive = index === safeActiveIndex;
                         return (
-                          <li key={`${option.audienceId}-${option.subcategoryId}`}>
+                          <li
+                            key={`${option.audienceId}-${option.subcategoryId}`}
+                            role="none"
+                          >
                             <button
                               type="button"
                               id={`${listboxId}-option-${index}`}

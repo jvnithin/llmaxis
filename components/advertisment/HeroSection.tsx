@@ -41,7 +41,7 @@ export default function HeroSection({ onOpenConsultation }: HeroSectionProps) {
               <br />
               Build Tomorrow.
               <br />
-              <span className="text-[#EF4444] inline-block">Go Global.</span>
+              <span className="text-[#b91c1c] inline-block">Go Global.</span>
             </h1>
 
             {/* Description Subheading */}

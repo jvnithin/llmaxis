@@ -14,15 +14,21 @@ const ExperienceSection = dynamic(
 const StoriesSection = dynamic(() => import("@/components/home/StoriesSection"));
 const ContactSection = dynamic(() => import("@/components/home/ContactSection"));
 
-const title = "AI Training & FDE Training Programs | LLM Axis";
+const title = "AI Training and Forward Deployed Engineer Training | LLM Axis";
 const description =
-  "Explore industry-oriented AI Training, Generative AI, Agentic AI and Forward Deployed Engineer (FDE) training programs at LLM Axis. Build practical AI engineering skills through hands-on learning.";
+  "LLM Axis offers AI training and Forward Deployed Engineer training for Generative AI, Agentic AI, and practical AI engineering. Learn with projects, from India and online internationally.";
 
 export const metadata: Metadata = pageMetadata({
   title,
   description,
   path: "/",
   absoluteTitle: true,
+  keywords: [
+    "AI training",
+    "Forward Deployed Engineer training",
+    "Generative AI training",
+    "Agentic AI training",
+  ],
 });
 
 export default function Home() {

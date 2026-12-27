@@ -14,7 +14,7 @@
 
 .training-kicker {
   margin: 0 0 0.75rem;
-  color: #526dff;
+  color: #3f4fd0;
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -61,7 +61,7 @@
 }
 
 .training-actions .is-primary {
-  background: #526dff;
+  background: #3f4fd0;
   color: #fff;
 }
 

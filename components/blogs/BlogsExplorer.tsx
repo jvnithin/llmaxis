@@ -1,20 +1,29 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
 import BlogsCta from "./BlogsCta";
 import BlogsFilters from "./BlogsFilters";
 import BlogsGrid from "./BlogsGrid";
 import BlogsHero from "./BlogsHero";
 import BlogsKindTabs from "./BlogsKindTabs";
-import BlogsLoadMore from "./BlogsLoadMore";
 import { BLOG_FILTERS, type BlogGuide, type BlogKind } from "./data";
 
-const INITIAL_VISIBLE = 6;
 const ALL_ARTICLES = "All Articles";
 
-function kindFromTab(tab: string | null): BlogKind {
-  return tab?.toLowerCase() === "articles" ? "Articles" : "Roadmaps";
+function kindFromLocation(): BlogKind {
+  if (typeof window === "undefined") return "Roadmaps";
+  const tab = new URLSearchParams(window.location.search).get("tab");
+  const hash = window.location.hash.replace("#", "").toLowerCase();
+  if (tab?.toLowerCase() === "articles" || hash === "articles") return "Articles";
+  return "Roadmaps";
+}
+
+function matchesQuery(guide: BlogGuide, needle: string) {
+  if (!needle) return true;
+  const haystack = [guide.title, guide.subtitle, guide.category ?? "", ...guide.topics]
+    .join(" ")
+    .toLowerCase();
+  return haystack.includes(needle);
 }
 
 export default function BlogsExplorer({
@@ -24,19 +33,17 @@ export default function BlogsExplorer({
   guides: BlogGuide[];
   articleCategories: string[];
 }) {
-  const searchParams = useSearchParams();
-  const tab = searchParams.get("tab");
-  const initialKind = kindFromTab(tab);
-  const [kind, setKind] = useState<BlogKind>(initialKind);
+  // Do not use useSearchParams here. On static export it bails the catalog out of
+  // HTML, so Google only sees the Suspense fallback and almost no article links.
+  const [kind, setKind] = useState<BlogKind>("Roadmaps");
   const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState<string>(
-    initialKind === "Articles" ? ALL_ARTICLES : "All Topics",
-  );
-  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
+  const [filter, setFilter] = useState<string>("All Topics");
 
   useEffect(() => {
-    setKind(kindFromTab(tab));
-  }, [tab]);
+    const nextKind = kindFromLocation();
+    setKind(nextKind);
+    setFilter(nextKind === "Articles" ? ALL_ARTICLES : "All Topics");
+  }, []);
 
   const counts = useMemo(
     () => ({
@@ -51,40 +58,38 @@ export default function BlogsExplorer({
     return [ALL_ARTICLES, ...articleCategories];
   }, [articleCategories, kind]);
 
-  useEffect(() => {
-    setFilter(kind === "Roadmaps" ? "All Topics" : ALL_ARTICLES);
-    setVisibleCount(INITIAL_VISIBLE);
-  }, [kind]);
+  const needle = query.trim().toLowerCase();
 
-  const guides = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    const expectedKind = kind === "Roadmaps" ? "roadmap" : "article";
-
+  // Keep every roadmap and article link in the HTML. Tabs only change what is
+  // visible, so crawlers can still discover the full catalog.
+  const roadmaps = useMemo(() => {
     return allGuides.filter((guide) => {
-      if (guide.kind !== expectedKind) return false;
-
-      if (kind === "Roadmaps") {
-        const matchesTopic = filter === "All Topics" || guide.topics.includes(filter as (typeof BLOG_FILTERS)[number]);
-        if (!matchesTopic) return false;
-      } else {
-        const matchesCategory = filter === ALL_ARTICLES || guide.category === filter;
-        if (!matchesCategory) return false;
+      if (guide.kind !== "roadmap") return false;
+      if (
+        kind === "Roadmaps" &&
+        filter !== "All Topics" &&
+        !guide.topics.includes(filter as (typeof BLOG_FILTERS)[number])
+      ) {
+        return false;
       }
-
-      if (!needle) return true;
-      const haystack = [guide.title, guide.subtitle, guide.category ?? "", ...guide.topics]
-        .join(" ")
-        .toLowerCase();
-      return haystack.includes(needle);
+      return matchesQuery(guide, needle);
     });
-  }, [allGuides, filter, kind, query]);
+  }, [allGuides, filter, kind, needle]);
 
-  useEffect(() => {
-    setVisibleCount(INITIAL_VISIBLE);
-  }, [filter, query, kind]);
+  const articles = useMemo(() => {
+    return allGuides.filter((guide) => {
+      if (guide.kind !== "article") return false;
+      if (kind === "Articles" && filter !== ALL_ARTICLES && guide.category !== filter) {
+        return false;
+      }
+      return matchesQuery(guide, needle);
+    });
+  }, [allGuides, filter, kind, needle]);
 
-  const visibleGuides = guides.slice(0, visibleCount);
-  const hasMore = guides.length > visibleCount;
+  const changeKind = (next: BlogKind) => {
+    setKind(next);
+    setFilter(next === "Articles" ? ALL_ARTICLES : "All Topics");
+  };
 
   return (
     <main className="blogs-page">
@@ -98,18 +103,20 @@ export default function BlogsExplorer({
             document.getElementById("guides")?.scrollIntoView({ behavior: "smooth", block: "start" });
           }}
         />
-        <BlogsKindTabs active={kind} onChange={setKind} counts={counts} />
+        <BlogsKindTabs active={kind} onChange={changeKind} counts={counts} />
         <BlogsFilters
           filters={topicFilters}
           active={filter}
           onChange={setFilter}
           label={kind === "Roadmaps" ? "Roadmap topics" : "Article categories"}
         />
-        <div className="blogs-results">
-          <BlogsGrid guides={visibleGuides} emptyLabel={kind === "Roadmaps" ? "roadmaps" : "articles"} />
-          {hasMore ? (
-            <BlogsLoadMore onClick={() => setVisibleCount(guides.length)} />
-          ) : null}
+        <div className="blogs-results" id="guides">
+          <section id="roadmaps" hidden={kind !== "Roadmaps"} aria-hidden={kind !== "Roadmaps"}>
+            <BlogsGrid guides={roadmaps} emptyLabel="roadmaps" />
+          </section>
+          <section id="articles" hidden={kind !== "Articles"} aria-hidden={kind !== "Articles"}>
+            <BlogsGrid guides={articles} emptyLabel="articles" />
+          </section>
         </div>
         <BlogsCta />
       </div>

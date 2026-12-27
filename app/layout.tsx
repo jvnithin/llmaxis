@@ -50,11 +50,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "AI Training & FDE Training Programs | LLM Axis",
+    default: "AI Training and Forward Deployed Engineer Training | LLM Axis",
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Explore industry-oriented AI Training, Generative AI, Agentic AI and Forward Deployed Engineer (FDE) training programs at LLM Axis. Build practical AI engineering skills through hands-on learning.",
+    "LLM Axis offers AI training and Forward Deployed Engineer training for Generative AI, Agentic AI, and practical AI engineering. Learn with projects, from India and online internationally.",
   applicationName: SITE_NAME,
   keywords: [
     "AI training",
@@ -78,9 +78,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "AI Training & FDE Training Programs | LLM Axis",
+    title: "AI Training and Forward Deployed Engineer Training | LLM Axis",
     description:
-      "Explore industry-oriented AI Training, Generative AI, Agentic AI and Forward Deployed Engineer (FDE) training programs at LLM Axis.",
+      "LLM Axis offers AI training and Forward Deployed Engineer training for Generative AI, Agentic AI, and practical AI engineering.",
     url: SITE_URL,
     siteName: SITE_NAME,
     images: [
@@ -96,9 +96,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Training & FDE Training Programs | LLM Axis",
+    title: "AI Training and Forward Deployed Engineer Training | LLM Axis",
     description:
-      "Build practical AI engineering skills through hands-on Generative AI, Agentic AI, and FDE training.",
+      "Build practical AI engineering skills through hands-on Generative AI, Agentic AI, and Forward Deployed Engineer training.",
     images: [DEFAULT_OG_IMAGE],
   },
   robots: {
