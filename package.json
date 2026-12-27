@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build",
-    "postbuild": "node scripts/remove-framework-noindex.mjs",
+    "postbuild": "node tools/remove-framework-noindex.mjs",
     "start": "next start",
     "lint": "eslint",
     "export": "next export"
