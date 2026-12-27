@@ -1,12 +1,6 @@
 {
   "redirects": [
     {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "llmaxis.in" }],
-      "destination": "https://www.llmaxis.in/:path*",
-      "permanent": true
-    },
-    {
       "source": "/programs",
       "destination": "/learning",
       "permanent": true

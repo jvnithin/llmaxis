@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-// Apex llmaxis.in 307-redirects to www. Canonicals, sitemap, and JSON-LD must use
-// the host Google actually crawls, or Search Console leaves the www URLs unindexed.
-export const SITE_URL = "https://www.llmaxis.in";
+// Vercel currently serves the apex host and redirects www to llmaxis.in.
+// Canonicals, sitemap, and JSON-LD must use that final host.
+export const SITE_URL = "https://llmaxis.in";
 export const SITE_NAME = "LLM Axis";
 export const SITE_LEGAL_NAME = "LLM Axis Private Limited";
 export const SITE_EMAIL = "team@llmaxis.in";

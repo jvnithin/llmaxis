@@ -17,7 +17,7 @@ export default function TermsPage() {
 
       <p className="mt-4">
         Welcome to LLM Axis Private Limited (“we”, “us”, “our”). By using our website
-        https://www.llmaxis.in or purchasing our products/programs, you agree to the following terms:
+        https://llmaxis.in or purchasing our products/programs, you agree to the following terms:
       </p>
 
       <ul className="mt-4 space-y-2 list-disc pl-5">

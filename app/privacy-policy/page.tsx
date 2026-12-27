@@ -33,10 +33,10 @@ export default function PrivacyPolicyPage() {
           <p>
             This policy applies to users accessing{" "}
             <a
-              href="https://www.llmaxis.in"
+              href="https://llmaxis.in"
               className="text-blue-600 hover:underline font-medium"
             >
-              https://www.llmaxis.in
+              https://llmaxis.in
             </a>{" "}
             and all associated services, programs, learning platforms and digital resources
             operated by LLM Axis.
@@ -378,10 +378,10 @@ export default function PrivacyPolicyPage() {
           <p className="mb-3">
             Website:{" "}
             <a
-              href="https://www.llmaxis.in"
+              href="https://llmaxis.in"
               className="text-blue-600 hover:underline font-medium"
             >
-              https://www.llmaxis.in
+              https://llmaxis.in
             </a>
           </p>
           <p className="mb-3">

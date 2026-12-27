@@ -6,7 +6,7 @@ export function isExternalHref(href: string) {
   if (value.startsWith("mailto:") || value.startsWith("tel:")) return true;
 
   try {
-    const url = new URL(value, "https://www.llmaxis.in");
+    const url = new URL(value, "https://llmaxis.in");
     if (url.protocol !== "http:" && url.protocol !== "https:") return false;
     return !SITE_HOSTS.has(url.hostname.toLowerCase());
   } catch {

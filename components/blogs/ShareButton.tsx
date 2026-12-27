@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import "./share.css";
 
-const SITE_ORIGIN = "https://www.llmaxis.in";
+const SITE_ORIGIN = "https://llmaxis.in";
 
 export function absoluteSiteUrl(pathOrSlug: string, fallbackPrefix = "/blogs/") {
   if (pathOrSlug.startsWith("http://") || pathOrSlug.startsWith("https://")) {
