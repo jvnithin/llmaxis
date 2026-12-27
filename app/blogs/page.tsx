@@ -20,7 +20,12 @@ export default function BlogsPage() {
     <>
       <JsonLd
         data={[
-          webpageJsonLd({ name: title, description, path: "/blogs" }),
+          webpageJsonLd({
+            name: title,
+            description,
+            path: "/blogs",
+            type: "CollectionPage",
+          }),
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
             { name: "Resources", path: "/blogs" },

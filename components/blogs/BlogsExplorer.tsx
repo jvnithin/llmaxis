@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import BlogsCta from "./BlogsCta";
 import BlogsFilters from "./BlogsFilters";
 import BlogsGrid from "./BlogsGrid";
@@ -119,6 +120,14 @@ export default function BlogsExplorer({
           </section>
         </div>
         <BlogsCta />
+        <nav className="blogs-related-programs" aria-label="Related LLM Axis programs">
+          <p>
+            Ready to train with a structured program? Review{" "}
+            <Link href="/ai-training">AI training</Link>,{" "}
+            <Link href="/fde-training">Forward Deployed Engineer training</Link>, or
+            the <Link href="/learning">12-week Generative AI and Agentic AI program</Link>.
+          </p>
+        </nav>
       </div>
     </main>
   );

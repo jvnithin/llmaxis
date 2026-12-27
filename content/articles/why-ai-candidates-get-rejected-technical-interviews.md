@@ -1063,7 +1063,7 @@ At **LLM Axis**, the focus is on helping learners develop practical AI skills th
 
 Whether you are an experienced professional exploring an AI career transition, a student preparing for the job market, or a jobseeker looking to strengthen your technical profile, focus on building the skills and project experience that you can confidently demonstrate.
 
-Explore the [[LLM Axis AI programs]{.underline}](https://www.llmaxis.in/) and take the next step toward building your AI career.
+Explore the [[LLM Axis AI programs]{.underline}](https://llmaxis.in/) and take the next step toward building your AI career.
 
 ## **References and Further Reading**
 

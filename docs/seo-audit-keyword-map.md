@@ -1,7 +1,7 @@
 # LLM Axis SEO audit, keyword map, and Search Console notes
 
 Brand on the website: **LLM Axis** (not “LLMaxis”).
-Primary crawl host today: **https://www.llmaxis.in**. `https://llmaxis.in` currently returns a temporary 307 redirect to www. Canonicals, sitemap, and JSON-LD therefore use the www host. Switching them to the apex while that redirect remains would recreate the Search Console “alternate page with proper canonical” problem.
+Canonical host: **https://llmaxis.in**. `https://www.llmaxis.in` permanently redirects to the apex. Canonicals, sitemap, robots, JSON-LD, and `llms.txt` use `https://llmaxis.in`.
 
 Visible page copy was left unchanged.
 
@@ -60,9 +60,9 @@ The site already states online delivery for India, USA, UK, Canada, and Australi
 
 1. Keep the Domain property for `llmaxis.in` (covers apex and www).
 2. Verify with the DNS TXT record Google provides.
-3. Submit `https://www.llmaxis.in/sitemap.xml`.
+3. Submit `https://llmaxis.in/sitemap.xml`.
 4. Inspect `/`, `/ai-training`, `/fde-training`, `/learning`, `/blogs`, and one article URL.
 5. Request indexing only after the new build is deployed.
-6. In Vercel, change the apex-to-www redirect from 307 to permanent 308 if it is still temporary.
+6. Confirm `https://www.llmaxis.in` permanently redirects to `https://llmaxis.in` with no loop.
 
 Indexing and rankings are not confirmed by this document.

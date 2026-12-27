@@ -4,6 +4,8 @@ import AppLayout from "@/components/layout/AppLayout";
 import JsonLd from "@/components/seo/JsonLd";
 import {
   DEFAULT_OG_IMAGE,
+  DEFAULT_OG_IMAGE_HEIGHT,
+  DEFAULT_OG_IMAGE_WIDTH,
   SITE_LOCALE,
   SITE_NAME,
   SITE_URL,
@@ -86,8 +88,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: DEFAULT_OG_IMAGE,
-        width: 1200,
-        height: 630,
+        width: DEFAULT_OG_IMAGE_WIDTH,
+        height: DEFAULT_OG_IMAGE_HEIGHT,
         alt: `${SITE_NAME} logo`,
       },
     ],
@@ -120,6 +122,9 @@ export const metadata: Metadata = {
   verification: {
     // Keep existing Search Console token if present in env; avoid truncating hard-coded values.
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
   },
   other: {
     "format-detection": "telephone=no",

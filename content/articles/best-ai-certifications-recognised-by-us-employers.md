@@ -930,7 +930,7 @@ Our AI learning ecosystem focuses on areas such as:
 
 - Career development and job assistance
 
-If you are exploring a transition into AI or want to strengthen your existing technical background, explore the learning opportunities at [**[https://www.llmaxis.in/]{.underline}**](https://www.llmaxis.in/).
+If you are exploring a transition into AI or want to strengthen your existing technical background, explore the learning opportunities at [**[https://llmaxis.in/]{.underline}**](https://llmaxis.in/).
 
 **Build in-demand AI skills, work on real-world applications, and prepare for opportunities in the AI-powered economy.**
 

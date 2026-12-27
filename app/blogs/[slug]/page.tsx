@@ -104,6 +104,20 @@ export default async function GuidePage({
           </ul>
         </nav>
       ) : null}
+      <nav className="guide-related" aria-label="Related LLM Axis programs">
+        <h2>Related programs</h2>
+        <ul>
+          <li>
+            <Link href="/ai-training">AI training programs</Link>
+          </li>
+          <li>
+            <Link href="/fde-training">Forward Deployed Engineer training</Link>
+          </li>
+          <li>
+            <Link href="/learning">12-week Generative AI and Agentic AI program</Link>
+          </li>
+        </ul>
+      </nav>
     </>
   );
 }

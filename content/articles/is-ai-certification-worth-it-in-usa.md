@@ -783,7 +783,7 @@ At **LLM Axis**, the focus is on helping learners move beyond theoretical AI kno
 
 The learning ecosystem is designed for professionals exploring AI career transitions, students preparing for the job market, and jobseekers looking to strengthen their technical skills.
 
-Explore [[LLM Axis AI programs]{.underline}](https://www.llmaxis.in/) to learn more about Generative AI, Agentic AI, and practical AI career development.
+Explore [[LLM Axis AI programs]{.underline}](https://llmaxis.in/) to learn more about Generative AI, Agentic AI, and practical AI career development.
 
 ## **References and Further Reading**
 

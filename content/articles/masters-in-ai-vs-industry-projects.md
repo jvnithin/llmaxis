@@ -873,7 +873,7 @@ For professionals, students, and jobseekers who want to develop applied AI skill
 
 - Hands-on projects and practical implementation.
 
-Explore [[LLM Axis]{.underline}](https://www.llmaxis.in/) to learn about practical AI programmes and career-focused learning opportunities.
+Explore [[LLM Axis]{.underline}](https://llmaxis.in/) to learn about practical AI programmes and career-focused learning opportunities.
 
 *LLM Axis supports AI education and career development. Its programmes are not academic degrees, do not independently qualify students for F-1 or STEM OPT benefits, and do not guarantee employment or visa sponsorship.*
 

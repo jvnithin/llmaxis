@@ -924,7 +924,7 @@ The best way to learn RAG is to build a working application: start with a collec
 
 Explore our AI learning programs, work on hands-on projects, and take the next step toward building AI-powered solutions.
 
-**Explore LLM Axis:** [[https://www.llmaxis.in/]{.underline}](https://www.llmaxis.in/)
+**Explore LLM Axis:** [[https://llmaxis.in/]{.underline}](https://llmaxis.in/)
 
 ## **References and Further Reading**
 

@@ -1,6 +1,18 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "www.llmaxis.in" }],
+      "destination": "https://llmaxis.in/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.llmaxis.in" }],
+      "destination": "https://llmaxis.in/:path*",
+      "permanent": true
+    },
+    {
       "source": "/programs",
       "destination": "/learning",
       "permanent": true
@@ -8,6 +20,16 @@
     {
       "source": "/programs/",
       "destination": "/learning",
+      "permanent": true
+    },
+    {
+      "source": "/events",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/events/",
+      "destination": "/",
       "permanent": true
     }
   ],
@@ -30,6 +52,24 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/advertisment",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/events",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
         }
       ]
     }

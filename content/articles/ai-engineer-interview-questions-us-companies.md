@@ -1582,7 +1582,7 @@ If you are a student or recent graduate, focus on building a portfolio that prov
 
 ### **Develop Practical Skills for AI Engineering Roles**
 
-At [[LLM Axis]{.underline}](https://www.llmaxis.in/), learners can explore structured AI education and hands-on learning opportunities focused on Generative AI, LLM application development, RAG, AI agents, and agentic AI.
+At [[LLM Axis]{.underline}](https://llmaxis.in/), learners can explore structured AI education and hands-on learning opportunities focused on Generative AI, LLM application development, RAG, AI agents, and agentic AI.
 
 Explore the available programs and resources to strengthen the practical skills needed to build real-world AI applications.
 

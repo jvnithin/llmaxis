@@ -1218,7 +1218,7 @@ To prepare for Agentic AI Engineer interviews, develop a strong foundation in Py
 
 For candidates targeting AI roles in the USA, a portfolio that shows practical engineering decisions and measurable project outcomes can help make technical experience easier for employers to assess.
 
-**Build practical AI engineering skills with LLM Axis.** Explore hands-on learning in Generative AI, Agentic AI, RAG, multi-agent systems, and real-world AI projects at [[LLM Axis]{.underline}](https://www.llmaxis.in/).
+**Build practical AI engineering skills with LLM Axis.** Explore hands-on learning in Generative AI, Agentic AI, RAG, multi-agent systems, and real-world AI projects at [[LLM Axis]{.underline}](https://llmaxis.in/).
 
 ## **References and Further Reading**
 

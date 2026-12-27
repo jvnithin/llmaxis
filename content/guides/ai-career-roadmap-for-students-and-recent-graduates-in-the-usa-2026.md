@@ -82,7 +82,7 @@ These titles vary between employers. Some entry-level AI positions require stron
 
 You do not have to make a permanent choice immediately. Start with one path, build a small project, and use that experience to decide whether you want to go deeper.
 
-For a closer look at specific destinations, explore the LLM Axis [[Generative AI career roadmap]{.underline}](https://www.llmaxis.in/blogs/generative-ai-roadmap) and [[Machine Learning Engineer roadmap]{.underline}](https://www.llmaxis.in/blogs/machine-learning-engineer-roadmap-usa). Confirm the published URLs before adding these links to the live article.
+For a closer look at specific destinations, explore the LLM Axis [[Generative AI career roadmap]{.underline}](https://llmaxis.in/blogs/generative-ai-roadmap) and [[Machine Learning Engineer roadmap]{.underline}](https://llmaxis.in/blogs/machine-learning-engineer-roadmap-usa). Confirm the published URLs before adding these links to the live article.
 
 ## **3. Which AI Career Path Is Right for Your Background?**
 
@@ -749,6 +749,6 @@ You do not need to know every AI technology to begin building an AI career. You 
 
 Start with one career path, build practical projects, learn how to evaluate your work, and use internships, research, networking, and technical communities to develop experience.
 
-LLM Axis focuses on practical AI education, hands-on projects, and career-oriented learning. If you want structured guidance as you develop your skills, explore the [[LLM Axis website]{.underline}](https://www.llmaxis.in/) and review the available AI learning programs.
+LLM Axis focuses on practical AI education, hands-on projects, and career-oriented learning. If you want structured guidance as you develop your skills, explore the [[LLM Axis website]{.underline}](https://llmaxis.in/) and review the available AI learning programs.
 
 Your first AI role may take time, but a focused roadmap can help you make steady progress toward it.

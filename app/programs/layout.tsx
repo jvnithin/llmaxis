@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { DEFAULT_OG_IMAGE, SITE_NAME, absoluteUrl } from "@/lib/seo";
+import {
+  DEFAULT_OG_IMAGE,
+  DEFAULT_OG_IMAGE_HEIGHT,
+  DEFAULT_OG_IMAGE_WIDTH,
+  SITE_NAME,
+  absoluteUrl,
+} from "@/lib/seo";
 
 // /programs is an alias of the flagship learning program — canonicalize to /learning.
 export const metadata: Metadata = {
@@ -15,7 +21,13 @@ export const metadata: Metadata = {
       "Get job-ready for the AI-powered future with LLM Axis hands-on GenAI and Agentic AI training.",
     url: absoluteUrl("/learning"),
     siteName: SITE_NAME,
-    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630 }],
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: DEFAULT_OG_IMAGE_WIDTH,
+        height: DEFAULT_OG_IMAGE_HEIGHT,
+      },
+    ],
   },
   robots: {
     index: true,

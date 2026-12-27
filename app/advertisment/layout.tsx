@@ -7,6 +7,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/learning",
   },
+  robots: {
+    index: false,
+    follow: true,
+    googleBot: {
+      index: false,
+      follow: true,
+    },
+  },
 };
 
 export default function AdvertismentLayout({
