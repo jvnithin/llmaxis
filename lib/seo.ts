@@ -46,6 +46,7 @@ export function organizationJsonLd() {
       width: DEFAULT_OG_IMAGE_WIDTH,
       height: DEFAULT_OG_IMAGE_HEIGHT,
     },
+    image: absoluteUrl("/MainLogo.webp"),
     email: SITE_EMAIL,
     telephone: SITE_PHONE,
     foundingDate: "2024",
@@ -128,6 +129,7 @@ export function websiteJsonLd() {
     description:
       "LLM Axis provides AI training and Forward Deployed Engineer training in Generative AI and Agentic AI.",
     publisher: { "@id": `${SITE_URL}/#organization` },
+    about: { "@id": `${SITE_URL}/#organization` },
     inLanguage: "en",
   };
 }
@@ -170,13 +172,16 @@ export function webpageJsonLd(input: {
   speakableCssSelectors?: string[];
   author?: "organization" | "person";
   datePublished?: string;
+  breadcrumb?: boolean;
 }) {
+  const url = absoluteUrl(input.path);
   return {
     "@context": "https://schema.org",
     "@type": input.type ?? "WebPage",
+    "@id": `${url}#webpage`,
     name: input.name,
     description: input.description,
-    url: absoluteUrl(input.path),
+    url,
     isPartOf: { "@id": `${SITE_URL}/#website` },
     about: { "@id": `${SITE_URL}/#organization` },
     author: {
@@ -185,7 +190,15 @@ export function webpageJsonLd(input: {
     publisher: { "@id": `${SITE_URL}/#organization` },
     datePublished: input.datePublished ?? SITE_CONTENT_PUBLISHED,
     dateModified: SITE_CONTENT_UPDATED,
-    primaryImageOfPage: absoluteUrl(DEFAULT_OG_IMAGE),
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: absoluteUrl(DEFAULT_OG_IMAGE),
+      width: DEFAULT_OG_IMAGE_WIDTH,
+      height: DEFAULT_OG_IMAGE_HEIGHT,
+    },
+    ...(input.breadcrumb
+      ? { breadcrumb: { "@id": `${url}#breadcrumb` } }
+      : {}),
     inLanguage: "en",
     ...(input.speakableCssSelectors && input.speakableCssSelectors.length > 0
       ? {
@@ -208,7 +221,12 @@ export function trainerJsonLd() {
     description:
       "Ganesh Adabala is the founder and lead trainer at LLM Axis. He teaches Generative AI, Agentic AI, and Forward Deployed Engineer skills.",
     url: absoluteUrl("/about"),
-    image: absoluteUrl("/Ganesh.jpg"),
+    image: {
+      "@type": "ImageObject",
+      url: absoluteUrl("/Ganesh.jpg"),
+      width: 400,
+      height: 400,
+    },
     sameAs: [TRAINER_LINKEDIN],
     worksFor: { "@id": `${SITE_URL}/#organization` },
     knowsAbout: [
@@ -220,10 +238,16 @@ export function trainerJsonLd() {
   };
 }
 
-export function faqJsonLd(items: { question: string; answer: string }[]) {
+export function faqJsonLd(items: { question: string; answer: string }[], path = "/") {
+  const url = absoluteUrl(path);
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    url,
+    isPartOf: { "@id": `${url}#webpage` },
+    dateModified: SITE_CONTENT_UPDATED,
+    inLanguage: "en",
     mainEntity: items.map((item) => ({
       "@type": "Question",
       name: item.question,
@@ -309,6 +333,13 @@ export function pageMetadata(input: {
         "max-snippet": -1,
       },
     },
+    other: {
+      "format-detection": "telephone=no",
+      date: SITE_CONTENT_UPDATED,
+      revised: SITE_CONTENT_UPDATED,
+      "article:published_time": SITE_CONTENT_PUBLISHED,
+      "article:modified_time": SITE_CONTENT_UPDATED,
+    },
   };
 }
 
@@ -346,9 +377,11 @@ export function articleJsonLd(input: {
 }
 
 export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  const pagePath = items[items.length - 1]?.path ?? "/";
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    "@id": `${absoluteUrl(pagePath)}#breadcrumb`,
     itemListElement: items.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,

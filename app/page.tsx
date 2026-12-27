@@ -9,7 +9,7 @@ import ExperienceSection from "@/components/home/ExperienceSection";
 import StoriesSection from "@/components/home/StoriesSection";
 import ContactSection from "@/components/home/ContactSection";
 import JsonLd from "@/components/seo/JsonLd";
-import { faqJsonLd, pageMetadata, trainerJsonLd, webpageJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, pageMetadata, trainerJsonLd, webpageJsonLd } from "@/lib/seo";
 
 const title = "AI Training and Forward Deployed Engineer Training | LLM Axis";
 const description =
@@ -44,9 +44,11 @@ export default function Home() {
               "#what-is-llm-axis-answer",
             ],
             author: "person",
+            breadcrumb: true,
           }),
           trainerJsonLd(),
-          faqJsonLd([...HOME_FAQS]),
+          breadcrumbJsonLd([{ name: "Home", path: "/" }]),
+          faqJsonLd([...HOME_FAQS], "/"),
         ]}
       />
       <HomeClientWrapper>

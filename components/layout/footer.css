@@ -209,7 +209,8 @@
   background: #fff;
 }
 
-.site-footer-icon img {
+.site-footer-icon img,
+.site-footer-icon svg {
   display: block;
   width: 14px;
   height: 14px;
@@ -255,7 +256,8 @@
   box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
 }
 
-.site-footer-social img {
+.site-footer-social img,
+.site-footer-social svg {
   display: block;
   width: 16px;
   height: 16px;

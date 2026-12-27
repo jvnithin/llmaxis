@@ -6,6 +6,8 @@ import {
   DEFAULT_OG_IMAGE,
   DEFAULT_OG_IMAGE_HEIGHT,
   DEFAULT_OG_IMAGE_WIDTH,
+  SITE_CONTENT_PUBLISHED,
+  SITE_CONTENT_UPDATED,
   SITE_LOCALE,
   SITE_NAME,
   SITE_URL,
@@ -133,6 +135,10 @@ export const metadata: Metadata = {
   },
   other: {
     "format-detection": "telephone=no",
+    date: SITE_CONTENT_UPDATED,
+    revised: SITE_CONTENT_UPDATED,
+    "article:published_time": SITE_CONTENT_PUBLISHED,
+    "article:modified_time": SITE_CONTENT_UPDATED,
   },
 };
 
@@ -147,6 +153,9 @@ export default function RootLayout({
     <html lang="en" className={fontVars}>
       <body className={`${jakarta.className} antialiased text-[#0F172A] bg-white`}>
         <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+        <meta property="article:published_time" content={SITE_CONTENT_PUBLISHED} />
+        <meta property="article:modified_time" content={SITE_CONTENT_UPDATED} />
+        <meta property="og:updated_time" content={SITE_CONTENT_UPDATED} />
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         <AppLayout>{children}</AppLayout>
       </body>

@@ -77,7 +77,7 @@ export default function AiTrainingPage() {
             { name: "Home", path: "/" },
             { name: "AI Training", path: "/ai-training" },
           ]),
-          faqJsonLd(faqs),
+          faqJsonLd(faqs, "/ai-training"),
         ]}
       />
       <div className="training-shell">

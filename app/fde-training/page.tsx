@@ -76,7 +76,7 @@ export default function FdeTrainingPage() {
             { name: "Home", path: "/" },
             { name: "FDE Training", path: "/fde-training" },
           ]),
-          faqJsonLd(faqs),
+          faqJsonLd(faqs, "/fde-training"),
         ]}
       />
       <div className="training-shell">

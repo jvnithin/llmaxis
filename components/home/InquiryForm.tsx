@@ -155,6 +155,7 @@ export default function InquiryForm() {
         <div className="form-grid">
           <Field label="Name" error={errors.name}>
             <input
+              id="home-inquiry-name"
               name="name"
               type="text"
               placeholder="Your full name"
@@ -168,6 +169,7 @@ export default function InquiryForm() {
           </Field>
           <Field label={inquiryType === "Businesses" ? "Company email" : "Email"} error={errors.email}>
             <input
+              id="home-inquiry-email"
               name="email"
               type="email"
               placeholder={inquiryType === "Businesses" ? "name@company.com" : "you@email.com"}
@@ -184,6 +186,7 @@ export default function InquiryForm() {
         {inquiryType === "Businesses" ? (
           <Field label="Company" error={errors.company}>
             <input
+              id="home-inquiry-organization"
               name="organization"
               type="text"
               placeholder="Your company name"
@@ -200,6 +203,7 @@ export default function InquiryForm() {
         <div className="form-grid">
           <Field label="Country" error={errors.country}>
             <select
+              id="home-inquiry-country"
               name="country"
               value={details.country}
               autoComplete="country-name"
@@ -221,6 +225,7 @@ export default function InquiryForm() {
                 {selectedCountry?.dial ?? "Code"}
               </span>
               <input
+                id="home-inquiry-tel"
                 name="tel"
                 type="tel"
                 inputMode="numeric"
@@ -239,6 +244,7 @@ export default function InquiryForm() {
 
         <Field label="Message" error={errors.message}>
           <textarea
+            id="home-inquiry-message"
             name="message"
             rows={4}
             maxLength={1000}

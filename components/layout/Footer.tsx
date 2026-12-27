@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { MouseEvent } from "react";
 import { CookieSettingsButton } from "@/components/cookies";
+import FooterIcon from "./FooterIcons";
 import "./footer.css";
 
 const FALLBACK_WHATSAPP_URL = `https://wa.me/918309782214?text=${encodeURIComponent(
@@ -23,24 +23,24 @@ const SOCIAL_LINKS = [
   {
     label: "Instagram",
     href: socialHref(process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM_URL),
-    icon: "/images/footer/instagram.svg",
+    icon: "instagram" as const,
   },
   {
     label: "Facebook",
     href: socialHref(process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK_URL),
-    icon: "/images/footer/facebook.svg",
+    icon: "facebook" as const,
   },
   {
     label: "LinkedIn",
     href:
       socialHref(process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN_URL) ||
       socialHref(process.env.NEXT_PUBLIC_LLM_AXIS_LINKEDIN_URL),
-    icon: "/images/footer/linkedin.svg",
+    icon: "linkedin" as const,
   },
   {
     label: "WhatsApp",
     href: WHATSAPP_URL,
-    icon: "/images/footer/whatsapp.svg",
+    icon: "whatsapp" as const,
   },
 ];
 
@@ -131,13 +131,13 @@ export default function Footer() {
               <div className="site-footer-contact">
                 <a className="site-footer-contact-row" href="tel:+918309782214">
                   <span className="site-footer-icon">
-                    <Image src="/images/footer/phone.svg" alt="" width={14} height={14} unoptimized />
+                    <FooterIcon name="phone" />
                   </span>
                   +91 8309782214
                 </a>
                 <a className="site-footer-contact-row" href="mailto:team@llmaxis.in">
                   <span className="site-footer-icon">
-                    <Image src="/images/footer/email.svg" alt="" width={14} height={14} unoptimized />
+                    <FooterIcon name="email" />
                   </span>
                   team@llmaxis.in
                 </a>
@@ -156,7 +156,7 @@ export default function Footer() {
                         aria-label={item.label}
                         className="site-footer-social"
                       >
-                        <Image src={item.icon} alt="" width={16} height={16} unoptimized />
+                        <FooterIcon name={item.icon} />
                       </a>
                     ) : null,
                   )}

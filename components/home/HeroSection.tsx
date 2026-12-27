@@ -16,6 +16,13 @@ export default function HeroSection() {
 
       <div className="section-container hero-content">
         <div className="hero-copy">
+          <nav className="home-breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li>
+                <span aria-current="page">Home</span>
+              </li>
+            </ol>
+          </nav>
           <div className="hero-kicker">
             <span>
               <Icon name="spark" size={14} />
