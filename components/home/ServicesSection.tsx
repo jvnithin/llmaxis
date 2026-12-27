@@ -26,22 +26,22 @@ const serviceGroups: ServiceGroup[] = [
     eyebrow: "For individuals",
     title: "Build skills that move your career forward.",
     description:
-      "Go from AI-curious to career-ready with practical training, a supportive community, and guidance for your next move.",
+      "Go from AI-curious to career-ready with practical training, a supportive community, and guidance for your next move. The path is built for people who want to learn by doing.",
     services: [
       {
         icon: "training",
         title: "AI Training",
-        copy: "Learn in-demand AI skills through guided labs, modern tools, and real-world projects.",
+        copy: "Learn in-demand AI skills through guided labs, modern tools, and real-world projects. You practice the work, then show what you built.",
       },
       {
         icon: "community",
         title: "AI Community",
-        copy: "Learn alongside ambitious peers, share ideas, and grow with a community built around progress.",
+        copy: "Learn alongside ambitious peers, share ideas, and grow with a community built around progress. You can ask questions and keep moving with other learners.",
       },
       {
         icon: "briefcase",
         title: "AI Job Assistance",
-        copy: "Turn your skills into momentum with portfolio guidance, interview preparation, and career support.",
+        copy: "Turn your skills into momentum with portfolio guidance, interview preparation, and career support. The goal is a clear story about the work you can do.",
       },
     ],
   },
@@ -49,22 +49,22 @@ const serviceGroups: ServiceGroup[] = [
     eyebrow: "For businesses",
     title: "Put AI to work across your organization.",
     description:
-      "Equip your workforce, identify practical opportunities, and move from AI ambition to measurable business value.",
+      "Equip your workforce, identify practical opportunities, and move from AI ambition to measurable business value. Teams get a path that fits real work, not a slide-only plan.",
     services: [
       {
         icon: "education",
         title: "AI Education & Corporate Training",
-        copy: "Build practical AI fluency with tailored workforce upskilling for teams and leaders.",
+        copy: "Build practical AI fluency with tailored workforce upskilling for teams and leaders. Training follows the tools and tasks your people already use.",
       },
       {
         icon: "building",
         title: "AI Solutions",
-        copy: "Design enterprise AI solutions around real workflows, customer needs, and business priorities.",
+        copy: "Design enterprise AI solutions around real workflows, customer needs, and business priorities. The focus is a system people can use after the first demo.",
       },
       {
         icon: "consulting",
         title: "AI Consulting",
-        copy: "Clarify your roadmap with grounded strategy, use-case discovery, and implementation guidance.",
+        copy: "Clarify your roadmap with grounded strategy, use-case discovery, and implementation guidance. You leave with a clearer next step for the team.",
       },
     ],
   },

@@ -9,8 +9,10 @@ export const SITE_PHONE = "+91-8309782214";
 export const SITE_PHONE_ALT = "+91-6300205469";
 export const SITE_LOCALE = "en_IN";
 export const SITE_CONTENT_UPDATED = "2026-12-27";
+export const SITE_CONTENT_PUBLISHED = "2026-04-17";
 export const TRAINER_NAME = "Ganesh Adabala";
 export const TRAINER_ID = `${SITE_URL}/#ganesh-adabala`;
+export const TRAINER_LINKEDIN = "https://www.linkedin.com/in/ganeshadabala";
 export const DEFAULT_OG_IMAGE = "/logo.jpeg";
 export const DEFAULT_OG_IMAGE_WIDTH = 1536;
 export const DEFAULT_OG_IMAGE_HEIGHT = 1024;
@@ -38,7 +40,12 @@ export function organizationJsonLd() {
     name: SITE_NAME,
     legalName: SITE_LEGAL_NAME,
     url: SITE_URL,
-    logo: absoluteUrl(DEFAULT_OG_IMAGE),
+    logo: {
+      "@type": "ImageObject",
+      url: absoluteUrl(DEFAULT_OG_IMAGE),
+      width: DEFAULT_OG_IMAGE_WIDTH,
+      height: DEFAULT_OG_IMAGE_HEIGHT,
+    },
     email: SITE_EMAIL,
     telephone: SITE_PHONE,
     foundingDate: "2024",
@@ -162,6 +169,7 @@ export function webpageJsonLd(input: {
   type?: "WebPage" | "ContactPage" | "AboutPage" | "CollectionPage";
   speakableCssSelectors?: string[];
   author?: "organization" | "person";
+  datePublished?: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -175,7 +183,9 @@ export function webpageJsonLd(input: {
       "@id": input.author === "person" ? TRAINER_ID : `${SITE_URL}/#organization`,
     },
     publisher: { "@id": `${SITE_URL}/#organization` },
+    datePublished: input.datePublished ?? SITE_CONTENT_PUBLISHED,
     dateModified: SITE_CONTENT_UPDATED,
+    primaryImageOfPage: absoluteUrl(DEFAULT_OG_IMAGE),
     inLanguage: "en",
     ...(input.speakableCssSelectors && input.speakableCssSelectors.length > 0
       ? {
@@ -199,6 +209,7 @@ export function trainerJsonLd() {
       "Ganesh Adabala is the founder and lead trainer at LLM Axis. He teaches Generative AI, Agentic AI, and Forward Deployed Engineer skills.",
     url: absoluteUrl("/about"),
     image: absoluteUrl("/Ganesh.jpg"),
+    sameAs: [TRAINER_LINKEDIN],
     worksFor: { "@id": `${SITE_URL}/#organization` },
     knowsAbout: [
       "Generative AI",

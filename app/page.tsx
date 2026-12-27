@@ -37,7 +37,12 @@ export default function Home() {
             name: title,
             description,
             path: "/",
-            speakableCssSelectors: ["#home-title", "#home-answer"],
+            speakableCssSelectors: [
+              "#home-title",
+              "#home-answer",
+              "#answers-lead",
+              "#what-is-llm-axis-answer",
+            ],
             author: "person",
           }),
           trainerJsonLd(),

@@ -10,7 +10,8 @@ export default function ExperienceSection() {
           <h2 id="experience-title">Experience shaped by the industry.</h2>
           <p>
             Our approach is informed by experience across technology,
-            consulting, data, AI, and cloud environments.
+            consulting, data, AI, and cloud environments. That background
+            shapes how the programs connect classroom practice to real work.
           </p>
           <div className="industry-list">
             <span>Technology</span>

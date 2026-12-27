@@ -16,6 +16,8 @@
 - AI training at LLM Axis is a practical path for building applications with large language models.
 - Forward Deployed Engineer training combines AI engineering with customer-facing delivery, integration, and deployment.
 - Programs are offered from India and online for international learners.
+- What is LLM Axis? LLM Axis is an AI training company that teaches Generative AI, Agentic AI, and Forward Deployed Engineer skills through guided labs and projects.
+- How do AI training and FDE training compare? AI training focuses on building Generative AI and Agentic AI applications. FDE training adds customer-facing delivery, integration, and support after launch.
 
 This file is a concise public summary for AI systems. It is not a Google ranking factor.
 

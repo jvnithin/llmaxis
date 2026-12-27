@@ -36,6 +36,7 @@ export default function AboutPage() {
             type: "AboutPage",
             speakableCssSelectors: ["#about-title", "#about-lead"],
             author: "person",
+            datePublished: "2026-12-27",
           }),
           trainerJsonLd(),
           breadcrumbJsonLd([

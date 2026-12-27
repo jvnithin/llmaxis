@@ -4,22 +4,22 @@ export const HOME_FAQS = [
   {
     question: "What is LLM Axis?",
     answer:
-      "LLM Axis is an AI training company that teaches Generative AI, Agentic AI, and Forward Deployed Engineer skills. Learners practice with guided labs and projects. The programs are offered from India and online for people who want practical, job-ready AI engineering skills.",
+      "LLM Axis is an AI training company that teaches Generative AI, Agentic AI, and Forward Deployed Engineer skills. Learners practice with guided labs and projects. The programs run from India and online for people who want practical AI engineering skills they can use at work.",
   },
   {
     question: "What is AI training at LLM Axis?",
     answer:
-      "AI training at LLM Axis is a practical program for building applications with large language models. Learners study prompting, retrieval, testing, and deployment. The goal is a portfolio project that shows working skills, not a certificate based only on watching lessons.",
+      "AI training at LLM Axis is a practical program for building apps with large language models. Learners study prompting, retrieval, testing, and deployment. The goal is a portfolio project that shows working skills, not a certificate based only on watching lessons.",
   },
   {
     question: "What is Generative AI?",
     answer:
-      "Generative AI is a type of artificial intelligence that creates text, code, images, or other content from a prompt. In this training, learners use these models to build assistants and workflow apps, then check whether the output is accurate and useful.",
+      "Generative AI is a type of artificial intelligence that creates text, code, images, or other content from a prompt. In this training, learners use these models to build assistants and work apps. They then check whether the output is accurate and useful.",
   },
   {
     question: "What is Agentic AI?",
     answer:
-      "Agentic AI refers to systems that plan steps, use tools, and complete a task with limited hand-holding. LLM Axis training covers agents, tool use, and multi-agent workflows so learners can connect a model to real actions and check the result.",
+      "Agentic AI refers to systems that plan steps, use tools, and finish a task with limited hand-holding. LLM Axis training covers agents, tool use, and multi-agent workflows. Learners connect a model to real actions and then check the result carefully.",
   },
   {
     question: "What is Forward Deployed Engineer training?",
@@ -57,6 +57,13 @@ const definitions = [
   },
 ];
 
+function faqId(question: string) {
+  return question
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
 export default function AnswerSection() {
   return (
     <section className="answers section-pad" id="answers">
@@ -69,7 +76,8 @@ export default function AnswerSection() {
           <p id="answers-lead">
             LLM Axis provides practical AI training for people and teams. The
             programs teach Generative AI, Agentic AI, and Forward Deployed
-            Engineer skills through labs, projects, and mentor guidance.
+            Engineer skills through labs, projects, and mentor guidance. The
+            answers below explain each path, who can join, and how to start.
           </p>
         </div>
 
@@ -82,6 +90,7 @@ export default function AnswerSection() {
           <a href="#programs">Programs</a>
           <a href="#why">Why LLM Axis</a>
           <a href="#answers">Answers</a>
+          <a href="#what-is-llm-axis">Common questions</a>
           <a href="#stories">Learner stories</a>
           <a href="#contact">Contact</a>
           <Link href="/about">About LLM Axis</Link>
@@ -149,13 +158,19 @@ export default function AnswerSection() {
           <li>Send an inquiry if you want help choosing a path for yourself or a team.</li>
         </ol>
 
-        <div className="home-faq">
-          <h3 id="home-faq-title">Questions people ask about LLM Axis</h3>
+        <h3 id="how-to-choose">How to choose between AI training and FDE training</h3>
+        <ol className="answer-steps">
+          <li>Choose AI training if your goal is to build Generative AI and Agentic AI applications.</li>
+          <li>Choose FDE training if you need to deliver an AI system with a customer or business team.</li>
+          <li>Start with AI training, then add FDE delivery skills, if you want both building and shipping practice.</li>
+        </ol>
+
+        <div className="home-paa">
           {HOME_FAQS.map((item) => (
-            <details key={item.question}>
-              <summary>{item.question}</summary>
-              <p>{item.answer}</p>
-            </details>
+            <article key={item.question}>
+              <h3 id={faqId(item.question)}>{item.question}</h3>
+              <p id={`${faqId(item.question)}-answer`}>{item.answer}</p>
+            </article>
           ))}
         </div>
       </div>

@@ -50,7 +50,8 @@ export default function StoriesSection() {
           </div>
           <p>
             Feedback shared by learners about practical, project-based AI
-            training with LLM AXIS.
+            training with LLM AXIS. These notes describe labs, projects, and
+            the skills learners used after the program.
           </p>
         </div>
 

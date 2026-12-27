@@ -11,9 +11,10 @@ export default function ContactSection() {
           <p className="eyebrow">Start your next chapter</p>
           <h2 id="contact-title">Ready to move forward with AI?</h2>
           <p>
-            Whether you’re building career-ready skills or preparing your
-            workforce for what’s next, we’ll help you find a practical path
-            forward.
+            Whether you are building career-ready skills or preparing your
+            workforce for what comes next, LLM Axis will help you find a
+            practical path. Share your goal, and the team will point you to the
+            closer program and the next step for a learner or a company.
           </p>
           <ul>
             <li>

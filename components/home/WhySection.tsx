@@ -13,25 +13,25 @@ const benefits: BenefitItem[] = [
     icon: "code",
     number: "01",
     title: "Practical learning",
-    copy: "Build by doing with hands-on labs, real-world projects, and tools used across today’s AI ecosystem.",
+    copy: "Build by doing with hands-on labs, real-world projects, and tools used across today’s AI ecosystem. You learn the idea, then apply it in a working task.",
   },
   {
     icon: "mentors",
     number: "02",
     title: "Expert mentors",
-    copy: "Learn with experienced practitioners who connect AI concepts to modern industry workflows.",
+    copy: "Learn with experienced practitioners who connect AI concepts to modern industry workflows. Mentors show how the same ideas show up in real projects.",
   },
   {
     icon: "briefcase",
     number: "03",
     title: "Job readiness",
-    copy: "Develop career-ready skills and a practical body of work you can speak about with confidence.",
+    copy: "Develop career-ready skills and a practical body of work you can speak about with confidence. The portfolio is meant to support interviews and project talks.",
   },
   {
     icon: "value",
     number: "04",
     title: "Affordable programs",
-    copy: "Access focused, high-value learning designed to make advanced AI education more attainable.",
+    copy: "Access focused, high-value learning designed to make advanced AI education more attainable. The programs stay practical, so the time you spend goes into usable skills.",
   },
 ];
 
@@ -46,7 +46,8 @@ export default function WhySection() {
             <h2 id="why-title">More than learning. Build practical AI expertise.</h2>
             <p>
               Learn from professionals who bring real-world technology, AI,
-              cloud, and business experience into every lesson.
+              cloud, and business experience into every lesson. The teaching
+              stays close to the work learners will do after the course.
             </p>
             <div className="tool-row" aria-label="Learning areas">
               <span>GEN AI</span>
