@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { SITE_URL } from "@/lib/seo";
 import "./share.css";
 
-const SITE_ORIGIN = "https://www.llmaxis.in";
+const SITE_ORIGIN = SITE_URL;
 
 export function absoluteSiteUrl(pathOrSlug: string, fallbackPrefix = "/blogs/") {
   if (pathOrSlug.startsWith("http://") || pathOrSlug.startsWith("https://")) {

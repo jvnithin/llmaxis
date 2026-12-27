@@ -535,7 +535,7 @@ Explore hands-on learning focused on areas such as:
 
 - Real-world projects and portfolio development.
 
-Explore [[LLM Axis]{.underline}](https://www.llmaxis.in/) to learn about AI programs and career-focused learning opportunities.
+Explore [[LLM Axis]{.underline}](https://llmaxis.in/) to learn about AI programs and career-focused learning opportunities.
 
 *Learning and career preparation are not immigration services and do not guarantee employment authorization, STEM OPT eligibility, or a job offer.*
 

@@ -1,20 +1,23 @@
 import type { Metadata } from "next";
 
-// Apex llmaxis.in 307-redirects to www. Canonicals, sitemap, and JSON-LD must use
-// the host Google actually crawls, or Search Console leaves the www URLs unindexed.
-export const SITE_URL = "https://www.llmaxis.in";
+// Canonical host is the apex domain. www.llmaxis.in permanently redirects here.
+export const SITE_URL = "https://llmaxis.in";
 export const SITE_NAME = "LLM Axis";
 export const SITE_LEGAL_NAME = "LLM Axis Private Limited";
 export const SITE_EMAIL = "team@llmaxis.in";
 export const SITE_PHONE = "+91-8309782214";
+export const SITE_PHONE_ALT = "+91-6300205469";
 export const SITE_LOCALE = "en_IN";
 export const DEFAULT_OG_IMAGE = "/logo.jpeg";
+export const DEFAULT_OG_IMAGE_WIDTH = 1536;
+export const DEFAULT_OG_IMAGE_HEIGHT = 1024;
 
+// Keep schema address aligned with the public contact page.
 export const SITE_ADDRESS = {
-  streetAddress: "2nd Floor, 17th Cross Rd, Sector 7, HSR Layout",
+  streetAddress: "Innov8 Mantri Commercio, Tower A, 5th Floor, Deeta, Bellandur",
   addressLocality: "Bengaluru",
   addressRegion: "Karnataka",
-  postalCode: "560102",
+  postalCode: "560103",
   addressCountry: "IN",
 } as const;
 
@@ -52,14 +55,44 @@ export function organizationJsonLd() {
         areaServed: ["IN", "US"],
         availableLanguage: ["English"],
       },
+      {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: SITE_EMAIL,
+        telephone: SITE_PHONE_ALT,
+        areaServed: ["IN"],
+        availableLanguage: ["English"],
+      },
     ],
-    sameAs: [
+    sameAs: uniqueSameAs([
       process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN_URL,
       process.env.NEXT_PUBLIC_LLM_AXIS_LINKEDIN_URL,
       process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM_URL,
       process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK_URL,
-    ].filter((value): value is string => Boolean(value && /^https?:\/\//i.test(value))),
+    ]),
   };
+}
+
+function uniqueSameAs(values: Array<string | undefined>) {
+  const seen = new Set<string>();
+  const urls: string[] = [];
+
+  for (const value of values) {
+    if (!value || !/^https?:\/\//i.test(value)) continue;
+    try {
+      const parsed = new URL(value);
+      parsed.hash = "";
+      parsed.search = "";
+      const normalized = parsed.toString().replace(/\/$/, "");
+      if (seen.has(normalized)) continue;
+      seen.add(normalized);
+      urls.push(normalized);
+    } catch {
+      // Ignore malformed social URLs rather than publishing them in JSON-LD.
+    }
+  }
+
+  return urls;
 }
 
 export function websiteJsonLd() {
@@ -108,10 +141,11 @@ export function webpageJsonLd(input: {
   name: string;
   description: string;
   path: string;
+  type?: "WebPage" | "ContactPage" | "AboutPage" | "CollectionPage";
 }) {
   return {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": input.type ?? "WebPage",
     name: input.name,
     description: input.description,
     url: absoluteUrl(input.path),
@@ -162,11 +196,13 @@ export function pageMetadata(input: {
   absoluteTitle?: boolean;
   type?: "website" | "article";
   keywords?: string[];
+  index?: boolean;
 }): Metadata {
   const url = absoluteUrl(input.path);
   const socialTitle = input.absoluteTitle
     ? input.title
     : `${input.title} | ${SITE_NAME}`;
+  const index = input.index ?? true;
 
   return {
     title: input.absoluteTitle ? { absolute: input.title } : input.title,
@@ -185,8 +221,8 @@ export function pageMetadata(input: {
       images: [
         {
           url: DEFAULT_OG_IMAGE,
-          width: 1200,
-          height: 630,
+          width: DEFAULT_OG_IMAGE_WIDTH,
+          height: DEFAULT_OG_IMAGE_HEIGHT,
           alt: `${SITE_NAME} logo`,
         },
       ],
@@ -198,10 +234,10 @@ export function pageMetadata(input: {
       images: [DEFAULT_OG_IMAGE],
     },
     robots: {
-      index: true,
+      index,
       follow: true,
       googleBot: {
-        index: true,
+        index,
         follow: true,
         "max-video-preview": -1,
         "max-image-preview": "large",

@@ -395,7 +395,7 @@ It includes information about:
 
 The student and employer must work together to complete the required plan.
 
-Read more: [[Can AI Students Qualify for STEM OPT?]{.underline}](https://www.llmaxis.in/blogs/can-ai-students-qualify-for-stem-opt)
+Read more: [[Can AI Students Qualify for STEM OPT?]{.underline}](https://llmaxis.in/blogs/can-ai-students-qualify-for-stem-opt)
 
 ## **9. Which AI Jobs Can F-1 Students Pursue Through CPT or OPT?**
 
@@ -774,7 +774,7 @@ Our learning ecosystem focuses on:
 
 - Automation and real-world AI projects.
 
-Explore [[LLM Axis]{.underline}](https://www.llmaxis.in/) to learn about practical AI programs and career-focused learning opportunities.
+Explore [[LLM Axis]{.underline}](https://llmaxis.in/) to learn about practical AI programs and career-focused learning opportunities.
 
 *LLM Axis provides AI education and career-oriented learning. It does not provide immigration legal advice or guarantee CPT, OPT, STEM OPT eligibility, employment authorization, or job placement.*
 

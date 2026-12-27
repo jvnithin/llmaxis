@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getCountry } from "@/lib/countries";
 import { appendInquiryRow } from "@/lib/inquirySheet";
 import { isInquiryType, validateHomeInquiry, type HomeInquiry } from "@/lib/homeInquiry";
-
+//ieofvoijeoij
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();

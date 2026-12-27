@@ -1262,7 +1262,7 @@ Our learning ecosystem focuses on:
 
 If you are an F-1 student exploring AI career opportunities or a professional planning to transition into AI, developing practical skills can be an important part of your preparation.
 
-Explore AI learning opportunities at [**[https://www.llmaxis.in/]{.underline}**](https://www.llmaxis.in/).
+Explore AI learning opportunities at [**[https://llmaxis.in/]{.underline}**](https://llmaxis.in/).
 
 **AI Training. Real-World Skills. Career Growth.**
 

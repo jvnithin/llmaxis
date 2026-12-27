@@ -1446,7 +1446,7 @@ Ask:
 
 A useful program should help you produce evidence of your skills, not simply provide a certificate.
 
-LLM Axis offers AI training that covers the practical skills used in FDE training, including LLM applications, RAG, deployment, and portfolio projects. Explore the [[AI training and FDE training program]{.underline}](https://www.llmaxis.in/learning) and use this roadmap to plan the wider Forward Deployed Engineer path.
+LLM Axis offers AI training that covers the practical skills used in FDE training, including LLM applications, RAG, deployment, and portfolio projects. Explore the [[AI training and FDE training program]{.underline}](https://llmaxis.in/learning) and use this roadmap to plan the wider Forward Deployed Engineer path.
 
 ### **What should your learning plan include?**
 

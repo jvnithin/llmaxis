@@ -5,6 +5,14 @@ import "@/components/training/training.css";
 export const metadata: Metadata = {
   title: "Page not found",
   description: "The page you requested is not available on LLM Axis.",
+  robots: {
+    index: false,
+    follow: true,
+    googleBot: {
+      index: false,
+      follow: true,
+    },
+  },
 };
 
 export default function NotFound() {

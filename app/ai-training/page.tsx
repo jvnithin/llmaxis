@@ -196,7 +196,7 @@ export default function AiTrainingPage() {
             <Link href="/learning">12-week AI program</Link>
             <Link href="/fde-training">Forward Deployed Engineer training</Link>
             <Link href="/blogs/forward-deployed-engineer-roadmap">FDE roadmap</Link>
-            <Link href="/hire">AI solutions for business</Link>
+            <Link href="/contact">Talk to LLM Axis about team training</Link>
           </div>
         </section>
       </div>

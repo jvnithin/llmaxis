@@ -684,7 +684,7 @@ For professionals, learning both creates a stronger foundation for building prac
 
 Explore our AI learning programs, build hands-on projects, and take the next step toward an AI-focused career.
 
-**Explore LLM Axis:** [[https://www.llmaxis.in/]{.underline}](https://www.llmaxis.in/)
+**Explore LLM Axis:** [[https://llmaxis.in/]{.underline}](https://llmaxis.in/)
 
 ## **References and Further Reading**
 

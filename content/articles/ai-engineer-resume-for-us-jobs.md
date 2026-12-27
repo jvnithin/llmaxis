@@ -974,7 +974,7 @@ If you are an experienced IT professional, connect your existing engineering exp
 
 At **LLM Axis**, the focus is on helping learners develop practical AI skills through structured learning, hands-on projects, and exposure to technologies used in real-world AI application development.
 
-Explore AI learning opportunities and resources at [[LLM Axis]{.underline}](https://www.llmaxis.in/) to strengthen your understanding of Generative AI, LLMs, RAG, AI agents, and agentic application development.
+Explore AI learning opportunities and resources at [[LLM Axis]{.underline}](https://llmaxis.in/) to strengthen your understanding of Generative AI, LLMs, RAG, AI agents, and agentic application development.
 
 ## **References and Further Reading**
 

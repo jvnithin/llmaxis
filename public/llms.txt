@@ -1,0 +1,35 @@
+# LLM Axis
+
+> LLM Axis Private Limited provides practical AI training in Generative AI, Agentic AI, and Forward Deployed Engineer skills. The site also publishes free AI career roadmaps, articles, and a prompt library, and offers AI talent hiring for teams.
+
+- Canonical host: https://llmaxis.in
+- Brand: LLM Axis
+- Contact: team@llmaxis.in
+- Phone: +91 8309782214
+- Public address: Innov8 Mantri Commercio, Tower A, 5th Floor, Deeta, Bellandur, Bengaluru, Karnataka 560103, India
+
+This file is a concise public summary for AI systems. It is not a Google ranking factor.
+
+## Primary pages
+
+- [Home](https://llmaxis.in/): Overview of LLM Axis AI training and related programs
+- [AI training](https://llmaxis.in/ai-training): Practical AI training covering Generative AI, Agentic AI, RAG, and projects
+- [Forward Deployed Engineer training](https://llmaxis.in/fde-training): FDE training that combines AI engineering with delivery skills
+- [12-week program](https://llmaxis.in/learning): Enrollable Generative AI and Agentic AI program
+- [Hire AI talent](https://llmaxis.in/hire): Hire industry-ready AI engineers trained by LLM Axis
+- [Contact](https://llmaxis.in/contact): Training, partnership, and program enquiries
+- [Resources](https://llmaxis.in/blogs): Free AI career roadmaps and articles
+- [Careers](https://llmaxis.in/careers): Open roles at LLM Axis
+
+## Useful guides
+
+- [Forward Deployed Engineer roadmap](https://llmaxis.in/blogs/forward-deployed-engineer-roadmap)
+- [What is generative AI](https://llmaxis.in/blogs/what-is-generative-ai-real-world-applications)
+- [What is agentic AI](https://llmaxis.in/blogs/what-is-agentic-ai-how-it-works)
+- [From software engineer to AI engineer](https://llmaxis.in/blogs/from-software-engineer-to-ai-engineer)
+
+## Optional
+
+- [Prompt library](https://llmaxis.in/prompts)
+- [Privacy policy](https://llmaxis.in/privacy-policy)
+- [Sitemap](https://llmaxis.in/sitemap.xml)

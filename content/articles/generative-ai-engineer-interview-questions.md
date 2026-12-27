@@ -1521,7 +1521,7 @@ If you already work in AI, deepen your knowledge of evaluation, optimization, se
 
 ### **Build Practical Generative AI Skills with LLM Axis**
 
-At [[LLM Axis]{.underline}](https://www.llmaxis.in/), learners can explore structured AI education and hands-on learning opportunities focused on Generative AI, LLM application development, RAG, AI agents, and agentic AI.
+At [[LLM Axis]{.underline}](https://llmaxis.in/), learners can explore structured AI education and hands-on learning opportunities focused on Generative AI, LLM application development, RAG, AI agents, and agentic AI.
 
 Explore the learning programs and resources to strengthen the practical skills needed to develop real-world AI applications.
 

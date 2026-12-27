@@ -1046,3 +1046,18 @@ a.blog-card:hover {
     width: 100%;
   }
 }
+
+.blogs-related-programs {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto 48px;
+  color: #3d4663;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.blogs-related-programs a {
+  color: #3f4fd0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

@@ -851,7 +851,7 @@ The next step is to move beyond theory and build practical projects involving do
 
 If you are developing your Generative AI skills, explore the learning resources and AI programs available through **LLM Axis**. The goal is to develop the practical engineering skills needed to build and work with real-world AI applications.
 
-**Explore:** [[https://www.llmaxis.in/]{.underline}](https://www.llmaxis.in/)
+**Explore:** [[https://llmaxis.in/]{.underline}](https://llmaxis.in/)
 
 ## **References and Further Reading**
 

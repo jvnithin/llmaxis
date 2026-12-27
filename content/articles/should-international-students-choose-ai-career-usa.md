@@ -357,7 +357,7 @@ For international students, however, the exact degree classification can also ma
 
 Check the degree\'s CIP code and confirm its classification with the university\'s international student office.
 
-Read more: [[Can AI Students Qualify for STEM OPT?]{.underline}](https://www.llmaxis.in/blogs/can-ai-students-qualify-for-stem-opt).
+Read more: [[Can AI Students Qualify for STEM OPT?]{.underline}](https://llmaxis.in/blogs/can-ai-students-qualify-for-stem-opt).
 
 ## **6. How Much Can AI Professionals Earn in the USA?**
 
@@ -680,13 +680,13 @@ No. OPT and STEM OPT are temporary practical-training options for eligible F-1 s
 
 For a detailed explanation, read:
 
-- [[Can International Students Get AI Jobs in the USA?]{.underline}](https://www.llmaxis.in/blogs/can-international-students-get-ai-jobs-in-usa)
+- [[Can International Students Get AI Jobs in the USA?]{.underline}](https://llmaxis.in/blogs/can-international-students-get-ai-jobs-in-usa)
 
-- [[AI Career Opportunities for F-1 Students in the USA]{.underline}](https://www.llmaxis.in/blogs/ai-career-opportunities-for-f1-students-usa)
+- [[AI Career Opportunities for F-1 Students in the USA]{.underline}](https://llmaxis.in/blogs/ai-career-opportunities-for-f1-students-usa)
 
-- [[Can AI Students Qualify for STEM OPT?]{.underline}](https://www.llmaxis.in/blogs/can-ai-students-qualify-for-stem-opt)
+- [[Can AI Students Qualify for STEM OPT?]{.underline}](https://llmaxis.in/blogs/can-ai-students-qualify-for-stem-opt)
 
-- [[AI Jobs in the USA: CPT and OPT Considerations]{.underline}](https://www.llmaxis.in/blogs/ai-jobs-usa-cpt-opt-international-students)
+- [[AI Jobs in the USA: CPT and OPT Considerations]{.underline}](https://llmaxis.in/blogs/ai-jobs-usa-cpt-opt-international-students)
 
 *These are separate employment and immigration processes. Students should confirm their individual circumstances with their DSO and qualified immigration counsel where appropriate.*
 
@@ -898,7 +898,7 @@ For students, professionals, and jobseekers looking to build practical AI capabi
 
 - Automation and real-world AI projects.
 
-Explore [[LLM Axis]{.underline}](https://www.llmaxis.in/) to learn more about AI programs and career-focused learning opportunities.
+Explore [[LLM Axis]{.underline}](https://llmaxis.in/) to learn more about AI programs and career-focused learning opportunities.
 
 *LLM Axis supports AI education and career development. Participation in a learning program does not guarantee a job, visa sponsorship, or immigration or employment authorization.*
 
