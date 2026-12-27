@@ -1,18 +1,28 @@
 # LLM Axis
 
-> LLM Axis Private Limited provides practical AI training in Generative AI, Agentic AI, and Forward Deployed Engineer skills. The site also publishes free AI career roadmaps, articles, and a prompt library, and offers AI talent hiring for teams.
+> LLM Axis Private Limited is an AI training company in Bengaluru, India. It teaches Generative AI, Agentic AI, and Forward Deployed Engineer skills through practical programs, free career resources, and team training.
 
 - Canonical host: https://llmaxis.in
 - Brand: LLM Axis
+- Legal name: LLM Axis Private Limited
+- Lead trainer: Ganesh Adabala, founder and lead trainer
 - Contact: team@llmaxis.in
 - Phone: +91 8309782214
 - Public address: Innov8 Mantri Commercio, Tower A, 5th Floor, Deeta, Bellandur, Bengaluru, Karnataka 560103, India
+
+## Citation-ready answers
+
+- LLM Axis is an AI training company that teaches Generative AI, Agentic AI, and Forward Deployed Engineer skills through labs and projects.
+- AI training at LLM Axis is a practical path for building applications with large language models.
+- Forward Deployed Engineer training combines AI engineering with customer-facing delivery, integration, and deployment.
+- Programs are offered from India and online for international learners.
 
 This file is a concise public summary for AI systems. It is not a Google ranking factor.
 
 ## Primary pages
 
 - [Home](https://llmaxis.in/): Overview of LLM Axis AI training and related programs
+- [About](https://llmaxis.in/about): Who LLM Axis is, who leads the training, and how to get in touch
 - [AI training](https://llmaxis.in/ai-training): Practical AI training covering Generative AI, Agentic AI, RAG, and projects
 - [Forward Deployed Engineer training](https://llmaxis.in/fde-training): FDE training that combines AI engineering with delivery skills
 - [12-week program](https://llmaxis.in/learning): Enrollable Generative AI and Agentic AI program

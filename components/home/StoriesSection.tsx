@@ -46,7 +46,7 @@ export default function StoriesSection() {
         <div className="stories-top reveal">
           <div>
             <p className="eyebrow">Learner stories</p>
-            <h2>Hear from the learners.</h2>
+            <h2 id="stories-title">Hear from the learners.</h2>
           </div>
           <p>
             Feedback shared by learners about practical, project-based AI

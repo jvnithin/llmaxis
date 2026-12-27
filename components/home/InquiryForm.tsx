@@ -151,7 +151,7 @@ export default function InquiryForm() {
         ))}
       </div>
 
-      <form onSubmit={handleSubmit} noValidate>
+      <form id="home-inquiry" name="home-inquiry" onSubmit={handleSubmit} noValidate>
         <div className="form-grid">
           <Field label="Name" error={errors.name}>
             <input

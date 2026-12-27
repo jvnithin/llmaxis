@@ -147,7 +147,7 @@ export default function AdvertisementFooter() {
                 Company
               </h2>
               <ul className="space-y-2 text-xs text-slate-600">
-                <li><Link href="/learning" className="hover:text-purple-600 transition">About Us</Link></li>
+                <li><Link href="/about" className="hover:text-purple-600 transition">About Us</Link></li>
                 <li><Link href="/hire" className="hover:text-purple-600 transition">Success Stories</Link></li>
                 <li><Link href="/contact" className="hover:text-purple-600 transition">Contact</Link></li>
                 <li><Link href="/privacy-policy" className="hover:text-purple-600 transition">Privacy Policy</Link></li>

@@ -1,22 +1,19 @@
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
 import "@/components/home/home.css";
 import HomeClientWrapper from "@/components/home/HomeClientWrapper";
 import HeroSection from "@/components/home/HeroSection";
 import ServicesSection from "@/components/home/ServicesSection";
 import WhySection from "@/components/home/WhySection";
+import AnswerSection, { HOME_FAQS } from "@/components/home/AnswerSection";
+import ExperienceSection from "@/components/home/ExperienceSection";
+import StoriesSection from "@/components/home/StoriesSection";
+import ContactSection from "@/components/home/ContactSection";
 import JsonLd from "@/components/seo/JsonLd";
-import { pageMetadata, webpageJsonLd } from "@/lib/seo";
-
-const ExperienceSection = dynamic(
-  () => import("@/components/home/ExperienceSection"),
-);
-const StoriesSection = dynamic(() => import("@/components/home/StoriesSection"));
-const ContactSection = dynamic(() => import("@/components/home/ContactSection"));
+import { faqJsonLd, pageMetadata, trainerJsonLd, webpageJsonLd } from "@/lib/seo";
 
 const title = "AI Training and Forward Deployed Engineer Training | LLM Axis";
 const description =
-  "LLM Axis offers AI training and Forward Deployed Engineer training for Generative AI, Agentic AI, and practical AI engineering. Learn with projects, from India and online internationally.";
+  "LLM Axis AI training and Forward Deployed Engineer training in Generative AI and Agentic AI, with projects, from India and online.";
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -34,11 +31,24 @@ export const metadata: Metadata = pageMetadata({
 export default function Home() {
   return (
     <main>
-      <JsonLd data={webpageJsonLd({ name: title, description, path: "/" })} />
+      <JsonLd
+        data={[
+          webpageJsonLd({
+            name: title,
+            description,
+            path: "/",
+            speakableCssSelectors: ["#home-title", "#home-answer"],
+            author: "person",
+          }),
+          trainerJsonLd(),
+          faqJsonLd([...HOME_FAQS]),
+        ]}
+      />
       <HomeClientWrapper>
         <HeroSection />
         <ServicesSection />
         <WhySection />
+        <AnswerSection />
         <ExperienceSection />
         <StoriesSection />
         <ContactSection />

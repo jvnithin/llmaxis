@@ -132,6 +132,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.85,
     }),
+    entry("/about", {
+      lastModified: fileMtime(path.join(process.cwd(), "app", "about", "page.tsx")),
+      changeFrequency: "monthly",
+      priority: 0.78,
+    }),
     entry("/contact", {
       lastModified: newest(
         fileMtime(path.join(process.cwd(), "app", "contact", "page.tsx")),

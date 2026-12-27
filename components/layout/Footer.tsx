@@ -50,6 +50,7 @@ const COMPANY_LINKS = [
   { label: "Our Program", href: "/learning" },
   { label: "Careers", href: "/careers" },
   { label: "Hire Talent", href: "/hire" },
+  { label: "About", href: "/about" },
   { label: "Contact Us", href: "/contact" },
 ];
 
@@ -90,10 +91,10 @@ export default function Footer() {
                 onClick={goHomeTop}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/footer/logo.png" alt="LLM Axis" width={70} height={40} />
+                <img src="/images/footer/logo.webp" alt="LLM Axis" width={70} height={40} loading="lazy" />
               </Link>
               <div className="site-footer-brand-copy">
-                <h2>LLM Axis</h2>
+                <h2 id="footer-brand-title">LLM Axis</h2>
                 <p>Pioneering Generative &amp; Agentic AI Education</p>
               </div>
               <p className="site-footer-desc">
@@ -104,7 +105,7 @@ export default function Footer() {
             </div>
 
             <div className="site-footer-col site-footer-col-company">
-              <h3 className="site-footer-heading">Company</h3>
+              <h3 className="site-footer-heading" id="footer-company">Company</h3>
               <ul className="site-footer-links">
                 {COMPANY_LINKS.map((item) => (
                   <li key={item.href}>
@@ -115,7 +116,7 @@ export default function Footer() {
             </div>
 
             <div className="site-footer-col site-footer-col-resources">
-              <h3 className="site-footer-heading">Resources</h3>
+              <h3 className="site-footer-heading" id="footer-resources">Resources</h3>
               <ul className="site-footer-links">
                 {RESOURCE_LINKS.map((item) => (
                   <li key={item.href}>
@@ -126,7 +127,7 @@ export default function Footer() {
             </div>
 
             <div className="site-footer-col site-footer-col-connect">
-              <h3 className="site-footer-heading">Connect With Us</h3>
+              <h3 className="site-footer-heading" id="footer-connect">Connect With Us</h3>
               <div className="site-footer-contact">
                 <a className="site-footer-contact-row" href="tel:+918309782214">
                   <span className="site-footer-icon">

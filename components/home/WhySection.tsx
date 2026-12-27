@@ -43,7 +43,7 @@ export default function WhySection() {
         <div className="why-layout">
           <div className="why-sticky reveal">
             <p className="eyebrow">Why LLM AXIS</p>
-            <h2>More than learning. Build practical AI expertise.</h2>
+            <h2 id="why-title">More than learning. Build practical AI expertise.</h2>
             <p>
               Learn from professionals who bring real-world technology, AI,
               cloud, and business experience into every lesson.
@@ -64,7 +64,7 @@ export default function WhySection() {
                   <Icon name={benefit.icon} />
                 </span>
                 <div>
-                  <h3>{benefit.title}</h3>
+                  <h3 id={`benefit-${benefit.number}`}>{benefit.title}</h3>
                   <p>{benefit.copy}</p>
                 </div>
               </article>

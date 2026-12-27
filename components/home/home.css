@@ -1238,16 +1238,140 @@ button.service-card {
   line-height: 1.75;
 }
 
-/* Animations */
-.reveal {
-  opacity: 0;
-  transform: translateY(35px);
-  transition: opacity 700ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+#answers,
+#answers h2,
+#answers h3 {
+  scroll-margin-top: 120px;
 }
 
-.reveal.is-visible {
+.answer-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin: 0 0 22px;
+}
+
+.answer-toc a {
+  color: #3d4fd6;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.answers-updated {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.answer-definitions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 36px;
+}
+
+.answer-definitions > div {
+  padding: 18px 18px 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.answer-definitions dt {
+  margin: 0 0 8px;
+  font-family: var(--font-space), "Space Grotesk", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.answer-definitions dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.answers h3 {
+  margin: 0 0 10px;
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+}
+
+.answer-compare-lead,
+.answer-steps,
+.home-faq p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.answer-table-wrap {
+  overflow-x: auto;
+  margin: 16px 0 36px;
+}
+
+.answer-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.answer-table caption {
+  margin-bottom: 10px;
+  text-align: left;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.answer-table th,
+.answer-table td {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  font-size: 14px;
+}
+
+.answer-table thead th {
+  background: #eef1ff;
+}
+
+.answer-table a {
+  color: #3d4fd6;
+  font-weight: 700;
+}
+
+.answer-steps {
+  margin: 0 0 36px;
+  padding-left: 1.2rem;
+}
+
+.home-faq details {
+  margin-top: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.home-faq summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.home-faq details p {
+  margin: 10px 0 0;
+}
+
+@media (max-width: 760px) {
+  .answer-definitions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Animations */
+.reveal {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 @keyframes spin {

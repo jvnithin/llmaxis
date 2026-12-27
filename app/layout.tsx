@@ -9,6 +9,8 @@ import {
   SITE_LOCALE,
   SITE_NAME,
   SITE_URL,
+  TRAINER_NAME,
+  absoluteUrl,
   organizationJsonLd,
   websiteJsonLd,
 } from "@/lib/seo";
@@ -56,7 +58,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "LLM Axis offers AI training and Forward Deployed Engineer training for Generative AI, Agentic AI, and practical AI engineering. Learn with projects, from India and online internationally.",
+    "LLM Axis AI training and Forward Deployed Engineer training in Generative AI and Agentic AI, with projects, from India and online.",
   applicationName: SITE_NAME,
   keywords: [
     "AI training",
@@ -72,7 +74,10 @@ export const metadata: Metadata = {
     "AI corporate training",
     "hire AI talent",
   ],
-  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  authors: [
+    { name: SITE_NAME, url: SITE_URL },
+    { name: TRAINER_NAME, url: absoluteUrl("/about") },
+  ],
   creator: SITE_NAME,
   publisher: SITE_NAME,
   category: "education",
@@ -141,6 +146,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={fontVars}>
       <body className={`${jakarta.className} antialiased text-[#0F172A] bg-white`}>
+        <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         <AppLayout>{children}</AppLayout>
       </body>

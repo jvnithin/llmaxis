@@ -97,7 +97,7 @@ export default function Navbar() {
         {/* Brand Logo (from newllm2) */}
         <Link className="brand" href="/" aria-label="LLM Axis home">
           <Image
-            src="/MainLogo.png"
+            src="/MainLogo.webp"
             alt="LLM Axis"
             width={130}
             height={47}

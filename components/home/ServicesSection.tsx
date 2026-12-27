@@ -82,7 +82,7 @@ export default function ServicesSection() {
         <div className="section-heading reveal">
           <div>
             <p className="eyebrow">What we do</p>
-            <h2>From AI learning to real-world application.</h2>
+            <h2 id="programs-title">From AI learning to real-world application.</h2>
           </div>
           <p>
             LLM AXIS helps individuals and organizations develop practical AI
@@ -102,7 +102,7 @@ export default function ServicesSection() {
             >
               <div className="group-intro">
                 <p className="eyebrow">{group.eyebrow}</p>
-                <h3>{group.title}</h3>
+                <h3 id={groupIndex === 0 ? "individuals-title" : "business-title"}>{group.title}</h3>
                 <p>{group.description}</p>
                 {groupIndex === 0 ? (
                   <Link href="/ai-training" className="text-button">
@@ -125,7 +125,7 @@ export default function ServicesSection() {
                       <span className="service-icon">
                         <Icon name={service.icon} />
                       </span>
-                      <h4>{service.title}</h4>
+                      <h4 id={service.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}>{service.title}</h4>
                       <p>{service.copy}</p>
                       <span className="card-arrow">
                         <Icon name="arrow" size={18} />

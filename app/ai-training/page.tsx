@@ -56,7 +56,12 @@ export default function AiTrainingPage() {
     <main className="training-page">
       <JsonLd
         data={[
-          webpageJsonLd({ name: title, description, path: "/ai-training" }),
+          webpageJsonLd({
+            name: title,
+            description,
+            path: "/ai-training",
+            speakableCssSelectors: ["#ai-training-title", "#ai-training-lead"],
+          }),
           courseJsonLd({
             name: "LLM Axis AI Training Program",
             description,
@@ -76,9 +81,13 @@ export default function AiTrainingPage() {
         ]}
       />
       <div className="training-shell">
-        <p className="training-kicker">AI Training</p>
-        <h1>AI training for practical AI engineering</h1>
-        <p className="training-lead">
+        <nav aria-label="Breadcrumb">
+          <p className="training-kicker">
+            <Link href="/">Home</Link> / AI Training
+          </p>
+        </nav>
+        <h1 id="ai-training-title">AI training for practical AI engineering</h1>
+        <p className="training-lead" id="ai-training-lead">
           LLM Axis AI training helps learners build Generative AI and Agentic AI
           applications through a structured 12-week program. The focus is
           practical AI engineering: understanding models, connecting them to

@@ -9,7 +9,7 @@ export default function ContactSection() {
       <div className="section-container contact-layout">
         <div className="contact-copy reveal">
           <p className="eyebrow">Start your next chapter</p>
-          <h2>Ready to move forward with AI?</h2>
+          <h2 id="contact-title">Ready to move forward with AI?</h2>
           <p>
             Whether you’re building career-ready skills or preparing your
             workforce for what’s next, we’ll help you find a practical path

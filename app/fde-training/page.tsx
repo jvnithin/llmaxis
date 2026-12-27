@@ -55,7 +55,12 @@ export default function FdeTrainingPage() {
     <main className="training-page">
       <JsonLd
         data={[
-          webpageJsonLd({ name: title, description, path: "/fde-training" }),
+          webpageJsonLd({
+            name: title,
+            description,
+            path: "/fde-training",
+            speakableCssSelectors: ["#fde-training-title", "#fde-training-lead"],
+          }),
           courseJsonLd({
             name: "LLM Axis Forward Deployed Engineer Training",
             description,
@@ -75,9 +80,13 @@ export default function FdeTrainingPage() {
         ]}
       />
       <div className="training-shell">
-        <p className="training-kicker">FDE Training</p>
-        <h1>FDE training for Forward Deployed Engineers</h1>
-        <p className="training-lead">
+        <nav aria-label="Breadcrumb">
+          <p className="training-kicker">
+            <Link href="/">Home</Link> / FDE Training
+          </p>
+        </nav>
+        <h1 id="fde-training-title">FDE training for Forward Deployed Engineers</h1>
+        <p className="training-lead" id="fde-training-lead">
           FDE stands for Forward Deployed Engineer. LLM Axis FDE training
           prepares learners to combine AI engineering with customer-facing
           delivery: understanding the problem, building LLM applications and AI

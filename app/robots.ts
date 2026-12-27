@@ -43,6 +43,26 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: DISALLOW,
       },
+      {
+        userAgent: "ClaudeBot",
+        allow: "/",
+        disallow: DISALLOW,
+      },
+      {
+        userAgent: "anthropic-ai",
+        allow: "/",
+        disallow: DISALLOW,
+      },
+      {
+        userAgent: "Google-Extended",
+        allow: "/",
+        disallow: DISALLOW,
+      },
+      {
+        userAgent: "Applebot-Extended",
+        allow: "/",
+        disallow: DISALLOW,
+      },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,

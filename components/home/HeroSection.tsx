@@ -22,14 +22,14 @@ export default function HeroSection() {
             </span>
             Learn AI. Build what’s next.
           </div>
-          <h1>
+          <h1 id="home-title">
             AI Training.
             <br />
             <span>Real-World Skills.</span>
             <br />
             Career Growth.
           </h1>
-          <p>
+          <p id="home-answer">
             Join <Link href="/ai-training">AI training</Link> and{" "}
             <Link href="/fde-training">FDE training</Link> with industry
             experts. Build Generative AI, Agentic AI, and Forward Deployed

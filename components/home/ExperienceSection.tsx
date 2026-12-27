@@ -7,7 +7,7 @@ export default function ExperienceSection() {
         <div className="experience-panel">
           <div className="experience-grid" aria-hidden="true" />
           <p className="eyebrow">Industry experience</p>
-          <h2>Experience shaped by the industry.</h2>
+          <h2 id="experience-title">Experience shaped by the industry.</h2>
           <p>
             Our approach is informed by experience across technology,
             consulting, data, AI, and cloud environments.

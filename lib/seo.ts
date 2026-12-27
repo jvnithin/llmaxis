@@ -8,6 +8,9 @@ export const SITE_EMAIL = "team@llmaxis.in";
 export const SITE_PHONE = "+91-8309782214";
 export const SITE_PHONE_ALT = "+91-6300205469";
 export const SITE_LOCALE = "en_IN";
+export const SITE_CONTENT_UPDATED = "2026-12-27";
+export const TRAINER_NAME = "Ganesh Adabala";
+export const TRAINER_ID = `${SITE_URL}/#ganesh-adabala`;
 export const DEFAULT_OG_IMAGE = "/logo.jpeg";
 export const DEFAULT_OG_IMAGE_WIDTH = 1536;
 export const DEFAULT_OG_IMAGE_HEIGHT = 1024;
@@ -39,7 +42,20 @@ export function organizationJsonLd() {
     email: SITE_EMAIL,
     telephone: SITE_PHONE,
     foundingDate: "2024",
+    founder: {
+      "@type": "Person",
+      "@id": TRAINER_ID,
+      name: TRAINER_NAME,
+      jobTitle: "Founder and Lead Trainer",
+      url: absoluteUrl("/about"),
+    },
     areaServed: "Worldwide",
+    knowsAbout: [
+      "AI training",
+      "Generative AI",
+      "Agentic AI",
+      "Forward Deployed Engineer training",
+    ],
     description:
       "LLM Axis provides AI training in Generative AI, Agentic AI, and Forward Deployed Engineer skills, plus career resources, corporate programs, and AI talent services.",
     address: {
@@ -102,6 +118,8 @@ export function websiteJsonLd() {
     "@id": `${SITE_URL}/#website`,
     name: SITE_NAME,
     url: SITE_URL,
+    description:
+      "LLM Axis provides AI training and Forward Deployed Engineer training in Generative AI and Agentic AI.",
     publisher: { "@id": `${SITE_URL}/#organization` },
     inLanguage: "en",
   };
@@ -142,6 +160,8 @@ export function webpageJsonLd(input: {
   description: string;
   path: string;
   type?: "WebPage" | "ContactPage" | "AboutPage" | "CollectionPage";
+  speakableCssSelectors?: string[];
+  author?: "organization" | "person";
 }) {
   return {
     "@context": "https://schema.org",
@@ -151,7 +171,41 @@ export function webpageJsonLd(input: {
     url: absoluteUrl(input.path),
     isPartOf: { "@id": `${SITE_URL}/#website` },
     about: { "@id": `${SITE_URL}/#organization` },
+    author: {
+      "@id": input.author === "person" ? TRAINER_ID : `${SITE_URL}/#organization`,
+    },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    dateModified: SITE_CONTENT_UPDATED,
     inLanguage: "en",
+    ...(input.speakableCssSelectors && input.speakableCssSelectors.length > 0
+      ? {
+          speakable: {
+            "@type": "SpeakableSpecification",
+            cssSelector: input.speakableCssSelectors,
+          },
+        }
+      : {}),
+  };
+}
+
+export function trainerJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": TRAINER_ID,
+    name: TRAINER_NAME,
+    jobTitle: "Founder and Lead Trainer",
+    description:
+      "Ganesh Adabala is the founder and lead trainer at LLM Axis. He teaches Generative AI, Agentic AI, and Forward Deployed Engineer skills.",
+    url: absoluteUrl("/about"),
+    image: absoluteUrl("/Ganesh.jpg"),
+    worksFor: { "@id": `${SITE_URL}/#organization` },
+    knowsAbout: [
+      "Generative AI",
+      "Agentic AI",
+      "Data Analytics",
+      "Cloud technologies",
+    ],
   };
 }
 
