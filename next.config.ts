@@ -9,8 +9,6 @@ const nextConfig: NextConfig = {
     unoptimized: true,
     formats: ["image/avif", "image/webp"],
   },
-  // Do not put next/font/google in optimizePackageImports — it breaks font loaders
-  // ("Plus_Jakarta_Sans is not a function" via barrel optimization).
   experimental: {
     optimizePackageImports: ["lucide-react"],
   },
